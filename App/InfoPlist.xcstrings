@@ -1,0 +1,22 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSPhotoLibraryAddUsageDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FeedHafen adds pictures to your library when you choose “Save Image”."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FeedHafen legt Bilder in deiner Mediathek ab, wenn du „Bild sichern“ wählst."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

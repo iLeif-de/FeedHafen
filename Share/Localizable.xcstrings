@@ -1,0 +1,76 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "FeedHafen could not be opened from here. Please open it yourself." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FeedHafen ließ sich von hier nicht öffnen. Bitte öffne es selbst."
+          }
+        }
+      }
+    },
+    "It opens the next time you go to FeedHafen. Nothing has been posted yet." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er öffnet sich, sobald du zu FeedHafen wechselst. Veröffentlicht ist noch nichts."
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "Open FeedHafen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FeedHafen öffnen"
+          }
+        }
+      }
+    },
+    "The draft could not be saved." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Entwurf konnte nicht gespeichert werden."
+          }
+        }
+      }
+    },
+    "There is nothing here that FeedHafen can post." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hier ist nichts dabei, was FeedHafen posten kann."
+          }
+        }
+      }
+    },
+    "Your draft is waiting in FeedHafen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Entwurf wartet in FeedHafen"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

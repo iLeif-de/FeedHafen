@@ -1,0 +1,409 @@
+{
+ "cursor": "next-1",
+ "feed": [
+  {
+   "post": {
+    "uri": "at://did:plc:erin/app.bsky.feed.post/p1",
+    "cid": "cid-p1",
+    "author": {
+     "did": "did:plc:erin",
+     "handle": "erin.example",
+     "displayName": "Erin",
+     "avatar": "https://files.example/erin.jpg",
+     "labels": []
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "text": "Grüße 👋 @erin.example see site.example #Köln",
+     "createdAt": "2026-01-02T10:00:00.000Z",
+     "langs": [
+      "en"
+     ],
+     "facets": [
+      {
+       "index": {
+        "byteStart": 44,
+        "byteEnd": 50
+       },
+       "features": [
+        {
+         "$type": "app.bsky.richtext.facet#tag",
+         "tag": "Köln"
+        }
+       ]
+      },
+      {
+       "index": {
+        "byteStart": 13,
+        "byteEnd": 26
+       },
+       "features": [
+        {
+         "$type": "app.bsky.richtext.facet#mention",
+         "did": "did:plc:erin"
+        }
+       ]
+      },
+      {
+       "index": {
+        "byteStart": 31,
+        "byteEnd": 43
+       },
+       "features": [
+        {
+         "$type": "app.bsky.richtext.facet#link",
+         "uri": "https://site.example/"
+        }
+       ]
+      },
+      {
+       "index": {
+        "byteStart": 3,
+        "byteEnd": 4
+       },
+       "features": [
+        {
+         "$type": "app.bsky.richtext.facet#link",
+         "uri": "https://bad.example/"
+        }
+       ]
+      }
+     ]
+    },
+    "indexedAt": "2026-01-02T10:00:02.000Z",
+    "labels": [],
+    "replyCount": 1,
+    "repostCount": 2,
+    "likeCount": 3,
+    "quoteCount": 0,
+    "viewer": {
+     "like": "at://did:plc:me/app.bsky.feed.like/l1"
+    },
+    "embed": {
+     "$type": "app.bsky.embed.images#view",
+     "images": [
+      {
+       "thumb": "https://files.example/t.jpg",
+       "fullsize": "https://files.example/f.jpg",
+       "alt": "A hill",
+       "aspectRatio": {
+        "width": 3,
+        "height": 2
+       }
+      },
+      {
+       "thumb": "https://files.example/t2.jpg",
+       "fullsize": "https://files.example/f2.jpg",
+       "alt": ""
+      }
+     ]
+    }
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:frank/app.bsky.feed.post/p2",
+    "cid": "cid-p2",
+    "author": {
+     "did": "did:plc:frank",
+     "handle": "frank.example",
+     "displayName": "Frank",
+     "avatar": "https://files.example/frank.jpg",
+     "labels": []
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "text": "Shared",
+     "createdAt": "2026-01-01T06:00:00.000Z",
+     "langs": [
+      "en"
+     ]
+    },
+    "indexedAt": "2026-01-01T06:00:01.000Z",
+    "labels": [],
+    "replyCount": 1,
+    "repostCount": 2,
+    "likeCount": 3,
+    "quoteCount": 0,
+    "viewer": {
+     "threadMuted": false
+    }
+   },
+   "reason": {
+    "$type": "app.bsky.feed.defs#reasonRepost",
+    "by": {
+     "did": "did:plc:erin",
+     "handle": "erin.example",
+     "displayName": "Erin",
+     "avatar": "https://files.example/erin.jpg",
+     "labels": []
+    },
+    "indexedAt": "2026-01-02T09:00:00.000Z"
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:erin/app.bsky.feed.post/p3",
+    "cid": "cid-p3",
+    "author": {
+     "did": "did:plc:erin",
+     "handle": "erin.example",
+     "displayName": "Erin",
+     "avatar": "https://files.example/erin.jpg",
+     "labels": []
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "text": "From the future",
+     "createdAt": "2031-01-01T00:00:00.000Z",
+     "langs": [
+      "en"
+     ],
+     "reply": {
+      "root": {},
+      "parent": {}
+     }
+    },
+    "indexedAt": "2026-01-02T08:00:00.000Z",
+    "labels": [
+     {
+      "val": "nudity"
+     }
+    ],
+    "replyCount": 1,
+    "repostCount": 2,
+    "likeCount": 3,
+    "quoteCount": 0,
+    "viewer": {
+     "replyDisabled": true
+    }
+   }
+  },
+  {
+   "post": {
+    "uri": "at://broken"
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:erin/app.bsky.feed.post/p4",
+    "cid": "cid-p4",
+    "author": {
+     "did": "did:plc:erin",
+     "handle": "erin.example",
+     "displayName": "Erin",
+     "avatar": "https://files.example/erin.jpg",
+     "labels": []
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "text": "With media and quote",
+     "createdAt": "2026-01-02T07:00:00.000Z",
+     "langs": [
+      "en"
+     ]
+    },
+    "indexedAt": "2026-01-02T07:00:00.000Z",
+    "labels": [],
+    "replyCount": 1,
+    "repostCount": 2,
+    "likeCount": 3,
+    "quoteCount": 0,
+    "viewer": {
+     "threadMuted": false
+    },
+    "embed": {
+     "$type": "app.bsky.embed.recordWithMedia#view",
+     "record": {
+      "record": {
+       "$type": "app.bsky.embed.record#viewRecord",
+       "uri": "at://did:plc:frank/app.bsky.feed.post/q1",
+       "cid": "c",
+       "author": {
+        "did": "did:plc:frank",
+        "handle": "frank.example",
+        "displayName": "",
+        "avatar": "https://files.example/frank.jpg",
+        "labels": []
+       },
+       "value": {
+        "$type": "app.bsky.feed.post",
+        "text": "Quoted",
+        "createdAt": "2026-01-01T00:00:00.000Z"
+       },
+       "indexedAt": "2026-01-01T00:00:01.000Z",
+       "labels": [],
+       "embeds": [
+        {
+         "$type": "app.bsky.embed.images#view",
+         "images": [
+          {
+           "thumb": "https://files.example/q-t.jpg",
+           "fullsize": "https://files.example/q.jpg",
+           "alt": "Inside quote"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "media": {
+      "$type": "app.bsky.embed.video#view",
+      "cid": "v",
+      "playlist": "https://video.example/v.m3u8",
+      "thumbnail": "https://video.example/v.jpg",
+      "alt": "Waves"
+     }
+    }
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:erin/app.bsky.feed.post/p5",
+    "cid": "cid-p5",
+    "author": {
+     "did": "did:plc:erin",
+     "handle": "erin.example",
+     "displayName": "Erin",
+     "avatar": "https://files.example/erin.jpg",
+     "labels": []
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "text": "Blocked quote",
+     "createdAt": "2026-01-02T06:00:00.000Z",
+     "langs": [
+      "en"
+     ]
+    },
+    "indexedAt": "2026-01-02T06:00:00.000Z",
+    "labels": [],
+    "replyCount": 1,
+    "repostCount": 2,
+    "likeCount": 3,
+    "quoteCount": 0,
+    "viewer": {
+     "threadMuted": false
+    },
+    "embed": {
+     "$type": "app.bsky.embed.record#view",
+     "record": {
+      "$type": "app.bsky.embed.record#viewBlocked",
+      "uri": "at://x",
+      "blocked": true
+     }
+    }
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:erin/app.bsky.feed.post/p6",
+    "cid": "cid-p6",
+    "author": {
+     "did": "did:plc:erin",
+     "handle": "erin.example",
+     "displayName": "Erin",
+     "avatar": "https://files.example/erin.jpg",
+     "labels": []
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "text": "New kind",
+     "createdAt": "2026-01-02T05:00:00.000Z",
+     "langs": [
+      "en"
+     ]
+    },
+    "indexedAt": "2026-01-02T05:00:00.000Z",
+    "labels": [],
+    "replyCount": 1,
+    "repostCount": 2,
+    "likeCount": 3,
+    "quoteCount": 0,
+    "viewer": {
+     "threadMuted": false
+    },
+    "embed": {
+     "$type": "app.bsky.embed.hologram#view",
+     "x": 1
+    }
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:erin/app.bsky.feed.post/p7",
+    "cid": "cid-p7",
+    "author": {
+     "did": "did:plc:erin",
+     "handle": "erin.example",
+     "displayName": "Erin",
+     "avatar": "https://files.example/erin.jpg",
+     "labels": []
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "text": "A feed",
+     "createdAt": "2026-01-02T04:00:00.000Z",
+     "langs": [
+      "en"
+     ]
+    },
+    "indexedAt": "2026-01-02T04:00:00.000Z",
+    "labels": [],
+    "replyCount": 1,
+    "repostCount": 2,
+    "likeCount": 3,
+    "quoteCount": 0,
+    "viewer": {
+     "threadMuted": false
+    },
+    "embed": {
+     "$type": "app.bsky.embed.record#view",
+     "record": {
+      "$type": "app.bsky.feed.defs#generatorView",
+      "uri": "at://y"
+     }
+    }
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:erin/app.bsky.feed.post/p8",
+    "cid": "cid-p8",
+    "author": {
+     "did": "did:plc:erin",
+     "handle": "erin.example",
+     "displayName": "Erin",
+     "avatar": "https://files.example/erin.jpg",
+     "labels": []
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "text": "A link",
+     "createdAt": "not a date",
+     "langs": [
+      "en"
+     ]
+    },
+    "indexedAt": "2026-01-02T03:00:00.000Z",
+    "labels": [],
+    "replyCount": 1,
+    "repostCount": 2,
+    "likeCount": 3,
+    "quoteCount": 0,
+    "viewer": {
+     "threadMuted": false
+    },
+    "embed": {
+     "$type": "app.bsky.embed.external#view",
+     "external": {
+      "uri": "https://site.example/x",
+      "title": "Title",
+      "description": "About",
+      "thumb": "https://files.example/x.jpg"
+     }
+    }
+   }
+  }
+ ]
+}

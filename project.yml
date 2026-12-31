@@ -1,0 +1,92 @@
+name: FeedHafen
+options:
+  createIntermediateGroups: true
+  developmentLanguage: en
+  deploymentTarget:
+    macOS: "27.0"
+    iOS: "27.0"
+packages:
+  SocialCore:
+    path: Packages/SocialCore
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    ARCHS: arm64
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "16" # raise it when Shortcuts actions change, or the system keeps the old ones
+targets:
+  FeedHafen:
+    type: application
+    platform: auto
+    supportedDestinations: [macOS, iOS]
+    sources:
+      - path: App
+        excludes: [About/AboutView-LICENSE, Info.plist]
+      - path: LICENSE # no extension: must be named as a resource
+        buildPhase: resources
+    configFiles:
+      Debug: Config/Signing.xcconfig
+      Release: Config/Signing.xcconfig
+    dependencies:
+      - package: SocialCore
+      - target: Share
+      - sdk: AVKit.framework # VideoPlayer alone does not load it, and the first video would crash
+    settings:
+      base:
+        ENTITLEMENTS: FeedHafen # used by Config/Sync.xcconfig
+        INFOPLIST_FILE: App/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        PRODUCT_NAME: FeedHafen
+        PRODUCT_MODULE_NAME: FeedHafen
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: true
+        INFOPLIST_KEY_CFBundleDisplayName: FeedHafen
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: false # only HTTPS and hashes
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.social-networking
+        INFOPLIST_KEY_UILaunchScreen_Generation: true
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: true
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: FeedHafen adds pictures to your library when you choose “Save Image”.
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ENABLE_APP_SANDBOX: true
+        ENABLE_OUTGOING_NETWORK_CONNECTIONS: true
+        ENABLE_USER_SELECTED_FILES: readwrite # pictures for posts, saving pictures
+        ENABLE_HARDENED_RUNTIME: true
+        LOCALIZATION_PREFERS_STRING_CATALOGS: true
+        SWIFT_EMIT_LOC_STRINGS: true
+  Share: # FeedHafen in the share menu of other apps (A30)
+    type: app-extension
+    platform: auto
+    supportedDestinations: [macOS, iOS]
+    sources:
+      - path: Share
+        excludes: [Info.plist]
+      - path: App/PrivacyInfo.xcprivacy
+        buildPhase: resources
+      - path: Share/Page.js
+        buildPhase: resources
+    configFiles:
+      Debug: Config/Signing.xcconfig
+      Release: Config/Signing.xcconfig
+    dependencies:
+      - package: SocialCore
+    settings:
+      base:
+        ENTITLEMENTS: Share
+        INFOPLIST_FILE: Share/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).share
+        PRODUCT_NAME: FeedHafenShare
+        GENERATE_INFOPLIST_FILE: true
+        INFOPLIST_KEY_CFBundleDisplayName: FeedHafen
+        TARGETED_DEVICE_FAMILY: "1,2"
+        APPLICATION_EXTENSION_API_ONLY: true
+        ENABLE_APP_SANDBOX: true
+        ENABLE_HARDENED_RUNTIME: true
+        LOCALIZATION_PREFERS_STRING_CATALOGS: true
+        SWIFT_EMIT_LOC_STRINGS: true
+schemes:
+  FeedHafen:
+    build:
+      targets:
+        FeedHafen: all

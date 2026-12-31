@@ -1,0 +1,9 @@
+// Builds without a developer team. Personal values belong in Signing.local.xcconfig (not in Git).
+APP_BUNDLE_ID = org.example.feedhafen
+DEVELOPMENT_TEAM =
+CODE_SIGN_STYLE = Automatic
+CODE_SIGN_IDENTITY = -
+CODE_SIGNING_REQUIRED = NO
+// Where the share menu leaves drafts for the app (A30). Empty without a team: then FeedHafen cannot receive anything.
+SHARE_GROUP =
+#include? "Signing.local.xcconfig"

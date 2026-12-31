@@ -1,0 +1,73 @@
+[
+ {
+  "id": "502",
+  "uri": "https://social.example/statuses/502",
+  "url": "https://social.example/@x/502",
+  "created_at": "2026-01-03T12:00:00.000000Z",
+  "account": {
+   "id": "6",
+   "username": "dave",
+   "acct": "dave",
+   "display_name": "Dave",
+   "avatar": "https://files.example/6.png",
+   "url": "https://social.example/@dave"
+  },
+  "content": "",
+  "spoiler_text": "",
+  "sensitive": false,
+  "visibility": "public",
+  "in_reply_to_id": null,
+  "media_attachments": [],
+  "poll": null,
+  "reblog": {
+   "id": "501",
+   "uri": "https://social.example/statuses/501",
+   "url": "https://social.example/@x/501",
+   "created_at": "2026-01-03T10:00:00.000000Z",
+   "account": {
+    "id": "5",
+    "username": "carol",
+    "acct": "carol@photos.example",
+    "display_name": "Carol",
+    "avatar": "https://files.example/5.png",
+    "url": "https://social.example/@carol@photos.example"
+   },
+   "content": "A pier",
+   "spoiler_text": "",
+   "sensitive": false,
+   "visibility": "public",
+   "in_reply_to_id": null,
+   "media_attachments": [
+    {
+     "id": "9",
+     "type": "image",
+     "url": "https://files.example/p.jpg",
+     "preview_url": "https://files.example/p-s.jpg",
+     "description": null,
+     "meta": null,
+     "is_nsfw": 0
+    }
+   ],
+   "poll": null,
+   "reblog": null,
+   "replies_count": 1,
+   "reblogs_count": 2,
+   "favourites_count": 3,
+   "favourited": false,
+   "reblogged": false,
+   "_v": 1,
+   "pf_type": "photo",
+   "place": null,
+   "taggedPeople": [],
+   "liked_by": {
+    "username": null,
+    "others": false
+   }
+  },
+  "replies_count": 1,
+  "reblogs_count": 2,
+  "favourites_count": 3,
+  "favourited": false,
+  "reblogged": false
+ }
+]

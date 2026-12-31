@@ -1,0 +1,5576 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@" : {
+      "shouldTranslate" : false
+    },
+    "%@ %@" : {
+      "shouldTranslate" : false
+    },
+    "%@ (%@)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (%2$@)"
+          }
+        }
+      }
+    },
+    "%@ (%@) has to follow this person first." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (%2$@) muss dieser Person dafür erst folgen."
+          }
+        }
+      }
+    },
+    "%@ and this person no longer see each other’s posts, in other apps as well. Anyone can look up who blocks whom there." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ und diese Person sehen ihre Beiträge gegenseitig nicht mehr, auch in anderen Apps. Wer wen blockiert, ist dort öffentlich einsehbar."
+          }
+        }
+      }
+    },
+    "%@ and this person no longer see each other’s posts, in other apps as well. Following ends on both sides." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ und diese Person sehen ihre Beiträge gegenseitig nicht mehr, auch in anderen Apps. Das Folgen endet auf beiden Seiten."
+          }
+        }
+      }
+    },
+    "%@ does not offer this." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ bietet das nicht an."
+          }
+        }
+      }
+    },
+    "%@ edited a post" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ hat einen Beitrag geändert"
+          }
+        }
+      }
+    },
+    "%@ favorited a post you shared" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ favorisiert einen von dir geteilten Beitrag"
+          }
+        }
+      }
+    },
+    "%@ favorited your post" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ favorisiert deinen Beitrag"
+          }
+        }
+      }
+    },
+    "%@ follows you" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ folgt dir"
+          }
+        }
+      }
+    },
+    "%@ has to follow this person first." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ muss dieser Person dafür erst folgen."
+          }
+        }
+      }
+    },
+    "%@ mentioned you" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ hat dich erwähnt"
+          }
+        }
+      }
+    },
+    "%@ no longer sees posts of this person, in other apps as well. The person is not told." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ sieht keine Beiträge dieser Person mehr, auch in anderen Apps. Die Person erfährt es nicht."
+          }
+        }
+      }
+    },
+    "%@ posted something new" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ hat etwas Neues geschrieben"
+          }
+        }
+      }
+    },
+    "%@ quoted you" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ hat dich zitiert"
+          }
+        }
+      }
+    },
+    "%@ replied to you" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ hat dir geantwortet"
+          }
+        }
+      }
+    },
+    "%@ shared" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ hat geteilt"
+          }
+        }
+      }
+    },
+    "%@ shared a post you shared" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ hat einen von dir geteilten Beitrag geteilt"
+          }
+        }
+      }
+    },
+    "%@ shared your post" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ hat deinen Beitrag geteilt"
+          }
+        }
+      }
+    },
+    "%@ would like to follow you" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ möchte dir folgen"
+          }
+        }
+      }
+    },
+    "%@ · @%@" : {
+      "shouldTranslate" : false
+    },
+    "%@ – right-click for more" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ – Rechtsklick für mehr"
+          }
+        }
+      }
+    },
+    "%@: %@" : {
+      "shouldTranslate" : false
+    },
+    "%lld characters left" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld character left"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld characters left"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch %lld Zeichen"
+          }
+        }
+      }
+    },
+    "%lld likes" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld like"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld likes"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Favorit"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Favoriten"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld new" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld neu"
+          }
+        }
+      }
+    },
+    "%lld new posts" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld new post"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld new posts"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld neuer Beitrag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld neue Beiträge"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld notifications" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld notification"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld notifications"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Mitteilung"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Mitteilungen"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld of %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld von %2$lld"
+          }
+        }
+      }
+    },
+    "%lld participants" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld participant"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld participants"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Person"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Teilnehmende"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld people" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Personen"
+          }
+        }
+      }
+    },
+    "%lld points" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Punkt"
+          }
+        }
+      }
+    },
+    "%lld posts" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld post"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld posts"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Beitrag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Beiträge"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld posts above" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld post above"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld posts above"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Beitrag darüber"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Beiträge darüber"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld replies" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld reply"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld replies"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Antwort"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Antworten"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld shares" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld share"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld shares"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld-mal geteilt"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld-mal geteilt"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "**Bluesky and Eurosky:** Enter your handle and an app password. “Create App Password…” opens the page for it in the browser." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Bluesky und Eurosky:** Gib deinen Kontonamen und ein App-Passwort ein. „App-Passwort erstellen …“ öffnet die Seite dafür im Browser."
+          }
+        }
+      }
+    },
+    "**Mastodon and Pixelfed:** Enter the name of your server. You allow access on its page in the browser." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Mastodon und Pixelfed:** Gib den Namen deines Servers ein. Den Zugriff erlaubst du auf dessen Seite im Browser."
+          }
+        }
+      }
+    },
+    "@%@ · %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "A click on a post opens its conversation, a click on a name the profile, a click on a hashtag its newest posts." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Klick auf einen Beitrag öffnet die Unterhaltung, ein Klick auf einen Namen das Profil, ein Klick auf einen Hashtag dessen neueste Beiträge."
+          }
+        }
+      }
+    },
+    "A hashtag has only letters, digits and “_”, and not only digits." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Hashtag besteht nur aus Buchstaben, Ziffern und „_“, und nicht nur aus Ziffern."
+          }
+        }
+      }
+    },
+    "A picture description is too long." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Bildbeschreibung ist zu lang."
+          }
+        }
+      }
+    },
+    "A poll has ended" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Umfrage ist beendet"
+          }
+        }
+      }
+    },
+    "A poll needs at least two different answers." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Umfrage braucht mindestens zwei verschiedene Antworten."
+          }
+        }
+      }
+    },
+    "A post can have either pictures or a card." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Beitrag kann entweder Bilder oder eine Karte haben."
+          }
+        }
+      }
+    },
+    "A post can have either pictures or a poll." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Beitrag kann entweder Bilder oder eine Umfrage haben."
+          }
+        }
+      }
+    },
+    "A post is already being written in FeedHafen. Finish it first." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In FeedHafen wird schon ein Beitrag geschrieben. Schließe ihn erst ab."
+          }
+        }
+      }
+    },
+    "A post is missing here. It was deleted or is not visible to this account." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hier fehlt ein Beitrag. Er wurde gelöscht oder ist für dieses Konto nicht sichtbar."
+          }
+        }
+      }
+    },
+    "A reply" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antwort"
+          }
+        }
+      }
+    },
+    "About FeedHafen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über FeedHafen"
+          }
+        }
+      }
+    },
+    "Account" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konto"
+          }
+        }
+      }
+    },
+    "Accounts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konten"
+          }
+        }
+      }
+    },
+    "Accounts and reading positions are shared through your iCloud. Sign in on one device and the account appears on the others. This needs iCloud Keychain on every device." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konten und Lesestellen werden über deine iCloud abgeglichen. Melde dich auf einem Gerät an, dann erscheint das Konto auch auf den anderen. Dafür muss auf jedem Gerät der iCloud-Schlüsselbund eingeschaltet sein."
+          }
+        }
+      }
+    },
+    "Acting as %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Handelndes Konto: %@"
+          }
+        }
+      }
+    },
+    "Actions" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktionen"
+          }
+        }
+      }
+    },
+    "Add" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinzufügen"
+          }
+        }
+      }
+    },
+    "Add Account" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konto hinzufügen"
+          }
+        }
+      }
+    },
+    "Add Accounts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konten hinzufügen"
+          }
+        }
+      }
+    },
+    "Add Account…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konto hinzufügen …"
+          }
+        }
+      }
+    },
+    "Add Answer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antwort hinzufügen"
+          }
+        }
+      }
+    },
+    "Add Description" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beschreibung ergänzen"
+          }
+        }
+      }
+    },
+    "Add Hashtag" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hashtag hinzufügen"
+          }
+        }
+      }
+    },
+    "Add Picture" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bild hinzufügen"
+          }
+        }
+      }
+    },
+    "Add an account in FeedHafen first." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Füge zuerst in FeedHafen ein Konto hinzu."
+          }
+        }
+      }
+    },
+    "Add an account to see its posts here." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Füge ein Konto hinzu, um hier dessen Beiträge zu sehen."
+          }
+        }
+      }
+    },
+    "Add Server" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server hinzufügen"
+          }
+        }
+      }
+    },
+    "Add your comment" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schreibe etwas dazu"
+          }
+        }
+      }
+    },
+    "All Accounts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Konten"
+          }
+        }
+      }
+    },
+    "All your accounts are asked for them." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Danach werden alle deine Konten gefragt."
+          }
+        }
+      }
+    },
+    "A harbor for all your accounts." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Hafen für alle deine Konten."
+          }
+        }
+      }
+    },
+    "Always Show Sensitive Media" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heikle Medien immer anzeigen"
+          }
+        }
+      }
+    },
+    "An answer may have at most %lld characters." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Antwort darf höchstens %lld Zeichen haben."
+          }
+        }
+      }
+    },
+    "An orange triangle means that something is wrong with an account. If its sign-in has expired, choose “Sign In Again…” in its menu." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein oranges Dreieck bedeutet, dass mit einem Konto etwas nicht stimmt. Ist die Anmeldung abgelaufen, wähle in seinem Menü „Erneut anmelden …“."
+          }
+        }
+      }
+    },
+    "Answer %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antwort %lld"
+          }
+        }
+      }
+    },
+    "App Password" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App-Passwort"
+          }
+        }
+      }
+    },
+    "Appearance" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Darstellung"
+          }
+        }
+      }
+    },
+    "Ask Before Following" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vor dem Folgen fragen"
+          }
+        }
+      }
+    },
+    "Ask Before Publishing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vor dem Veröffentlichen fragen"
+          }
+        }
+      }
+    },
+    "Ask Before Sharing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vor dem Teilen fragen"
+          }
+        }
+      }
+    },
+    "At least one picture has no description. People who cannot see it will not know what it shows." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mindestens ein Bild hat keine Beschreibung. Wer es nicht sehen kann, erfährt nicht, was darauf ist."
+          }
+        }
+      }
+    },
+    "Audio" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Audio"
+          }
+        }
+      }
+    },
+    "Author" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verfasser"
+          }
+        }
+      }
+    },
+    "Back" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurück"
+          }
+        }
+      }
+    },
+    "Back to the whole post" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurück zum ganzen Beitrag"
+          }
+        }
+      }
+    },
+    "Back to the left" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurück nach links"
+          }
+        }
+      }
+    },
+    "Back to where you stopped reading" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurück zur Stelle, an der du aufgehört hast"
+          }
+        }
+      }
+    },
+    "Before publishing, sharing and following, a shortcut asks. You can turn that off in the action." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vor dem Veröffentlichen, Teilen und Folgen fragt der Kurzbefehl nach. Das kannst du in der Aktion abschalten."
+          }
+        }
+      }
+    },
+    "Below every post you can reply, share and favorite. The account that received the post acts." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unter jedem Beitrag kannst du antworten, teilen und favorisieren. Es handelt das Konto, bei dem der Beitrag ankam."
+          }
+        }
+      }
+    },
+    "Block" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blockieren"
+          }
+        }
+      }
+    },
+    "Block %@?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ blockieren?"
+          }
+        }
+      }
+    },
+    "Blocked" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blockiert"
+          }
+        }
+      }
+    },
+    "Block…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blockieren …"
+          }
+        }
+      }
+    },
+    "Build" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Build"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
+          }
+        }
+      }
+    },
+    "Check the server name or handle." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfe den Servernamen oder Kontonamen."
+          }
+        }
+      }
+    },
+    "Choose Account" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konto wählen"
+          }
+        }
+      }
+    },
+    "Choose the account at the top of the draft. The bar below inserts pictures, mentions, hashtags and links, with Mastodon polls as well." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Konto wählst du oben im Entwurf. Die Leiste unten fügt Bilder, Erwähnungen, Hashtags und Links ein, bei Mastodon auch Umfragen."
+          }
+        }
+      }
+    },
+    "Clear Search" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suche löschen"
+          }
+        }
+      }
+    },
+    "Content Warning" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inhaltswarnung"
+          }
+        }
+      }
+    },
+    "Content warning" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inhaltswarnung"
+          }
+        }
+      }
+    },
+    "Continue in Browser" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Browser fortfahren"
+          }
+        }
+      }
+    },
+    "Conversation" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unterhaltung"
+          }
+        }
+      }
+    },
+    "Copy Description" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beschreibung kopieren"
+          }
+        }
+      }
+    },
+    "Copy Handle" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontoname kopieren"
+          }
+        }
+      }
+    },
+    "Copy Image" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bild kopieren"
+          }
+        }
+      }
+    },
+    "Copy Link" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link kopieren"
+          }
+        }
+      }
+    },
+    "Copy Profile Link" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profillink kopieren"
+          }
+        }
+      }
+    },
+    "Copy Text" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text kopieren"
+          }
+        }
+      }
+    },
+    "Count" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anzahl"
+          }
+        }
+      }
+    },
+    "Create App Password…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App-Passwort erstellen …"
+          }
+        }
+      }
+    },
+    "Date" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datum"
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Löschen"
+          }
+        }
+      }
+    },
+    "Delete Folder" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordner löschen"
+          }
+        }
+      }
+    },
+    "Delete Folder…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordner löschen …"
+          }
+        }
+      }
+    },
+    "Delete the folder “%@”?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den Ordner „%@“ löschen?"
+          }
+        }
+      }
+    },
+    "Delete this post?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diesen Beitrag löschen?"
+          }
+        }
+      }
+    },
+    "Delete…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Löschen …"
+          }
+        }
+      }
+    },
+    "Describe the picture for people who cannot see it" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beschreibe das Bild für alle, die es nicht sehen können"
+          }
+        }
+      }
+    },
+    "Describe your pictures, so that people who cannot see them know what they show." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beschreibe deine Bilder, damit auch Menschen, die sie nicht sehen können, wissen, was sie zeigen."
+          }
+        }
+      }
+    },
+    "Description" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beschreibung"
+          }
+        }
+      }
+    },
+    "Design & Development" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestaltung & Entwicklung"
+          }
+        }
+      }
+    },
+    "Details are a little smaller." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einzelheiten sind etwas kleiner."
+          }
+        }
+      }
+    },
+    "Discard" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwerfen"
+          }
+        }
+      }
+    },
+    "Discard this post?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beitrag verwerfen?"
+          }
+        }
+      }
+    },
+    "Discover" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entdecken"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig"
+          }
+        }
+      }
+    },
+    "Edit Folder" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordner bearbeiten"
+          }
+        }
+      }
+    },
+    "Edit Folder…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordner bearbeiten …"
+          }
+        }
+      }
+    },
+    "Edited post" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geänderter Beitrag"
+          }
+        }
+      }
+    },
+    "Ended" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beendet"
+          }
+        }
+      }
+    },
+    "Ends %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Endet %@"
+          }
+        }
+      }
+    },
+    "Ends after" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Endet nach"
+          }
+        }
+      }
+    },
+    "Enter something to search for." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib etwas ein, wonach gesucht werden soll."
+          }
+        }
+      }
+    },
+    "Everyone" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle"
+          }
+        }
+      }
+    },
+    "Everyone, unlisted" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle, nicht gelistet"
+          }
+        }
+      }
+    },
+    "Example Person" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beispielperson"
+          }
+        }
+      }
+    },
+    "Explore" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entdecken"
+          }
+        }
+      }
+    },
+    "Favorite" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorisieren"
+          }
+        }
+      }
+    },
+    "Favorite ${post}" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${post} favorisieren"
+          }
+        }
+      }
+    },
+    "Favorite Post" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beitrag favorisieren"
+          }
+        }
+      }
+    },
+    "Favorite as…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorisieren als …"
+          }
+        }
+      }
+    },
+    "Favorited by" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorisiert von"
+          }
+        }
+      }
+    },
+    "Favorites" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoriten"
+          }
+        }
+      }
+    },
+    "Favorites a post, or takes it back. The account that received the post acts." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorisiert einen Beitrag oder nimmt das zurück. Es handelt das Konto, bei dem der Beitrag ankam."
+          }
+        }
+      }
+    },
+    "FeedHafen Help" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FeedHafen-Hilfe"
+          }
+        }
+      }
+    },
+    "FeedHafen brings your Mastodon, Pixelfed, Bluesky and Eurosky accounts together: read, reply, share and post in one place. It talks directly to your services, without a server of its own." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FeedHafen bündelt deine Konten bei Mastodon, Pixelfed, Bluesky und Eurosky: lesen, antworten, teilen und posten an einer Stelle. Die App spricht direkt mit deinen Diensten, ohne eigenen Server."
+          }
+        }
+      }
+    },
+    "FeedHafen is protected by copyright. All rights reserved. It is provided without warranty." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FeedHafen ist urheberrechtlich geschützt. Alle Rechte vorbehalten. Die App wird ohne Gewähr bereitgestellt."
+          }
+        }
+      }
+    },
+    "FeedHafen signs in with an app password, which also reaches your other devices. You create it on a page of Bluesky, for Eurosky as well. Do not use your main password." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FeedHafen meldet sich mit einem App-Passwort an, das auch auf deinen anderen Geräten gilt. Du erstellst es auf einer Seite von Bluesky, auch für Eurosky. Verwende nicht dein Hauptpasswort."
+          }
+        }
+      }
+    },
+    "FeedHafen talks directly to your services and has no server of its own." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FeedHafen spricht direkt mit deinen Diensten und hat keinen eigenen Server."
+          }
+        }
+      }
+    },
+    "Fetching the pictures…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bilder werden geholt …"
+          }
+        }
+      }
+    },
+    "Find Post by Link" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beitrag zu Link finden"
+          }
+        }
+      }
+    },
+    "Find posts, people and hashtags, or paste the link to a post." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finde Beiträge, Personen und Hashtags, oder füge den Link zu einem Beitrag ein."
+          }
+        }
+      }
+    },
+    "Find the post at ${link}" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beitrag unter ${link} finden"
+          }
+        }
+      }
+    },
+    "Finds hashtags that match a word. Bluesky and Eurosky have no list of hashtags." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Findet Hashtags zu einem Wort. Bluesky und Eurosky haben keine Liste von Hashtags."
+          }
+        }
+      }
+    },
+    "Finds the post behind a web link, for example from the share menu." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Findet den Beitrag hinter einem Weblink, zum Beispiel aus dem Teilen-Menü."
+          }
+        }
+      }
+    },
+    "Folder" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordner"
+          }
+        }
+      }
+    },
+    "Folders" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordner"
+          }
+        }
+      }
+    },
+    "Follow" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folgen"
+          }
+        }
+      }
+    },
+    "Follow ${person}" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${person} folgen"
+          }
+        }
+      }
+    },
+    "Follow %@?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ folgen?"
+          }
+        }
+      }
+    },
+    "Follow @%@ as @%@ (%@)?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@%1$@ als @%2$@ (%3$@) folgen?"
+          }
+        }
+      }
+    },
+    "Follow or Unfollow…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folgen oder entfolgen …"
+          }
+        }
+      }
+    },
+    "Follow Person" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Person folgen"
+          }
+        }
+      }
+    },
+    "Follow request" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folgeanfrage"
+          }
+        }
+      }
+    },
+    "Followers" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Follower"
+          }
+        }
+      }
+    },
+    "Following" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folgt"
+          }
+        }
+      }
+    },
+    "Follows a person, or takes it back. The account that found the person acts." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folgt einer Person oder nimmt es zurück. Es handelt das Konto, das die Person gefunden hat."
+          }
+        }
+      }
+    },
+    "Follows you" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folgt dir"
+          }
+        }
+      }
+    },
+    "For a shortcut in the share menu, let it receive URLs and start with “Find Post by Link”." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für einen Kurzbefehl im Teilen-Menü lass ihn URLs empfangen und mit „Beitrag zu Link finden“ beginnen."
+          }
+        }
+      }
+    },
+    "Forward" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorwärts"
+          }
+        }
+      }
+    },
+    "From Photos…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus Fotos …"
+          }
+        }
+      }
+    },
+    "From a File…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus einer Datei …"
+          }
+        }
+      }
+    },
+    "Get ${post} as Markdown" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${post} als Markdown ausgeben"
+          }
+        }
+      }
+    },
+    "Get Notifications" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitteilungen abrufen"
+          }
+        }
+      }
+    },
+    "Get Post as Markdown" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beitrag als Markdown ausgeben"
+          }
+        }
+      }
+    },
+    "Get Posts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beiträge abrufen"
+          }
+        }
+      }
+    },
+    "Get Posts of Person" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beiträge einer Person abrufen"
+          }
+        }
+      }
+    },
+    "Get Posts with Hashtag" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beiträge mit Hashtag abrufen"
+          }
+        }
+      }
+    },
+    "Get the newest ${count} notifications" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die neuesten ${count} Mitteilungen abrufen"
+          }
+        }
+      }
+    },
+    "Get the newest ${count} posts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die neuesten ${count} Beiträge abrufen"
+          }
+        }
+      }
+    },
+    "Get the newest ${count} posts of ${person}" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die neuesten ${count} Beiträge von ${person} abrufen"
+          }
+        }
+      }
+    },
+    "Get the newest ${count} posts with ${tag}" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die neuesten ${count} Beiträge mit ${tag} abrufen"
+          }
+        }
+      }
+    },
+    "Gets the newest notifications. They stay new in the app." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Holt die neuesten Mitteilungen. In der App bleiben sie neu."
+          }
+        }
+      }
+    },
+    "Gets the newest posts of a person, without replies." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruft die neuesten Beiträge einer Person ab, ohne Antworten."
+          }
+        }
+      }
+    },
+    "Gets the newest posts of your home timelines. Your reading position in the app stays." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Holt die neuesten Beiträge deiner Startseiten. Deine Lesestelle in der App bleibt."
+          }
+        }
+      }
+    },
+    "Choose where to go" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziel auswählen"
+          }
+        }
+      }
+    },
+    "Gets the newest posts with a hashtag." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruft die neuesten Beiträge mit einem Hashtag ab."
+          }
+        }
+      }
+    },
+    "Go to the first new post" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum ersten neuen Beitrag"
+          }
+        }
+      }
+    },
+    "Go to the First New Post" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum ersten neuen Beitrag"
+          }
+        }
+      }
+    },
+    "Go to the newest post" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum neuesten Beitrag"
+          }
+        }
+      }
+    },
+    "Go to the Newest Post" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum neuesten Beitrag"
+          }
+        }
+      }
+    },
+    "Handle" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontoname"
+          }
+        }
+      }
+    },
+    "Hashtag" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hashtag"
+          }
+        }
+      }
+    },
+    "Hashtags" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hashtags"
+          }
+        }
+      }
+    },
+    "Help" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hilfe"
+          }
+        }
+      }
+    },
+    "Hide" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbergen"
+          }
+        }
+      }
+    },
+    "Home" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Startseite"
+          }
+        }
+      }
+    },
+    "Image" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bild"
+          }
+        }
+      }
+    },
+    "Image without description" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bild ohne Beschreibung"
+          }
+        }
+      }
+    },
+    "In a folder you mix posts with certain hashtags and what people write on any Mastodon servers, without an account there. On the Mac and iPad folders are in the sidebar, on iPhone under “Discover”. They do not appear in the home timeline." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In einem Ordner mischst du Beiträge mit bestimmten Hashtags und alles, was auf beliebigen Mastodon-Servern geschrieben wird, auch ohne Konto dort. Auf Mac und iPad stehen Ordner in der Seitenleiste, auf dem iPhone unter „Entdecken“. In der Startseite erscheinen sie nicht."
+          }
+        }
+      }
+    },
+    "In FeedHafen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In FeedHafen"
+          }
+        }
+      }
+    },
+    "In the Browser" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Browser"
+          }
+        }
+      }
+    },
+    "Insert" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einfügen"
+          }
+        }
+      }
+    },
+    "Insert Emoji" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emoji einfügen"
+          }
+        }
+      }
+    },
+    "Insert Hashtag" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hashtag einfügen"
+          }
+        }
+      }
+    },
+    "Insert Link" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link einfügen"
+          }
+        }
+      }
+    },
+    "It is deleted at the service. This cannot be undone." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er wird beim Dienst gelöscht. Das lässt sich nicht rückgängig machen."
+          }
+        }
+      }
+    },
+    "Its credentials and stored posts are deleted from all devices that share your iCloud. The account itself stays." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zugangsdaten und gespeicherte Beiträge werden von allen Geräten mit deiner iCloud gelöscht. Das Konto selbst bleibt bestehen."
+          }
+        }
+      }
+    },
+    "Its credentials and stored posts are deleted from this device. The account itself stays." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zugangsdaten und gespeicherte Beiträge werden von diesem Gerät gelöscht. Das Konto selbst bleibt bestehen."
+          }
+        }
+      }
+    },
+    "Keep Writing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weiterschreiben"
+          }
+        }
+      }
+    },
+    "Keyboard" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tastatur"
+          }
+        }
+      }
+    },
+    "Kind" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Art"
+          }
+        }
+      }
+    },
+    "Kind of Notification" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Art der Mitteilung"
+          }
+        }
+      }
+    },
+    "Larger Text" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Größerer Text"
+          }
+        }
+      }
+    },
+    "Leave empty for all accounts." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leer lassen für alle Konten."
+          }
+        }
+      }
+    },
+    "License" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lizenz"
+          }
+        }
+      }
+    },
+    "Link" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link"
+          }
+        }
+      }
+    },
+    "Load More" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehr laden"
+          }
+        }
+      }
+    },
+    "Load Older Posts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ältere Beiträge laden"
+          }
+        }
+      }
+    },
+    "Loading Notifications…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitteilungen werden geladen …"
+          }
+        }
+      }
+    },
+    "Loading Posts…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beiträge werden geladen …"
+          }
+        }
+      }
+    },
+    "Made with curiosity." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Neugier gemacht."
+          }
+        }
+      }
+    },
+    "Main Window" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hauptfenster"
+          }
+        }
+      }
+    },
+    "Markdown" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markdown"
+          }
+        }
+      }
+    },
+    "Mastodon and Pixelfed offer “Explore”, “Server” and “World”, Bluesky and Eurosky your pinned feeds." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mastodon und Pixelfed bieten „Entdecken“, „Server“ und „World“, Bluesky und Eurosky deine angehefteten Feeds."
+          }
+        }
+      }
+    },
+    "Mention" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erwähnung"
+          }
+        }
+      }
+    },
+    "Mention Someone" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jemanden erwähnen"
+          }
+        }
+      }
+    },
+    "Mentioned people" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erwähnte Personen"
+          }
+        }
+      }
+    },
+    "Mention…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erwähnen …"
+          }
+        }
+      }
+    },
+    "Message from the service" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nachricht vom Dienst"
+          }
+        }
+      }
+    },
+    "More" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehr"
+          }
+        }
+      }
+    },
+    "Mute" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stummschalten"
+          }
+        }
+      }
+    },
+    "Mute %@?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ stummschalten?"
+          }
+        }
+      }
+    },
+    "Muted" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stummgeschaltet"
+          }
+        }
+      }
+    },
+    "Mute…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stummschalten …"
+          }
+        }
+      }
+    },
+    "My Profile" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mein Profil"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        }
+      }
+    },
+    "New" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu"
+          }
+        }
+      }
+    },
+    "New Folder" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer Ordner"
+          }
+        }
+      }
+    },
+    "New Folder…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer Ordner …"
+          }
+        }
+      }
+    },
+    "New Post" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer Beitrag"
+          }
+        }
+      }
+    },
+    "New Post With This Account" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer Beitrag mit diesem Konto"
+          }
+        }
+      }
+    },
+    "New follower" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer Follower"
+          }
+        }
+      }
+    },
+    "New post" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer Beitrag"
+          }
+        }
+      }
+    },
+    "New Posts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Beiträge"
+          }
+        }
+      }
+    },
+    "New posts appear in the notifications of %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Beiträge erscheinen in den Mitteilungen von %@."
+          }
+        }
+      }
+    },
+    "New posts arrive when the app starts, when you come back to it, every two minutes while it is open, and when you refresh: with the button, or by pulling the list down at its top. Your place stays." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Beiträge kommen beim Start der App, bei der Rückkehr zu ihr, alle zwei Minuten bei offener App und beim Aktualisieren: über den Knopf oder indem du die Liste ganz oben nach unten ziehst. Deine Lesestelle bleibt."
+          }
+        }
+      }
+    },
+    "New posts by %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Beiträge von %@"
+          }
+        }
+      }
+    },
+    "Next column; on the right through person, links, pictures and quote" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächste Spalte, rechts durch Person, Links, Bilder und Zitat"
+          }
+        }
+      }
+    },
+    "Next and previous post" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächster und voriger Beitrag"
+          }
+        }
+      }
+    },
+    "Next Picture" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächstes Bild"
+          }
+        }
+      }
+    },
+    "No Notifications" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Mitteilungen"
+          }
+        }
+      }
+    },
+    "No Post Selected" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Beitrag ausgewählt"
+          }
+        }
+      }
+    },
+    "No Posts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Beiträge"
+          }
+        }
+      }
+    },
+    "No account with this handle was found." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zu diesem Kontonamen wurde kein Konto gefunden."
+          }
+        }
+      }
+    },
+    "No accounts yet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine Konten"
+          }
+        }
+      }
+    },
+    "No connection. Check your network and the server name." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Verbindung. Prüfe dein Netzwerk und den Servernamen."
+          }
+        }
+      }
+    },
+    "No connection. Sending is possible again as soon as you are online." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Verbindung. Senden geht wieder, sobald du online bist."
+          }
+        }
+      }
+    },
+    "No hashtags found." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Hashtags gefunden."
+          }
+        }
+      }
+    },
+    "No older posts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine älteren Beiträge"
+          }
+        }
+      }
+    },
+    "No posts are deleted." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beiträge werden dabei nicht gelöscht."
+          }
+        }
+      }
+    },
+    "No replies yet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine Antworten"
+          }
+        }
+      }
+    },
+    "Nobody found." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niemand gefunden."
+          }
+        }
+      }
+    },
+    "Nobody is mentioned. Only you will see this post." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niemand ist erwähnt. Nur du wirst diesen Beitrag sehen."
+          }
+        }
+      }
+    },
+    "Nobody yet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch niemand"
+          }
+        }
+      }
+    },
+    "Not every picture could be fetched." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht alle Bilder ließen sich holen."
+          }
+        }
+      }
+    },
+    "Not sent. %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht gesendet. %@"
+          }
+        }
+      }
+    },
+    "Nothing from %@. Not every server searches posts." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts von %@. Nicht jeder Server durchsucht Beiträge."
+          }
+        }
+      }
+    },
+    "Notification" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitteilung"
+          }
+        }
+      }
+    },
+    "Notifications" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitteilungen"
+          }
+        }
+      }
+    },
+    "Notify About New Posts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über neue Beiträge benachrichtigen"
+          }
+        }
+      }
+    },
+    "Notify Me" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benachrichtigen"
+          }
+        }
+      }
+    },
+    "Notify me about new posts of ${person}" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über neue Beiträge von ${person} benachrichtigen"
+          }
+        }
+      }
+    },
+    "Notify Me…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benachrichtigen …"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "On the Mac and iPad you find them above the posts of an account, on iPhone under “Discover”. A server can switch timelines off." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf Mac und iPad findest du sie über den Beiträgen eines Kontos, auf dem iPhone unter „Entdecken“. Ein Server kann Timelines abschalten."
+          }
+        }
+      }
+    },
+    "One for each picture, in the same order." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine je Bild, in derselben Reihenfolge."
+          }
+        }
+      }
+    },
+    "One of the pictures could not be prepared." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eines der Bilder ließ sich nicht vorbereiten."
+          }
+        }
+      }
+    },
+    "Only on this device. Sign in again to use it on your other devices." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur auf diesem Gerät. Melde dich erneut an, um es auf deinen anderen Geräten zu nutzen."
+          }
+        }
+      }
+    },
+    "Only the people mentioned can see this post." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur die Erwähnten können diesen Beitrag sehen."
+          }
+        }
+      }
+    },
+    "Only visible to %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur sichtbar für %@"
+          }
+        }
+      }
+    },
+    "Open" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnen"
+          }
+        }
+      }
+    },
+    "Open FeedHafen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FeedHafen öffnen"
+          }
+        }
+      }
+    },
+    "Open FeedHafen at ${place}" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FeedHafen öffnen bei ${place}"
+          }
+        }
+      }
+    },
+    "Open FeedHafen at ${place} ${account}" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FeedHafen öffnen bei ${place} ${account}"
+          }
+        }
+      }
+    },
+    "Open Original" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Original öffnen"
+          }
+        }
+      }
+    },
+    "Open Settings Page" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen öffnen"
+          }
+        }
+      }
+    },
+    "Open the closed main window" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschlossenes Hauptfenster öffnen"
+          }
+        }
+      }
+    },
+    "Open the marked post" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markierten Beitrag öffnen"
+          }
+        }
+      }
+    },
+    "Open Web Pages" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Webseiten öffnen"
+          }
+        }
+      }
+    },
+    "Open in Browser" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Browser öffnen"
+          }
+        }
+      }
+    },
+    "Open on the Web" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Web öffnen"
+          }
+        }
+      }
+    },
+    "Opens a draft in FeedHafen. You send it there." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet einen Entwurf in FeedHafen. Gesendet wird er dort."
+          }
+        }
+      }
+    },
+    "Opens FeedHafen at home, notifications, search or an account." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet FeedHafen bei Startseite, Mitteilungen, Suche oder einem Konto."
+          }
+        }
+      }
+    },
+    "Other" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonstiges"
+          }
+        }
+      }
+    },
+    "Pages in FeedHafen do not know your sign-ins and extensions from the browser." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In FeedHafen gelten deine Anmeldungen und Erweiterungen aus dem Browser nicht."
+          }
+        }
+      }
+    },
+    "Pass On" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weitergeben"
+          }
+        }
+      }
+    },
+    "Pass On To…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weitergeben an …"
+          }
+        }
+      }
+    },
+    "Paste the link to a post into the search to open it here." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Füge den Link zu einem Beitrag in die Suche ein, um ihn hier zu öffnen."
+          }
+        }
+      }
+    },
+    "People" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personen"
+          }
+        }
+      }
+    },
+    "Person" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Person"
+          }
+        }
+      }
+    },
+    "Picture Descriptions" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildbeschreibungen"
+          }
+        }
+      }
+    },
+    "Pictures" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bilder"
+          }
+        }
+      }
+    },
+    "Pictures and web pages open in the app. In the settings you can choose the browser for web pages." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bilder und Webseiten öffnen sich in der App. Für Webseiten kannst du in den Einstellungen den Browser wählen."
+          }
+        }
+      }
+    },
+    "Pixelfed needs at least one picture." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pixelfed braucht mindestens ein Bild."
+          }
+        }
+      }
+    },
+    "Place" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ort"
+          }
+        }
+      }
+    },
+    "Place in FeedHafen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ort in FeedHafen"
+          }
+        }
+      }
+    },
+    "Poll" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Umfrage"
+          }
+        }
+      }
+    },
+    "Poll ended" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Umfrage beendet"
+          }
+        }
+      }
+    },
+    "Polls are only possible at Mastodon." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Umfragen gibt es nur bei Mastodon."
+          }
+        }
+      }
+    },
+    "Post" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beitrag"
+          }
+        }
+      }
+    },
+    "Post This Link…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beitrag mit diesem Link …"
+          }
+        }
+      }
+    },
+    "Post without text" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beitrag ohne Text"
+          }
+        }
+      }
+    },
+    "Posts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beiträge"
+          }
+        }
+      }
+    },
+    "Posts with a written warning stay closed until you open them." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beiträge mit einer Inhaltswarnung bleiben zugeklappt, bis du sie öffnest."
+          }
+        }
+      }
+    },
+    "Posts, people, pictures and accounts have a menu with more commands: right-click, or touch and hold." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beiträge, Personen, Bilder und Konten haben ein Menü mit weiteren Befehlen: Rechtsklick oder gedrückt halten."
+          }
+        }
+      }
+    },
+    "Prepare Post" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beitrag vorbereiten"
+          }
+        }
+      }
+    },
+    "Prepare a post with ${text}" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beitrag mit ${text} vorbereiten"
+          }
+        }
+      }
+    },
+    "Preview" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorschau"
+          }
+        }
+      }
+    },
+    "Previous Picture" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorheriges Bild"
+          }
+        }
+      }
+    },
+    "Privacy" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenschutz"
+          }
+        }
+      }
+    },
+    "Private Reply" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Private Antwort"
+          }
+        }
+      }
+    },
+    "Private mention" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Private Erwähnung"
+          }
+        }
+      }
+    },
+    "Profile" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil"
+          }
+        }
+      }
+    },
+    "Publish ${text} as ${account}" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${text} als ${account} veröffentlichen"
+          }
+        }
+      }
+    },
+    "Publish Post" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beitrag veröffentlichen"
+          }
+        }
+      }
+    },
+    "Publish as @%@ (%@)?\n\n%@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als @%1$@ (%2$@) veröffentlichen?\n\n%3$@"
+          }
+        }
+      }
+    },
+    "Publishes a post with one of your accounts. Asks first, unless you turn that off." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veröffentlicht einen Beitrag mit einem deiner Konten. Fragt vorher nach, solange du das nicht abschaltest."
+          }
+        }
+      }
+    },
+    "Quote" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zitieren"
+          }
+        }
+      }
+    },
+    "Quote…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zitieren …"
+          }
+        }
+      }
+    },
+    "React" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reagieren"
+          }
+        }
+      }
+    },
+    "Read" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lesen"
+          }
+        }
+      }
+    },
+    "Reading" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lesen"
+          }
+        }
+      }
+    },
+    "Refresh" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktualisieren"
+          }
+        }
+      }
+    },
+    "Reload" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu laden"
+          }
+        }
+      }
+    },
+    "Remove %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ entfernen"
+          }
+        }
+      }
+    },
+    "Remove %@?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ entfernen?"
+          }
+        }
+      }
+    },
+    "Remove Account" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konto entfernen"
+          }
+        }
+      }
+    },
+    "Remove Account…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konto entfernen …"
+          }
+        }
+      }
+    },
+    "Remove Answer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antwort entfernen"
+          }
+        }
+      }
+    },
+    "Remove Link Preview" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link-Vorschau entfernen"
+          }
+        }
+      }
+    },
+    "Remove Picture" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bild entfernen"
+          }
+        }
+      }
+    },
+    "Remove from favorites" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorit entfernen"
+          }
+        }
+      }
+    },
+    "Removing an account deletes both. Nothing you see in the app is reported to the services as read." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernst du ein Konto, wird beides gelöscht. Die App meldet den Diensten nicht, was du gelesen hast."
+          }
+        }
+      }
+    },
+    "Removing an account removes it from all your devices." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernst du ein Konto, verschwindet es von allen deinen Geräten."
+          }
+        }
+      }
+    },
+    "Replies" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antworten"
+          }
+        }
+      }
+    },
+    "Replies to a post. The account that received the post answers. Asks first, unless you turn that off." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antwortet auf einen Beitrag. Es antwortet das Konto, über das der Beitrag kam. Fragt vorher, wenn du das nicht abschaltest."
+          }
+        }
+      }
+    },
+    "Reply" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antworten"
+          }
+        }
+      }
+    },
+    "Reply to ${post} with ${text}" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf ${post} antworten mit ${text}"
+          }
+        }
+      }
+    },
+    "Reply to %@ as @%@ (%@)?\n\n%@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ als @%2$@ (%3$@) antworten?\n\n%4$@"
+          }
+        }
+      }
+    },
+    "Reply to Post" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf Beitrag antworten"
+          }
+        }
+      }
+    },
+    "Requested" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angefragt"
+          }
+        }
+      }
+    },
+    "Reset" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurücksetzen"
+          }
+        }
+      }
+    },
+    "Results" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Treffer"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sichern"
+          }
+        }
+      }
+    },
+    "Save Image…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bild sichern …"
+          }
+        }
+      }
+    },
+    "Search" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suche"
+          }
+        }
+      }
+    },
+    "Search for a person" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Person suchen"
+          }
+        }
+      }
+    },
+    "Search Hashtags" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hashtags suchen"
+          }
+        }
+      }
+    },
+    "Search hashtags for ${text}" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hashtags zu ${text} suchen"
+          }
+        }
+      }
+    },
+    "Search People" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personen suchen"
+          }
+        }
+      }
+    },
+    "Search people for ${text}" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personen zu ${text} suchen"
+          }
+        }
+      }
+    },
+    "Search Posts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beiträge suchen"
+          }
+        }
+      }
+    },
+    "Search posts for ${text}" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beiträge zu ${text} suchen"
+          }
+        }
+      }
+    },
+    "Search Text" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suchtext"
+          }
+        }
+      }
+    },
+    "Searches people by name or handle through your accounts." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sucht über deine Konten Personen nach Name oder Kontoname."
+          }
+        }
+      }
+    },
+    "Searches posts through your accounts, newest first. Not every Mastodon server searches posts." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sucht über deine Konten Beiträge, neueste zuerst. Nicht jeder Mastodon-Server durchsucht Beiträge."
+          }
+        }
+      }
+    },
+    "Send" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senden"
+          }
+        }
+      }
+    },
+    "Send Anyway" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trotzdem senden"
+          }
+        }
+      }
+    },
+    "Send without a description?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne Beschreibung senden?"
+          }
+        }
+      }
+    },
+    "Sensitive media" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heikle Medien"
+          }
+        }
+      }
+    },
+    "Server" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server"
+          }
+        }
+      }
+    },
+    "Servers" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server"
+          }
+        }
+      }
+    },
+    "Service" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dienst"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen"
+          }
+        }
+      }
+    },
+    "Several Devices" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehrere Geräte"
+          }
+        }
+      }
+    },
+    "Several answers" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehrere Antworten"
+          }
+        }
+      }
+    },
+    "Share" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teilen"
+          }
+        }
+      }
+    },
+    "Share ${post}" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${post} teilen"
+          }
+        }
+      }
+    },
+    "Share Post" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beitrag teilen"
+          }
+        }
+      }
+    },
+    "Share as…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teilen als …"
+          }
+        }
+      }
+    },
+    "Share the post by %@ as @%@ (%@)?\n\n%@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den Beitrag von %1$@ als @%2$@ (%3$@) teilen?\n\n%4$@"
+          }
+        }
+      }
+    },
+    "Share with App…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit App teilen …"
+          }
+        }
+      }
+    },
+    "Shared" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geteilt"
+          }
+        }
+      }
+    },
+    "Shared by" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geteilt von"
+          }
+        }
+      }
+    },
+    "Shares" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geteilt"
+          }
+        }
+      }
+    },
+    "Shares a post with your followers, or takes it back. The account that received the post acts." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teilt einen Beitrag mit deinen Followern oder nimmt das zurück. Es handelt das Konto, bei dem der Beitrag ankam."
+          }
+        }
+      }
+    },
+    "Shortcuts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurzbefehle"
+          }
+        }
+      }
+    },
+    "Show" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anzeigen"
+          }
+        }
+      }
+    },
+    "Show Conversation" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unterhaltung anzeigen"
+          }
+        }
+      }
+    },
+    "Show Image Description" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildbeschreibung anzeigen"
+          }
+        }
+      }
+    },
+    "Show License Text" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lizenztext anzeigen"
+          }
+        }
+      }
+    },
+    "Show the marked post and stay in the list" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markierten Beitrag zeigen, in der Liste bleiben"
+          }
+        }
+      }
+    },
+    "Show Profile" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil anzeigen"
+          }
+        }
+      }
+    },
+    "Show Profile of %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil von %@ anzeigen"
+          }
+        }
+      }
+    },
+    "Show Quoted Post" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zitierten Beitrag anzeigen"
+          }
+        }
+      }
+    },
+    "Show Who Favorited" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorisierende anzeigen"
+          }
+        }
+      }
+    },
+    "Show Who Shared" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teilende anzeigen"
+          }
+        }
+      }
+    },
+    "Sign In" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anmelden"
+          }
+        }
+      }
+    },
+    "Sign In Again" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut anmelden"
+          }
+        }
+      }
+    },
+    "Sign In Again…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut anmelden …"
+          }
+        }
+      }
+    },
+    "Sign in again so that following and pictures work." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitte erneut anmelden, damit Folgen und Bilder funktionieren."
+          }
+        }
+      }
+    },
+    "Sign-in needed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anmeldung nötig"
+          }
+        }
+      }
+    },
+    "Signed in" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angemeldet"
+          }
+        }
+      }
+    },
+    "Signed in. Sign in again to mute and block people." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angemeldet. Zum Stummschalten und Blockieren bitte erneut anmelden."
+          }
+        }
+      }
+    },
+    "Smaller Text" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kleinerer Text"
+          }
+        }
+      }
+    },
+    "Something new from %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neues von %@"
+          }
+        }
+      }
+    },
+    "Something went wrong." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etwas ist schiefgegangen."
+          }
+        }
+      }
+    },
+    "Standard Text Size" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standardgröße"
+          }
+        }
+      }
+    },
+    "Stop Notifying Me" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht mehr benachrichtigen"
+          }
+        }
+      }
+    },
+    "Stop sharing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht mehr teilen"
+          }
+        }
+      }
+    },
+    "Take Back" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurücknehmen"
+          }
+        }
+      }
+    },
+    "Text" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text"
+          }
+        }
+      }
+    },
+    "Text Size" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schriftgröße"
+          }
+        }
+      }
+    },
+    "Text of the post" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text des Beitrags"
+          }
+        }
+      }
+    },
+    "Text, author, date, pictures and link of a post, for notes and archives." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text, Verfasser, Datum, Bilder und Link eines Beitrags, für Notizen und Archive."
+          }
+        }
+      }
+    },
+    "That Did Not Work" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das hat nicht geklappt"
+          }
+        }
+      }
+    },
+    "The Account Could Not Be Removed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Konto konnte nicht entfernt werden"
+          }
+        }
+      }
+    },
+    "The account that follows later. Leave empty for all accounts." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Konto, das später folgt. Leer lassen für alle Konten."
+          }
+        }
+      }
+    },
+    "The address of any Mastodon server, such as example.social. You see what people write there, without an account of your own." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Adresse eines beliebigen Mastodon-Servers, etwa example.social. Du siehst, was dort geschrieben wird, auch ohne eigenes Konto."
+          }
+        }
+      }
+    },
+    "The servers of this folder need a Mastodon or Pixelfed account." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für die Server in diesem Ordner brauchst du ein Konto bei Mastodon oder Pixelfed."
+          }
+        }
+      }
+    },
+    "The service has to allow muting and blocking first. Choose “Sign In Again…” in the menu of this account, then try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Dienst muss Stummschalten und Blockieren erst erlauben. Wähle im Menü dieses Kontos „Erneut anmelden …“ und versuche es dann noch einmal."
+          }
+        }
+      }
+    },
+    "The account that shares or favorites later. Leave empty for the first one that finds the post." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Konto, das später teilt oder favorisiert. Leer lassen für das erste, das den Beitrag findet."
+          }
+        }
+      }
+    },
+    "The account was removed, but the service could not be told. Please withdraw access for FeedHafen in your account settings." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Konto ist entfernt, der Dienst ließ sich aber nicht abmelden. Entziehe FeedHafen den Zugriff bitte in deinen Kontoeinstellungen."
+          }
+        }
+      }
+    },
+    "The author does not allow this account to quote the post." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Konto darf den Beitrag nicht zitieren."
+          }
+        }
+      }
+    },
+    "The connection broke off, so it is unclear whether the post arrived. If you send it again soon and unchanged, the service should recognize it and not show it twice." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Verbindung brach ab, daher ist unklar, ob der Beitrag angekommen ist. Sendest du ihn bald und unverändert erneut, sollte der Dienst ihn wiedererkennen und nicht doppelt zeigen."
+          }
+        }
+      }
+    },
+    "The connection broke off, so it is unclear whether the post arrived. Look in FeedHafen before you publish it again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Verbindung brach ab, daher ist unklar, ob der Beitrag angekommen ist. Sieh in FeedHafen nach, bevor du ihn noch einmal veröffentlichst."
+          }
+        }
+      }
+    },
+    "The content warning is too long." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Inhaltswarnung ist zu lang."
+          }
+        }
+      }
+    },
+    "The data could not be stored on this device." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Daten konnten auf diesem Gerät nicht gespeichert werden."
+          }
+        }
+      }
+    },
+    "The handle could not be confirmed, so the password was not sent." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Kontoname ließ sich nicht bestätigen. Das Passwort wurde deshalb nicht gesendet."
+          }
+        }
+      }
+    },
+    "The license text could not be loaded." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Lizenztext konnte nicht geladen werden."
+          }
+        }
+      }
+    },
+    "The original has a warning. Here the pictures are visible to everybody at once." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Original hat eine Warnung. Hier sehen alle die Bilder sofort."
+          }
+        }
+      }
+    },
+    "The page could not be loaded." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Seite konnte nicht geladen werden."
+          }
+        }
+      }
+    },
+    "The picture could not be loaded." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Bild konnte nicht geladen werden."
+          }
+        }
+      }
+    },
+    "The post is empty." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Beitrag ist leer."
+          }
+        }
+      }
+    },
+    "The quoted author still has to agree." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wer hier zitiert wird, muss noch zustimmen."
+          }
+        }
+      }
+    },
+    "The quoted post is not available." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der zitierte Beitrag ist nicht verfügbar."
+          }
+        }
+      }
+    },
+    "The reply did not match this sign-in. Please try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Antwort passte nicht zu dieser Anmeldung. Bitte versuche es noch einmal."
+          }
+        }
+      }
+    },
+    "The search did not work." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Suche hat nicht geklappt."
+          }
+        }
+      }
+    },
+    "The search finds posts, people and hashtags through all accounts or one. On the Mac and iPad it is in the sidebar, on iPhone under “Discover”. Not every Mastodon server searches posts." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Suche findet Beiträge, Personen und Hashtags über alle Konten oder eines. Auf Mac und iPad steht sie in der Seitenleiste, auf dem iPhone unter „Entdecken“. Nicht jeder Mastodon-Server durchsucht Beiträge."
+          }
+        }
+      }
+    },
+    "The server reports a problem (%@)." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Server meldet ein Problem (%@)."
+          }
+        }
+      }
+    },
+    "The service did not allow this." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Dienst hat das nicht erlaubt."
+          }
+        }
+      }
+    },
+    "The service does not name everyone." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Dienst nennt nicht alle Personen."
+          }
+        }
+      }
+    },
+    "The service does not offer this timeline." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Dienst bietet diese Timeline nicht an."
+          }
+        }
+      }
+    },
+    "The service refused the post." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Dienst hat den Beitrag abgelehnt."
+          }
+        }
+      }
+    },
+    "The service refused the post: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Dienst hat den Beitrag abgelehnt: %@"
+          }
+        }
+      }
+    },
+    "The service refused the sign-in." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Dienst hat die Anmeldung abgelehnt."
+          }
+        }
+      }
+    },
+    "The Shortcuts app offers actions of FeedHafen: publish or prepare a post, reply, get posts and notifications, search posts, people and hashtags, share or favorite a post, follow people, and open the app at a certain place." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die App „Kurzbefehle“ bietet Aktionen von FeedHafen: Beiträge veröffentlichen oder vorbereiten, antworten, Beiträge und Mitteilungen abrufen, Beiträge, Personen und Hashtags suchen, Beiträge teilen oder favorisieren, Personen folgen und die App an einer bestimmten Stelle öffnen."
+          }
+        }
+      }
+    },
+    "The sign-in has expired." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Anmeldung ist abgelaufen."
+          }
+        }
+      }
+    },
+    "This account cannot reply to the post." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Konto kann auf den Beitrag nicht antworten."
+          }
+        }
+      }
+    },
+    "This account needs to sign in again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Konto muss sich neu anmelden."
+          }
+        }
+      }
+    },
+    "This account offers no other timelines." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Konto bietet keine weiteren Timelines."
+          }
+        }
+      }
+    },
+    "This account was added before FeedHafen could follow people. Sign in once more to allow it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Konto wurde angemeldet, bevor FeedHafen Personen folgen konnte. Melde es einmal neu an, um das zu erlauben."
+          }
+        }
+      }
+    },
+    "This account was added before FeedHafen could send pictures. Sign in again under Accounts to allow it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Konto wurde angemeldet, bevor FeedHafen Bilder senden konnte. Melde es unter „Konten“ neu an, um das zu erlauben."
+          }
+        }
+      }
+    },
+    "This account’s server cannot find the post." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Server dieses Kontos findet den Beitrag nicht."
+          }
+        }
+      }
+    },
+    "This could not be loaded." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das konnte nicht geladen werden."
+          }
+        }
+      }
+    },
+    "This is how posts look in this size." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So sehen Beiträge in dieser Größe aus."
+          }
+        }
+      }
+    },
+    "This is not an app password. It looks like xxxx-xxxx-xxxx-xxxx. Nothing was sent." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist kein App-Passwort. Es sieht so aus: xxxx-xxxx-xxxx-xxxx. Es wurde nichts gesendet."
+          }
+        }
+      }
+    },
+    "This is your own account." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist dein eigenes Konto."
+          }
+        }
+      }
+    },
+    "This person does not allow it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Person erlaubt das nicht."
+          }
+        }
+      }
+    },
+    "This picture could not be read." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Bild ließ sich nicht lesen."
+          }
+        }
+      }
+    },
+    "This post contains a poll." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Beitrag enthält eine Umfrage."
+          }
+        }
+      }
+    },
+    "This post contains something FeedHafen cannot show." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Beitrag enthält etwas, das FeedHafen nicht darstellen kann."
+          }
+        }
+      }
+    },
+    "This post was deleted." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Beitrag wurde gelöscht."
+          }
+        }
+      }
+    },
+    "This server does not offer a supported service." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Server bietet keinen unterstützten Dienst an."
+          }
+        }
+      }
+    },
+    "This server shows its posts only to people who are signed in there." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Server zeigt seine Beiträge nur Angemeldeten."
+          }
+        }
+      }
+    },
+    "This service accepts at most %lld pictures." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Dienst nimmt höchstens %lld Bilder an."
+          }
+        }
+      }
+    },
+    "This service offers no content warnings. Nothing was sent." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Dienst bietet keine Inhaltswarnungen. Es wurde nichts gesendet."
+          }
+        }
+      }
+    },
+    "Timeline" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Timeline"
+          }
+        }
+      }
+    },
+    "To act with another account, right-click the symbol. On iPhone and iPad, touch and hold it. There you also see who shared or favorited." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für ein anderes Konto klicke mit der rechten Maustaste auf das Symbol. Auf iPhone und iPad hältst du es gedrückt. Dort siehst du auch, wer geteilt oder favorisiert hat."
+          }
+        }
+      }
+    },
+    "To hear about new posts of somebody you follow, click the bell in the profile. They then appear in the notifications. Pixelfed does not offer this." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Beiträge einer Person, der du folgst, meldet dir die Glocke im Profil. Sie stehen dann in den Mitteilungen. Pixelfed bietet das nicht an."
+          }
+        }
+      }
+    },
+    "To post a web page or text from another app, choose FeedHafen in its share menu. “Open FeedHafen” takes you to the draft; otherwise it opens the next time you go to FeedHafen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um eine Webseite oder Text aus einer anderen App zu posten, wähle FeedHafen in deren Teilen-Menü. „FeedHafen öffnen“ bringt dich zum Entwurf; sonst öffnet er sich, sobald du das nächste Mal zu FeedHafen wechselst."
+          }
+        }
+      }
+    },
+    "Too long by %lld." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text zu lang: %lld Zeichen zu viel."
+          }
+        }
+      }
+    },
+    "Too many requests. Please wait a moment." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zu viele Anfragen. Bitte warte einen Moment."
+          }
+        }
+      }
+    },
+    "Translate…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übersetzen …"
+          }
+        }
+      }
+    },
+    "Try Again" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut versuchen"
+          }
+        }
+      }
+    },
+    "Turns the bell of a person on or off. New posts then appear in the notifications. Your account has to follow the person." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schaltet die Glocke einer Person ein oder aus. Neue Beiträge stehen dann in den Mitteilungen. Dein Konto muss der Person folgen."
+          }
+        }
+      }
+    },
+    "Type @ and at least two characters to get suggestions for people." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe @ und mindestens zwei Zeichen, um Personen vorgeschlagen zu bekommen."
+          }
+        }
+      }
+    },
+    "Unblock" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blockierung aufheben"
+          }
+        }
+      }
+    },
+    "Unblock %@?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blockierung von %@ aufheben?"
+          }
+        }
+      }
+    },
+    "Unblock…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blockierung aufheben …"
+          }
+        }
+      }
+    },
+    "Unfollow" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfolgen"
+          }
+        }
+      }
+    },
+    "Unfollow %@?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ entfolgen?"
+          }
+        }
+      }
+    },
+    "Unfollow @%@ as @%@ (%@)?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@%1$@ als @%2$@ (%3$@) entfolgen?"
+          }
+        }
+      }
+    },
+    "Unmute" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stummschaltung aufheben"
+          }
+        }
+      }
+    },
+    "Unmute %@?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stummschaltung von %@ aufheben?"
+          }
+        }
+      }
+    },
+    "Unmute…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stummschaltung aufheben …"
+          }
+        }
+      }
+    },
+    "Version" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
+          }
+        }
+      }
+    },
+    "Video" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video"
+          }
+        }
+      }
+    },
+    "Videos, polls and quotes do not come along." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Videos, Umfragen und Zitate kommen nicht mit."
+          }
+        }
+      }
+    },
+    "Visible to" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sichtbar für"
+          }
+        }
+      }
+    },
+    "Vote" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abstimmen"
+          }
+        }
+      }
+    },
+    "Waiting for the sign-in of %@ from your iCloud Keychain. If it does not arrive, turn the keychain on in the system settings or add the account here." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warte auf die Anmeldung von %@ aus deinem iCloud-Schlüsselbund. Kommt sie nicht an, schalte den Schlüsselbund in den Systemeinstellungen ein oder füge das Konto hier hinzu."
+          }
+        }
+      }
+    },
+    "Web address" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Webadresse"
+          }
+        }
+      }
+    },
+    "What should people be warned about?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wovor soll gewarnt werden?"
+          }
+        }
+      }
+    },
+    "What would you like to share?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was möchtest du teilen?"
+          }
+        }
+      }
+    },
+    "What you have written will be lost." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was du geschrieben hast, geht verloren."
+          }
+        }
+      }
+    },
+    "The app follows where you read on another device, usually within seconds. It never jumps while you are scrolling." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die App zieht nach, wenn du auf einem anderen Gerät weiterliest, meist nach wenigen Sekunden. Während du blätterst, springt sie nie."
+          }
+        }
+      }
+    },
+    "Withdraw Access" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zugriff entziehen"
+          }
+        }
+      }
+    },
+    "Withdraw Request" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anfrage zurückziehen"
+          }
+        }
+      }
+    },
+    "Withdraw the request to %@?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anfrage an %@ zurückziehen?"
+          }
+        }
+      }
+    },
+    "Words, @name, #hashtag or link" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wörter, @Name, #Hashtag oder Link"
+          }
+        }
+      }
+    },
+    "World" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "World"
+          }
+        }
+      }
+    },
+    "Write" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schreiben"
+          }
+        }
+      }
+    },
+    "Write your reply" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schreibe deine Antwort"
+          }
+        }
+      }
+    },
+    "You allow access on your server’s page. FeedHafen never sees your password." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du erlaubst den Zugriff auf der Seite deines Servers. FeedHafen sieht dein Passwort nie."
+          }
+        }
+      }
+    },
+    "You signed in with a different account." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du hast dich mit einem anderen Konto angemeldet."
+          }
+        }
+      }
+    },
+    "Your credentials are kept in the keychain, and in iCloud Keychain if you use several devices. Posts of the last days are stored on this device, so you can read them offline." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Zugangsdaten liegen im Schlüsselbund, bei mehreren Geräten auch im iCloud-Schlüsselbund. Beiträge der letzten Tage sind auf diesem Gerät gespeichert, damit du sie auch ohne Netz lesen kannst."
+          }
+        }
+      }
+    },
+    "Your feeds could not be loaded." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Feeds konnten nicht geladen werden."
+          }
+        }
+      }
+    },
+    "Your place stays where it is. The button at the top shows how many posts are above it, in blue if new ones are among them. The first click takes you to where the new posts begin, the next one to the newest." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Lesestelle bleibt, wo sie ist. Der Knopf oben zeigt, wie viele Beiträge darüber stehen, in Blau, wenn neue dabei sind. Der erste Klick führt zum Anfang der neuen Beiträge, der nächste zum neuesten."
+          }
+        }
+      }
+    },
+    "Your vote" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Stimme"
+          }
+        }
+      }
+    },
+    "example.social" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "beispiel.social"
+          }
+        }
+      }
+    },
+    "name.bsky.social" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "name.bsky.social"
+          }
+        }
+      }
+    },
+    "via %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "über %@"
+          }
+        }
+      }
+    },
+    "“Home” shows the posts of all accounts, newest at the top. Choose an account to see only its posts." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Startseite“ zeigt die Beiträge aller Konten, die neuesten oben. Wähle ein Konto, um nur dessen Beiträge zu sehen."
+          }
+        }
+      }
+    },
+    "“Mute…” and “Block…” in the menu of a post or person keep somebody out of sight, in other apps as well. The profile offers to take it back." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Stummschalten …“ und „Blockieren …“ im Menü eines Beitrags oder einer Person blenden jemanden aus, auch in anderen Apps. Im Profil lässt es sich zurücknehmen."
+          }
+        }
+      }
+    },
+    "“Quote…” adds your own words. “Pass On To…” brings a post to another of your accounts: your own posts completely, those of others as a card." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Zitieren …“ ergänzt eigene Worte. „Weitergeben an …“ bringt einen Beitrag zu einem anderen deiner Konten: eigene Beiträge vollständig, fremde als Karte."
+          }
+        }
+      }
+    },
+    "“Share with App…” in these menus hands a link to other apps and to your shortcuts." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Mit App teilen …“ in diesen Menüs gibt einen Link an andere Apps und an deine Kurzbefehle weiter."
+          }
+        }
+      }
+    },
+    "“Translate…” in the menu of a post opens the translation of the system. On iPhone and iPad you choose another app for it in the system settings under Default Apps." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Übersetzen …“ im Menü eines Beitrags öffnet die Übersetzung des Systems. Auf iPhone und iPad wählst du dafür in den Systemeinstellungen unter Standard-Apps eine andere App."
+          }
+        }
+      }
+    },
+    "Read Aloud" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorlesen"
+          }
+        }
+      }
+    },
+    "Stop Reading Aloud" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorlesen beenden"
+          }
+        }
+      }
+    },
+    "Attachment" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anhang"
+          }
+        }
+      }
+    },
+    "%@ without description" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ohne Beschreibung"
+          }
+        }
+      }
+    },
+    "Quote from %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zitat von %@"
+          }
+        }
+      }
+    },
+    "This is how posts sound with this voice." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So klingen Beiträge mit dieser Stimme."
+          }
+        }
+      }
+    },
+    "System Voice" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stimme des Systems"
+          }
+        }
+      }
+    },
+    "Listen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anhören"
+          }
+        }
+      }
+    },
+    "Add Language" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprache hinzufügen"
+          }
+        }
+      }
+    },
+    "FeedHafen recognizes the language of a post and uses its voice. You can download better voices in the system settings under Accessibility." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FeedHafen erkennt die Sprache eines Beitrags und nimmt die Stimme dafür. Bessere Stimmen lädst du in den Systemeinstellungen unter „Bedienungshilfen“."
+          }
+        }
+      }
+    },
+    "Speed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempo"
+          }
+        }
+      }
+    },
+    "premium" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premium"
+          }
+        }
+      }
+    },
+    "enhanced" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "verbessert"
+          }
+        }
+      }
+    },
+    "Read aloud what is marked, or stop" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markiertes vorlesen oder aufhören"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -1,0 +1,20 @@
+.DS_Store
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Local signing data and secrets
+*.local.xcconfig
+.env
+
+# Build output
+*.xcodeproj
+.build/
+DerivedData/
+.swiftpm/
+xcuserdata/
+
+# Raw probe results, kept local
+erkundung/ergebnisse/
+
+# Local settings of scripts
+Config/*.local

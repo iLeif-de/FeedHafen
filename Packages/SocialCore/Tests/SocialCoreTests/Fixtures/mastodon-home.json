@@ -1,0 +1,242 @@
+[
+ {
+  "id": "105",
+  "uri": "https://social.example/statuses/105",
+  "url": "https://social.example/@x/105",
+  "created_at": "2026-01-02T10:00:00.000Z",
+  "account": {
+   "id": "1",
+   "username": "alice",
+   "acct": "alice",
+   "display_name": "Alice Example",
+   "avatar": "https://files.example/1.png",
+   "url": "https://social.example/@alice"
+  },
+  "content": "<p>Hello &amp; welcome<br>line two</p><p><a href=\"https://site.example/a/long/path?x=1&amp;y=2\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">site.example/a/long</span><span class=\"invisible\">/path?x=1&amp;y=2</span></a></p>",
+  "spoiler_text": "",
+  "sensitive": false,
+  "visibility": "public",
+  "in_reply_to_id": null,
+  "media_attachments": [
+   {
+    "id": "1",
+    "type": "image",
+    "url": "https://files.example/a.jpg",
+    "preview_url": "https://files.example/a-small.jpg",
+    "description": "A red boat",
+    "meta": {
+     "original": {
+      "width": 1600,
+      "height": 800
+     }
+    }
+   },
+   {
+    "id": "2",
+    "type": "gifv",
+    "url": "https://files.example/b.mp4",
+    "preview_url": null,
+    "description": null,
+    "meta": null
+   }
+  ],
+  "card": {
+   "url": "https://site.example/",
+   "title": "Site",
+   "description": "About",
+   "image": null
+  },
+  "poll": null,
+  "quote": null,
+  "reblog": null,
+  "replies_count": 1,
+  "reblogs_count": 2,
+  "favourites_count": 3,
+  "favourited": false,
+  "reblogged": false
+ },
+ {
+  "id": "104",
+  "uri": "https://social.example/activity/104",
+  "url": null,
+  "created_at": "2026-01-02T09:00:00.000Z",
+  "account": {
+   "id": "1",
+   "username": "alice",
+   "acct": "alice",
+   "display_name": "Alice Example",
+   "avatar": "https://files.example/1.png",
+   "url": "https://social.example/@alice"
+  },
+  "content": "",
+  "spoiler_text": "",
+  "sensitive": false,
+  "visibility": "public",
+  "in_reply_to_id": null,
+  "media_attachments": [],
+  "card": null,
+  "poll": null,
+  "quote": null,
+  "reblog": {
+   "id": "90",
+   "uri": "https://other.example/notes/90",
+   "url": "https://social.example/@x/90",
+   "created_at": "2026-01-01T08:00:00.000Z",
+   "account": {
+    "id": "2",
+    "username": "bob",
+    "acct": "bob@other.example",
+    "display_name": "",
+    "avatar": "https://files.example/2.png",
+    "url": "https://social.example/@bob@other.example"
+   },
+   "content": "<p>Original</p>",
+   "spoiler_text": "",
+   "sensitive": false,
+   "visibility": "public",
+   "in_reply_to_id": null,
+   "media_attachments": [],
+   "card": null,
+   "poll": null,
+   "quote": null,
+   "reblog": null,
+   "replies_count": 1,
+   "reblogs_count": 2,
+   "favourites_count": 3,
+   "favourited": true,
+   "reblogged": false
+  },
+  "replies_count": 1,
+  "reblogs_count": 2,
+  "favourites_count": 3,
+  "favourited": false,
+  "reblogged": false
+ },
+ {
+  "id": "103",
+  "uri": "https://social.example/statuses/103",
+  "url": "https://social.example/@x/103",
+  "created_at": "2026-01-02T11:30:00Z",
+  "account": {
+   "id": "1",
+   "username": "alice",
+   "acct": "alice",
+   "display_name": "Alice Example",
+   "avatar": "https://files.example/1.png",
+   "url": "https://social.example/@alice"
+  },
+  "content": "<p>Secret</p>",
+  "spoiler_text": "Spoiler",
+  "sensitive": true,
+  "visibility": "private",
+  "in_reply_to_id": "7",
+  "media_attachments": [],
+  "card": null,
+  "poll": {
+   "id": "1"
+  },
+  "quote": null,
+  "reblog": null,
+  "replies_count": 1,
+  "reblogs_count": 2,
+  "favourites_count": 3,
+  "favourited": false,
+  "reblogged": false
+ },
+ {
+  "id": "102",
+  "content": "<p>no author, no date</p>"
+ },
+ {
+  "id": "101",
+  "uri": "https://social.example/statuses/101",
+  "url": "https://social.example/@x/101",
+  "created_at": "2026-01-02T08:00:00.000Z",
+  "account": {
+   "id": "1",
+   "username": "alice",
+   "acct": "alice",
+   "display_name": "Alice Example",
+   "avatar": "https://files.example/1.png",
+   "url": "https://social.example/@alice"
+  },
+  "content": "<p class=\"quote-inline\">RE: <a href=\"https://other.example/notes/90\">https://other.example/notes/90</a></p><p>Agreed</p>",
+  "spoiler_text": "",
+  "sensitive": false,
+  "visibility": "public",
+  "in_reply_to_id": null,
+  "media_attachments": [],
+  "card": null,
+  "poll": null,
+  "quote": {
+   "state": "accepted",
+   "quoted_status": {
+    "id": "90",
+    "uri": "https://other.example/notes/90",
+    "url": "https://social.example/@x/90",
+    "created_at": "2026-01-01T08:00:00.000Z",
+    "account": {
+     "id": "2",
+     "username": "bob",
+     "acct": "bob@other.example",
+     "display_name": "",
+     "avatar": "https://files.example/2.png",
+     "url": "https://social.example/@bob@other.example"
+    },
+    "content": "<p>Original</p>",
+    "spoiler_text": "",
+    "sensitive": false,
+    "visibility": "public",
+    "in_reply_to_id": null,
+    "media_attachments": [],
+    "card": null,
+    "poll": null,
+    "quote": null,
+    "reblog": null,
+    "replies_count": 1,
+    "reblogs_count": 2,
+    "favourites_count": 3,
+    "favourited": true,
+    "reblogged": false
+   }
+  },
+  "reblog": null,
+  "replies_count": 1,
+  "reblogs_count": 2,
+  "favourites_count": 3,
+  "favourited": false,
+  "reblogged": false
+ },
+ {
+  "id": "100",
+  "uri": "https://social.example/statuses/100",
+  "url": "https://social.example/@x/100",
+  "created_at": "2026-01-02T07:00:00.000Z",
+  "account": {
+   "id": "1",
+   "username": "alice",
+   "acct": "alice",
+   "display_name": "Alice Example",
+   "avatar": "https://files.example/1.png",
+   "url": "https://social.example/@alice"
+  },
+  "content": "<p>Quote withdrawn</p>",
+  "spoiler_text": "",
+  "sensitive": false,
+  "visibility": "something-new",
+  "in_reply_to_id": null,
+  "media_attachments": [],
+  "card": null,
+  "poll": null,
+  "quote": {
+   "state": "revoked",
+   "quoted_status": null
+  },
+  "reblog": null,
+  "replies_count": 1,
+  "reblogs_count": 2,
+  "favourites_count": 3,
+  "favourited": false,
+  "reblogged": false
+ }
+]

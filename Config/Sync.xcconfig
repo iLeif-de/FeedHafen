@@ -1,0 +1,6 @@
+// iCloud sync (A20) and drafts from the share menu (A30). Needs a developer team, so Signing.local.xcconfig includes this file; without it every device works on its own.
+CODE_SIGN_ENTITLEMENTS = Config/$(ENTITLEMENTS).entitlements
+// The Mac accepts a group without asking the user only if it starts with the team.
+SHARE_GROUP = group.$(APP_BUNDLE_ID)
+SHARE_GROUP[sdk=macosx*] = $(DEVELOPMENT_TEAM).$(APP_BUNDLE_ID)
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) ICLOUD_SYNC
