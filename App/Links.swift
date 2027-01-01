@@ -4,8 +4,18 @@ import SwiftUI
 /// What the user chose about reading (A3, A22). Each device keeps its own choice.
 enum ReadingChoice {
     static let opensPagesHere = "opensPagesHere"
-    static let showsSensitiveMedia = "showsSensitiveMedia"
+    static let mediaCover = "mediaCover"
+
+    /// Until version 1.0 there was only a switch to always show them.
+    static func takeOver(from defaults: UserDefaults = .standard) {
+        let old = "showsSensitiveMedia"
+        if defaults.bool(forKey: old), defaults.string(forKey: mediaCover) == nil { defaults.set(MediaCover.never.rawValue, forKey: mediaCover) }
+        defaults.removeObject(forKey: old)
+    }
 }
+
+/// Whether media with a content warning stay covered (A33).
+enum MediaCover: String, CaseIterable { case account, never, always }
 
 /// Always the browser, for the command of that name and for pages where people sign in.
 @MainActor func openInBrowser(_ url: URL) {

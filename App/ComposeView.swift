@@ -64,7 +64,7 @@ struct ComposeView: View {
             await model.loadPreview()
         }
         .onChange(of: model.accountID) { if let account = model.account { composer.loadRules(account) } }
-        .fileImporter(isPresented: $isChoosingFile, allowedContentTypes: [.image], allowsMultipleSelection: true) { result in
+        .fileImporter(isPresented: $isChoosingFile, allowedContentTypes: PictureFile.readableTypes, allowsMultipleSelection: true) { result in
             if case .success(let urls) = result { add(urls) }
         }
         .photosPicker(isPresented: $isChoosingPhoto, selection: $photos, matching: .images)
@@ -242,10 +242,17 @@ struct ComposeView: View {
         HStack(alignment: .top, spacing: 12) {
             AvatarView(url: model.account?.avatarURL, size: 44)
             VStack(alignment: .leading, spacing: 10) {
-                HStack(spacing: 10) {
-                    accountMenu
-                    Spacer(minLength: 0)
-                    if !model.visibilities.isEmpty { visibilityMenu }
+                // On a narrow screen the account would lose its name.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 10) {
+                        accountMenu
+                        Spacer(minLength: 0)
+                        choices
+                    }
+                    VStack(alignment: .leading, spacing: 8) {
+                        accountMenu
+                        HStack(spacing: 10) { choices }
+                    }
                 }
                 if model.rules.offersWarning, model.hasWarning {
                     HStack {
@@ -284,6 +291,11 @@ struct ComposeView: View {
                 if let preview = model.preview { DraftCard(preview: preview, isRemovable: model.attachesCard) { model.removePreview() }.id(preview.id) }
             }
         }
+    }
+
+    @ViewBuilder private var choices: some View {
+        if !model.visibilities.isEmpty { visibilityMenu }
+        PostOptions(model: model, recent: composer.lastLanguage)
     }
 
     /// The acting account, in the place where the author will stand.
@@ -349,6 +361,103 @@ private extension SocialCore.Visibility {
         case .unlisted: "moon"
         case .followers: "person.2"
         case .mentioned: "at"
+        }
+    }
+}
+
+/// Languages a post can be marked with, in the app and in Shortcuts.
+enum PostLanguage {
+    static let all = Locale.LanguageCode.isoLanguageCodes.map(\.identifier).filter { $0.count == 2 && Locale.current.localizedString(forLanguageCode: $0) != nil }
+        .sorted { name($0).localizedStandardCompare(name($1)) == .orderedAscending }
+
+    /// As set in the system, and English.
+    static var ofPerson: [String] {
+        var seen: Set<String> = []
+        return (Locale.preferredLanguages + ["en"]).map(SpokenLanguage.base).filter { seen.insert($0).inserted }
+    }
+
+    static func name(_ language: String) -> String { Locale.current.localizedString(forIdentifier: language) ?? language }
+}
+
+/// What holds for this post only; as long as nothing is chosen, the account decides (A33).
+private struct PostOptions: View {
+    @Bindable var model: ComposeModel
+    let recent: String?
+
+    var body: some View {
+        Menu {
+            if model.offersLanguage {
+                Menu("Language") {
+                    ForEach(usual, id: \.self, content: choice)
+                    Divider()
+                    Menu("More Languages") { ForEach(PostLanguage.all, id: \.self, content: choice) }
+                }
+            }
+            if model.offersHiding {
+                Toggle("Cover Pictures", isOn: Binding { model.hidesPictures || model.mustHidePictures } set: { model.hidesPictures = $0 }).disabled(model.mustHidePictures)
+            }
+            if model.offersReplyRule {
+                Menu("Who Can Reply") {
+                    if let rule = model.accountReplies { Toggle("As in the Account", isOn: picks(rule)) }
+                    Toggle("Everyone", isOn: picks(.everyone))
+                    Toggle("Nobody", isOn: picks(.nobody))
+                    Divider()
+                    Toggle("Mentioned people", isOn: group(.mentioned))
+                    Toggle("Followers", isOn: group(.followers))
+                    Toggle("People You Follow", isOn: group(.following))
+                }
+            }
+            if !model.quoteRules.isEmpty {
+                Picker("Who Can Quote", selection: $model.quotes) {
+                    ForEach(model.quoteRules, id: \.self) { $0.title.tag($0) }
+                }
+                .pickerStyle(.menu)
+            }
+        } label: {
+            HStack(spacing: 5) {
+                Image(systemName: isRestricted ? "hand.raised" : "slider.horizontal.3")
+                if model.offersLanguage { Text(verbatim: SpokenLanguage.base(model.language).uppercased()) }
+                Image(systemName: "chevron.down").scaledFont(.small)
+            }
+            .scaledFont(.callout).foregroundStyle(.secondary)
+            .padding(.horizontal, 10).padding(.vertical, 5)
+            .background(.quaternary.opacity(0.5), in: .capsule).contentShape(.capsule)
+        }
+        .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).fixedSize()
+        .help("Options for This Post").accessibilityLabel("Options for This Post")
+        .accessibilityValue(Text(verbatim: model.offersLanguage ? PostLanguage.name(model.language) : ""))
+    }
+
+    /// Fewer people than usual may answer or quote.
+    private var isRestricted: Bool { model.offersReplyRule && !model.replies.isEveryone || !model.quoteRules.isEmpty && model.quotes != .everyone }
+
+    private func picks(_ rule: ReplyRule) -> Binding<Bool> { Binding { model.replies == rule } set: { _ in model.replies = rule } }
+
+    private func group(_ group: ReplyRule.Group) -> Binding<Bool> {
+        Binding { model.replies.groups.contains(group) && !model.replies.hasLists } set: { isOn in
+            let chosen = model.replies.hasLists ? [] : model.replies.groups
+            model.replies = .only(isOn ? chosen.union([group]) : chosen.subtracting([group]))
+        }
+    }
+
+    private func choice(_ language: String) -> some View {
+        Toggle(isOn: Binding { model.language == language } set: { _ in model.language = language }) { Text(verbatim: PostLanguage.name(language)) }
+    }
+
+    /// The current one first, then those of the person.
+    private var usual: [String] {
+        var seen: Set<String> = []
+        return ([model.language, recent].compactMap(\.self) + PostLanguage.ofPerson).filter { seen.insert($0).inserted }
+    }
+
+}
+
+private extension QuoteRule {
+    var title: Text {
+        switch self {
+        case .everyone: Text("Everyone")
+        case .followers: Text("Followers")
+        case .nobody: Text("Nobody")
         }
     }
 }

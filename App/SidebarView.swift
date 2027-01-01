@@ -13,6 +13,8 @@ struct SidebarView: View {
     static let showsAccounts = "sidebarShowsAccounts"
     @AppStorage(Self.showsFolders) private var showsFolders = true
     static let showsFolders = "sidebarShowsFolders"
+    @AppStorage(Self.showsLists) private var showsLists = true
+    static let showsLists = "sidebarShowsLists"
     #if os(iOS)
     @State private var isShowingSettings = false
     #endif
@@ -42,6 +44,14 @@ struct SidebarView: View {
                     .buttonStyle(.plain)
                     .foregroundStyle(.secondary)
                     .disabled(store.accounts.isEmpty)
+            }
+            // Made at the service, so there is nothing to add here.
+            if !detail.browser.lists.isEmpty {
+                Section("Lists", isExpanded: $showsLists) {
+                    ForEach(detail.browser.lists) { list in
+                        SidebarRow(item: .list(list), selection: $selection) { ListRow(list: list, account: store.accounts.first { $0.id == list.accountID }) }
+                    }
+                }
             }
             Section("Accounts", isExpanded: $showsAccounts) {
                 ForEach(store.accounts) { account in
@@ -129,6 +139,25 @@ private struct SidebarDetail: ViewModifier {
     @Environment(\.backgroundProminence) private var prominence
 
     func body(content: Content) -> some View { content.foregroundStyle(prominence == .increased ? AnyShapeStyle(.white.opacity(0.85)) : AnyShapeStyle(.secondary)) }
+}
+
+/// Two accounts may have lists of the same name.
+private struct ListRow: View {
+    let list: OwnList
+    let account: Account?
+
+    var body: some View {
+        Label {
+            VStack(alignment: .leading, spacing: 1) {
+                list.timeline.title.lineLimit(1).scaledFont(.body)
+                if let account {
+                    Text(verbatim: "\(account.service.name) · \(account.handle)")
+                        .scaledFont(.small).modifier(SidebarDetail()).lineLimit(1).truncationMode(.middle)
+                }
+            }
+        } icon: { SidebarIcon(name: list.timeline.symbol) }
+        .accessibilityElement(children: .combine)
+    }
 }
 
 struct AccountRow: View {

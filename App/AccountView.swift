@@ -26,10 +26,10 @@ struct AccountView: View {
                                 Text("Your feeds could not be loaded.").foregroundStyle(.secondary)
                                 Button("Try Again") { Task { await detail.browser.loadPinned(of: account, again: true) } }
                             }
-                        } else if account.service.network == .activityPub {
+                        } else if others.count <= 3, account.service.network == .activityPub {
                             picker(others).pickerStyle(.segmented)
                         } else {
-                            // Feeds have long names and there may be many.
+                            // Feeds and lists have long names and there may be many.
                             picker(others).pickerStyle(.menu)
                         }
                     }
@@ -44,6 +44,8 @@ struct AccountView: View {
         }
         .toolbar { if choice == nil { AboveCounter(timeline: .account(account.id)) } }
         .task { await detail.browser.loadPinned(of: account) }
+        // A list may have been renamed or deleted at the service.
+        .onChange(of: others) { if let old = choice { choice = detail.browser.present(old, of: account) } }
     }
 
     private func picker(_ others: [BrowseTimeline]) -> some View {
@@ -60,7 +62,7 @@ extension BrowseTimeline {
         case .explore: Text("Explore")
         case .server: Text("Server")
         case .world: Text("World")
-        case .feed(_, let name), .list(_, let name): Text(verbatim: name)
+        case .feed(_, let name), .list(_, let name), .ownList(_, let name): Text(verbatim: name)
         case .tag(let name): Text(verbatim: "#\(name)")
         }
     }
@@ -71,7 +73,7 @@ extension BrowseTimeline {
         case .server: "building.2"
         case .world: "globe"
         case .feed, .tag: "number"
-        case .list: "list.bullet"
+        case .list, .ownList: "list.bullet"
         }
     }
 }

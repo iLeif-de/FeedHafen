@@ -6,6 +6,7 @@ enum SidebarItem: Hashable {
     case notifications
     case search
     case folder(Folder.ID)
+    case list(OwnList)
     case account(Account.ID)
 }
 
@@ -93,8 +94,12 @@ struct MainView: View {
         // Fetches at launch, when the app comes back, and on request (D-027).
         .task {
             async let notices: Void = detail.notices.start()
+            async let preferences: Void = accounts.refreshPreferences()
+            async let lists: Void = detail.browser.refreshPinned()
             await stream.start()
             await notices
+            await preferences
+            await lists
         }
         // And while it stays open (D-035). The clock rests while the Mac sleeps, so waking up does not fetch before the network is back.
         .task {
@@ -110,6 +115,7 @@ struct MainView: View {
                 async let notices: Void = detail.notices.refreshAfterReturn(after: gap)
                 await stream.refreshAfterReturn(after: gap)
                 await notices
+                await accounts.refreshPreferences()
             }
         }
         // Something may have arrived from the other devices (A20).
@@ -118,11 +124,15 @@ struct MainView: View {
             composer.openShared()
             Task { await stream.refreshAfterReturn() }
             Task { await detail.notices.refreshAfterReturn() }
+            Task { await accounts.refreshPreferences() }
+            Task { await detail.browser.refreshPinned() }
         }
         .onChange(of: accounts.accounts) { old, new in
             stream.accountsChanged()
             detail.accountsChanged()
             composer.openShared()
+            Task { await accounts.refreshPreferences() }
+            Task { await detail.browser.refreshPinned() }
             // Added or signed in again: load right away.
             let usable = { (list: [Account]) in Set(list.filter { !$0.needsLogin }.map(\.id)) }
             for id in usable(new).subtracting(usable(old)) { Task { await stream.refresh(.account(id)) }
@@ -142,6 +152,7 @@ private struct ColumnsView: View {
     @State private var selection: SidebarItem? = .home
     @AppStorage(SidebarView.showsAccounts) private var showsAccounts = true
     @AppStorage(SidebarView.showsFolders) private var showsFolders = true
+    @AppStorage(SidebarView.showsLists) private var showsLists = true
     /// Not chosen with the mouse, so the keys already are where they belong.
     @State private var ownChoice: SidebarItem?
 
@@ -160,6 +171,8 @@ private struct ColumnsView: View {
                     SearchView().pageTitle(Text("Search"))
                 case .folder(let id):
                     if let folder = detail.folders[id] { FolderView(folder: folder).id(id).pageTitle(Text(verbatim: folder.name)) }
+                case .list(let list):
+                    BrowseView(model: detail.browser.model(list.timeline, of: list.accountID)).id(list).pageTitle(list.timeline.title)
                 case .home, nil:
                     StreamView(timeline: .home).pageTitle(Text("Home"))
                 case .account(let id):
@@ -188,11 +201,22 @@ private struct ColumnsView: View {
         .onChange(of: selection) {
             if selection != ownChoice { keys.clicked(.sidebar) }
             ownChoice = nil
-            composer.preferredAccountID = if case .account(let id) = selection { id } else { nil }
+            composer.preferredAccountID = switch selection {
+            case .account(let id): id
+            case .list(let list): list.accountID
+            default: nil
+            }
         }
         // Perhaps on another device.
         .onChange(of: detail.folders.all) { _, new in
             if case .folder(let id) = selection, !new.contains(where: { $0.id == id }) { choose(.home) }
+        }
+        // A list may have been renamed or deleted at the service.
+        .onChange(of: detail.browser.lists) {
+            guard case .list(let old) = selection else { return }
+            if let list = detail.browser.present(old) { choose(.list(list)) } else {
+                choose(accounts.accounts.contains { $0.id == old.accountID } ? .account(old.accountID) : .home)
+            }
         }
         .onChange(of: accounts.accounts) { _, new in
             if case .account(let id) = selection, !new.contains(where: { $0.id == id }) { choose(.home) }
@@ -205,15 +229,20 @@ private struct ColumnsView: View {
         case .notifications: .label("Notifications")
         case .search: .label("Search")
         case .folder(let id): detail.folders[id].map { [.init($0.name)] } ?? []
+        case .list(let list): switch list.timeline {
+            case .list(_, let name), .ownList(_, let name): [.init(name)]
+            default: []
+            }
         case .account(let id): accounts.accounts.first { $0.id == id }.map { [.init("\($0.name), \($0.service.name)")] } ?? []
         }
     }
 
     private func step(_ distance: Int) {
-        let folders = detail.folders.all.map { SidebarItem.folder($0.id) }, own = accounts.accounts.map { SidebarItem.account($0.id) }
-        let next = KeyNavigator.next(after: selection, by: distance, in: [.home, .notifications, .search] + folders + own) { item in
+        let folders = detail.folders.all.map { SidebarItem.folder($0.id) }, lists = detail.browser.lists.map(SidebarItem.list), own = accounts.accounts.map { SidebarItem.account($0.id) }
+        let next = KeyNavigator.next(after: selection, by: distance, in: [.home, .notifications, .search] + folders + lists + own) { item in
             switch item {
             case .folder: showsFolders
+            case .list: showsLists
             case .account: showsAccounts
             default: true
             }

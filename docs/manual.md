@@ -91,7 +91,7 @@ You can enlarge **pictures** and page through several pictures of a post. If a p
 
 <img src="images/en/manual-picture.png" width="560" alt="Picture view with buttons for paging, the description and sharing">
 
-Posts with a **content warning** and **sensitive media** stay closed until you open them. You can read posts of the last seven days without a network.
+Posts with a **written warning** stay closed until you open them. If only the pictures or videos carry a **content warning**, the setting in your account decides whether they are covered. You can change that under **Settings > Reading**. You can read posts of the last seven days without a network.
 
 **Translate:** Choose **Translate…** in the **…** menu of a post. The translation of the system opens. On iPhone and iPad you can choose another app for it in the system settings under **Apps > Default Apps**; on the Mac, Apple always translates.
 
@@ -132,6 +132,23 @@ Click **New Post** or press ⌘ N.
 - **Describe pictures,** so that people who cannot see them know what they show. If a description is missing, FeedHafen reminds you before sending.
 - **Links:** A link gets a preview. Remove it with the x.
 - **Pixelfed:** A new post needs at least one picture.
+
+### What applies from your account?
+
+FeedHafen follows what you have set at your service: the visibility, the content warning for pictures, and who can reply or quote. You can choose differently for a single post. That is what the button with the language code is for, for example **EN**:
+
+| Choice | Services | Meaning |
+|---|---|---|
+| **Language** | all but Pixelfed | FeedHafen recognizes it while you write and sends it along. If it is wrong, choose another one here. |
+| **Cover Pictures** | Mastodon, Pixelfed | Others see the pictures only after a click, even without a written warning. |
+| **Who Can Reply** | Bluesky, Eurosky | everyone, nobody or certain groups |
+| **Who Can Quote** | Mastodon 4.5 or later, Bluesky, Eurosky | everyone or nobody, on Mastodon also followers only |
+
+A hand on the button shows that not everyone can reply or quote.
+
+FeedHafen does not change the settings in your account. You do that on the website of the service; the links are under **Settings > Reading**. If FeedHafen cannot get the settings of a new account, it sends nothing and tells you why.
+
+### If sending fails
 
 If sending fails, your text stays. FeedHafen never sends anything a second time by itself.
 
@@ -179,7 +196,22 @@ Open **Search** in the sidebar or press ⌘ F; on iPhone it is under **Discover*
 <img src="images/en/manual-account.png" width="620" alt="A single account with Home, Explore, Server and World">
 
 - **Mastodon and Pixelfed:** Explore (popular right now), Server (your server) and World (all known servers). A server can switch them off.
-- **Bluesky and Eurosky:** your pinned feeds.
+- **Mastodon:** also your own lists. Newer versions call them “Custom Feeds”. You create them on the website of your server.
+- **Friendica:** your circles that have somebody in them, and channels you made yourself. FeedHafen does not show built-in channels, groups and empty circles.
+- **Bluesky and Eurosky:** your pinned feeds and all your lists of people, pinned or not.
+
+On the Mac and iPad all lists are also right in the sidebar, in the group **Lists** between folders and accounts. You can collapse it like the folders. On iPhone you find lists under **Discover** with the account.
+
+A new list appears when you return to FeedHafen or open the account. This can take a minute.
+
+**List or folder?** A list collects people, belongs to one account and is created at the service. A folder collects hashtags and servers across all accounts and is created in FeedHafen.
+
+**Reading people only in the list:** At Mastodon every list has the switch “Hide members in Home”.
+
+- When it is on, your server leaves new posts by these people out of the home timeline. They are then missing from the common home timeline in FeedHafen, too, and appear only in the list.
+- Posts that FeedHafen has already loaded may stay.
+- If you follow the same person with another account, they still appear through that one.
+- Bluesky and Eurosky have no such switch.
 
 ## Folders
 
@@ -226,7 +258,7 @@ On the Mac with ⌘ , and on iPhone and iPad through the gear.
 <img src="images/en/manual-settings.png" width="480" alt="Settings for the text size with a preview">
 
 - **Appearance:** text size with a preview.
-- **Reading:** open web pages in FeedHafen or in the browser, always show sensitive media.
+- **Reading:** open web pages in FeedHafen or in the browser; media with a content warning **As in the Account**, **Always Show** or **Always Cover**. The links to the settings of your accounts are here, too. **Reset to Account Settings** drops what you have set differently in FeedHafen, including the language used last.
 - **Read Aloud:** a voice for each language and the speed.
 - **Accounts:** add, sign in again, remove.
 
@@ -252,6 +284,14 @@ Where a person is needed, their handle as text is enough. **Take Back** undoes s
 
 Before publishing, replying, sharing and following, a shortcut asks. You can turn that off in the action.
 
+When writing, the settings of your account apply as long as the action says **As in the Account**. These fields may need a word:
+
+- **Picture Descriptions:** one line per picture, in the same order as the pictures.
+- **Warning Text:** People see it first and have to open the post. **Cover Pictures** also works without a text.
+- **Language:** If you leave it empty, FeedHafen recognizes it.
+- If a service does not know a field, the action says so and sends nothing.
+- Pictures can be JPEG, PNG, HEIC, WebP or GIF, for example, but not SVG.
+
 For a shortcut in the share menu, let it receive URLs and start with **Find Post by Link**.
 
 ## Keyboard
@@ -272,7 +312,7 @@ On the Mac, and on an iPad with a keyboard, single keys move through the columns
 
 **To open a quote:** open the post with Return, press Tab until the quote has a frame, then Return. H goes back. Links, pictures and profiles open the same way. To vote in a poll, use the mouse or a finger.
 
-H leads as far as the sidebar, where J and K switch between Home, Notifications, Search, folders and accounts. In Search, Tab leads from the search field to the results and ⌘ F back into it. While you write, these keys simply type. None of them sends, shares or favorites anything.
+H leads as far as the sidebar, where J and K switch between Home, Notifications, Search, folders, lists and accounts. In Search, Tab leads from the search field to the results and ⌘ F back into it. While you write, these keys simply type. None of them sends, shares or favorites anything.
 
 | Keys | Command |
 |---|---|

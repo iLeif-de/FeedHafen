@@ -12,11 +12,14 @@ xcrun devicectl list devices --json-output "$out/devices.json" >/dev/null 2>&1 |
 status=0
 while read -r id udid kind; do
     # Built for the device itself: only then does Xcode add a new one to the team's profile.
-    if ! xcodebuild -scheme FeedHafen -destination "platform=iOS,id=$udid" -derivedDataPath "$out/device" \
+    # Each kind in its own folder: pictures are cut to the device, and a shared folder mixed them up after signing.
+    build="$out/device-$kind"; app="$build/Build/Products/Debug-iphoneos/FeedHafen.app"
+    if ! xcodebuild -scheme FeedHafen -destination "platform=iOS,id=$udid" -derivedDataPath "$build" \
         -allowProvisioningUpdates -allowProvisioningDeviceRegistration -quiet build >"$out/device.log" 2>&1 </dev/null; then
         status=1; echo "$kind: build FAILED"; grep 'error:' "$out/device.log" | cut -c1-300 | sort -u | head; continue
     fi
-    if xcrun devicectl device install app --device "$id" "$out/device/Build/Products/Debug-iphoneos/FeedHafen.app" >"$out/install.log" 2>&1 </dev/null; then
+    if ! codesign --verify --deep --strict "$app" 2>/dev/null; then status=1; echo "$kind: signature BROKEN"; continue; fi
+    if xcrun devicectl device install app --device "$id" "$app" >"$out/install.log" 2>&1 </dev/null; then
         echo "$kind: installed"
     else
         status=1; echo "$kind: FAILED"

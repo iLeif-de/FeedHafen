@@ -63,7 +63,12 @@ struct PostTextEditor: UIViewRepresentable {
         context.coordinator.parent = self
         view.addPictures = addPictures
         view.handleKey = handleKey
-        view.isEditable = isEnabled
+        context.coordinator.isEnabled = isEnabled
+        // Locking the field takes the keyboard away, and that asks the window, which is just being updated: it would never end.
+        // So only afterwards, with what holds by then.
+        if view.isEditable != isEnabled {
+            Task { [weak view, coordinator = context.coordinator] in view?.isEditable = coordinator.isEnabled }
+        }
         let font = Self.font(context.environment.textSize)
         // Changing text or colors while a word is being composed would destroy it.
         guard view.markedTextRange == nil else { return }
@@ -100,6 +105,7 @@ struct PostTextEditor: UIViewRepresentable {
         var shown: Shown?
         /// Views must not change state while they are being updated.
         var isUpdating = false
+        var isEnabled = true
         init(_ parent: PostTextEditor) { self.parent = parent }
         func textViewDidChange(_ view: UITextView) { parent.text = view.text }
         func textViewDidChangeSelection(_ view: UITextView) {

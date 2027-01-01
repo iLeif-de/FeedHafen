@@ -108,14 +108,22 @@ struct ReplyToPost: AppIntent {
 
     @Parameter(title: "Post") var post: PostEntity
     @Parameter(title: "Text", inputOptions: String.IntentInputOptions(multiline: true)) var text: String
-    @Parameter(title: "Pictures", default: [], supportedContentTypes: [.image]) var files: [IntentFile]
-    @Parameter(title: "Picture Descriptions", description: "One for each picture, in the same order.", default: []) var descriptions: [String]
+    @Parameter(title: "Pictures", default: [], supportedContentTypes: [.jpeg, .png, .heic, .heif, .webP, .gif, .tiff, .bmp]) var files: [IntentFile]
+    @Parameter(title: "Picture Descriptions (One Line per Picture)", description: "The first line belongs to the first picture, and so on.", default: []) var descriptions: [String]
+    @Parameter(title: "Cover Pictures", default: .account) var covers: CoverChoice
+    @Parameter(title: "Language", description: "Leave empty to let FeedHafen recognize it.") var language: LanguageEntity?
+    @Parameter(title: "Visible to", default: .account) var visibility: VisibilityChoice
+    @Parameter(title: "Who Can Quote", default: .account) var quotes: QuoteChoice
     @Parameter(title: "Ask Before Publishing", default: true) var asks: Bool
 
     static var parameterSummary: some ParameterSummary {
         Summary("Reply to \(\.$post) with \(\.$text)") {
             \.$files
             \.$descriptions
+            \.$covers
+            \.$language
+            \.$visibility
+            \.$quotes
             \.$asks
         }
     }
@@ -123,7 +131,8 @@ struct ReplyToPost: AppIntent {
     @Dependency private var automation: Automation
 
     @MainActor func perform() async throws -> some IntentResult & ReturnsValue<PostEntity?> {
-        let model = try await explained { try await automation.prepareReply(text, to: post.id, pictures: pictures(files, descriptions)) }
+        let model = try await explained { try await automation.prepareReply(text, to: post.id, pictures: pictures(files, descriptions),
+                                                                                  choices: .init(language: language?.id, hidesPictures: covers.value, visibility: visibility.value, quotes: quotes.value)) }
         if asks {
             try await requestConfirmation(actionName: .post, dialog: "Reply to \(post.author) as @\(post.account) (\(post.service))?\n\n\(model.text)")
         }

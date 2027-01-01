@@ -47,6 +47,56 @@
         }
       }
     },
+    "%@ cannot cover pictures. Nothing was sent." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kann Bilder nicht verdecken. Es wurde nichts gesendet."
+          }
+        }
+      }
+    },
+    "%@ does not know the language of a post. Nothing was sent." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kennt keine Sprache für Beiträge. Es wurde nichts gesendet."
+          }
+        }
+      }
+    },
+    "%@ does not let you choose who can reply here. Nothing was sent." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei %@ lässt sich hier nicht wählen, wer antworten darf. Es wurde nichts gesendet."
+          }
+        }
+      }
+    },
+    "%@ does not offer this choice of who can quote here. Nothing was sent." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ bietet diese Auswahl, wer zitieren darf, hier nicht an. Es wurde nichts gesendet."
+          }
+        }
+      }
+    },
+    "%@ does not offer this visibility here. Nothing was sent." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ bietet diese Sichtbarkeit hier nicht an. Es wurde nichts gesendet."
+          }
+        }
+      }
+    },
     "%@ does not offer this." : {
       "localizations" : {
         "de" : {
@@ -651,6 +701,16 @@
         }
       }
     },
+    "A list collects people and belongs to one account; you create it at the service. A folder collects hashtags and servers across all accounts. If you turn on “Hide members in Home” for a list at Mastodon, new posts by these people no longer appear in your home timeline here either, unless another of your accounts follows them." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Liste sammelt Personen und gehört zu einem Konto; du legst sie beim Dienst an. Ein Ordner sammelt Hashtags und Server über alle Konten. Schaltest du bei Mastodon für eine Liste „Mitglieder auf der Startseite ausblenden“ ein, erscheinen neue Beiträge dieser Personen auch hier nicht mehr auf der Startseite, außer ein anderes deiner Konten folgt ihnen."
+          }
+        }
+      }
+    },
     "A picture description is too long." : {
       "localizations" : {
         "de" : {
@@ -701,6 +761,16 @@
         }
       }
     },
+    "A post follows the settings of your account: visibility, content warning for pictures, and who can reply or quote. The button with the language code changes them for this post only." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Beitrag richtet sich nach den Einstellungen deines Kontos: Sichtbarkeit, Inhaltswarnung für Bilder und wer antworten oder zitieren darf. Der Knopf mit dem Sprachkürzel ändert sie nur für diesen Beitrag."
+          }
+        }
+      }
+    },
     "A post is already being written in FeedHafen. Finish it first." : {
       "localizations" : {
         "de" : {
@@ -747,6 +817,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Konto"
+          }
+        }
+      }
+    },
+    "Account Settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontoeinstellungen"
           }
         }
       }
@@ -941,12 +1021,22 @@
         }
       }
     },
-    "Always Show Sensitive Media" : {
+    "Always Cover" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Heikle Medien immer anzeigen"
+            "value" : "Immer verdecken"
+          }
+        }
+      }
+    },
+    "Always Show" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Immer anzeigen"
           }
         }
       }
@@ -997,6 +1087,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Darstellung"
+          }
+        }
+      }
+    },
+    "As in the Account" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie im Konto"
           }
         }
       }
@@ -1161,6 +1261,16 @@
         }
       }
     },
+    "Bluesky and Eurosky only." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur bei Bluesky und Eurosky."
+          }
+        }
+      }
+    },
     "Build" : {
       "localizations" : {
         "de" : {
@@ -1217,16 +1327,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suche löschen"
-          }
-        }
-      }
-    },
-    "Content Warning" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inhaltswarnung"
           }
         }
       }
@@ -1327,6 +1427,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anzahl"
+          }
+        }
+      }
+    },
+    "Cover Pictures" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bilder verdecken"
           }
         }
       }
@@ -1677,6 +1787,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Favorisiert einen Beitrag oder nimmt das zurück. Es handelt das Konto, bei dem der Beitrag ankam."
+          }
+        }
+      }
+    },
+    "FeedHafen follows what you have set at each service and never changes it there. Resetting drops what you have set differently here." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FeedHafen richtet sich nach dem, was du beim Dienst eingestellt hast, und ändert dort nie etwas. Zurücksetzen verwirft, was du hier abweichend eingestellt hast."
           }
         }
       }
@@ -2371,6 +2491,16 @@
         }
       }
     },
+    "Language" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprache"
+          }
+        }
+      }
+    },
     "Larger Text" : {
       "localizations" : {
         "de" : {
@@ -2387,6 +2517,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Leer lassen für alle Konten."
+          }
+        }
+      }
+    },
+    "Leave empty to let FeedHafen recognize it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leer lassen, damit FeedHafen sie erkennt."
           }
         }
       }
@@ -2481,12 +2621,22 @@
         }
       }
     },
-    "Mastodon and Pixelfed offer “Explore”, “Server” and “World”, Bluesky and Eurosky your pinned feeds." : {
+    "Mastodon and Pixelfed offer “Explore”, “Server” and “World”, Mastodon also your own lists, which it now calls “Custom Feeds”. Bluesky and Eurosky offer your pinned feeds and your lists." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mastodon und Pixelfed bieten „Entdecken“, „Server“ und „World“, Bluesky und Eurosky deine angehefteten Feeds."
+            "value" : "Mastodon und Pixelfed bieten „Entdecken“, „Server“ und „World“, Mastodon auch deine eigenen Listen, die dort jetzt „Eigene Feeds“ heißen. Bluesky und Eurosky bieten deine angehefteten Feeds und deine Listen."
+          }
+        }
+      }
+    },
+    "Media With a Content Warning" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medien mit Inhaltswarnung"
           }
         }
       }
@@ -2547,6 +2697,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mehr"
+          }
+        }
+      }
+    },
+    "More Languages" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weitere Sprachen"
           }
         }
       }
@@ -2751,6 +2911,16 @@
         }
       }
     },
+    "No" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nein"
+          }
+        }
+      }
+    },
     "No Notifications" : {
       "localizations" : {
         "de" : {
@@ -2857,6 +3027,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Noch keine Antworten"
+          }
+        }
+      }
+    },
+    "Nobody" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niemand"
           }
         }
       }
@@ -2991,22 +3171,12 @@
         }
       }
     },
-    "On the Mac and iPad you find them above the posts of an account, on iPhone under “Discover”. A server can switch timelines off." : {
+    "On the Mac and iPad you find them above the posts of an account, lists also in the sidebar, on iPhone under “Discover”. A server can switch timelines off." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Auf Mac und iPad findest du sie über den Beiträgen eines Kontos, auf dem iPhone unter „Entdecken“. Ein Server kann Timelines abschalten."
-          }
-        }
-      }
-    },
-    "One for each picture, in the same order." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eine je Bild, in derselben Reihenfolge."
+            "value" : "Auf Mac und iPad findest du sie über den Beiträgen eines Kontos, Listen auch in der Seitenleiste, auf dem iPhone unter „Entdecken“. Ein Server kann Timelines abschalten."
           }
         }
       }
@@ -3101,6 +3271,16 @@
         }
       }
     },
+    "Open Settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen öffnen"
+          }
+        }
+      }
+    },
     "Open Settings Page" : {
       "localizations" : {
         "de" : {
@@ -3181,6 +3361,16 @@
         }
       }
     },
+    "Options for This Post" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optionen für diesen Beitrag"
+          }
+        }
+      }
+    },
     "Other" : {
       "localizations" : {
         "de" : {
@@ -3241,6 +3431,26 @@
         }
       }
     },
+    "People see it first and have to open the post." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andere sehen ihn zuerst und müssen den Beitrag öffnen."
+          }
+        }
+      }
+    },
+    "People You Follow" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personen, denen du folgst"
+          }
+        }
+      }
+    },
     "Person" : {
       "localizations" : {
         "de" : {
@@ -3251,12 +3461,12 @@
         }
       }
     },
-    "Picture Descriptions" : {
+    "Picture Descriptions (One Line per Picture)" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bildbeschreibungen"
+            "value" : "Bildbeschreibungen (eine Zeile je Bild)"
           }
         }
       }
@@ -3771,6 +3981,16 @@
         }
       }
     },
+    "Reset to Account Settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf Kontoeinstellungen zurücksetzen"
+          }
+        }
+      }
+    },
     "Results" : {
       "localizations" : {
         "de" : {
@@ -3946,7 +4166,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Heikle Medien"
+            "value" : "Inhaltswarnung"
           }
         }
       }
@@ -4437,6 +4657,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die Adresse eines beliebigen Mastodon-Servers, etwa example.social. Du siehst, was dort geschrieben wird, auch ohne eigenes Konto."
+          }
+        }
+      }
+    },
+    "The first line belongs to the first picture, and so on." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die erste Zeile gehört zum ersten Bild und so weiter."
           }
         }
       }
@@ -5171,6 +5401,16 @@
         }
       }
     },
+    "Warning Text" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warntext"
+          }
+        }
+      }
+    },
     "Web address" : {
       "localizations" : {
         "de" : {
@@ -5217,6 +5457,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die App zieht nach, wenn du auf einem anderen Gerät weiterliest, meist nach wenigen Sekunden. Während du blätterst, springt sie nie."
+          }
+        }
+      }
+    },
+    "Whether media with a content warning are covered depends on your account. You can change that in the settings under “Reading”." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ob Medien mit Inhaltswarnung verdeckt sind, richtet sich nach deinem Konto. In den Einstellungen unter „Lesen“ kannst du das ändern."
+          }
+        }
+      }
+    },
+    "Who Can Quote" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wer darf zitieren"
+          }
+        }
+      }
+    },
+    "Who Can Reply" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wer darf antworten"
           }
         }
       }
@@ -5287,6 +5557,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schreibe deine Antwort"
+          }
+        }
+      }
+    },
+    "Yes" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja"
           }
         }
       }
@@ -5377,6 +5657,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "über %@"
+          }
+        }
+      }
+    },
+    "“%@” is not a picture FeedHafen can read. Nothing was sent." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ ist kein Bild, das FeedHafen lesen kann. Es wurde nichts gesendet."
           }
         }
       }
@@ -5507,6 +5797,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anhören"
+          }
+        }
+      }
+    },
+    "Lists" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listen"
           }
         }
       }

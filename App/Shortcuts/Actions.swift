@@ -19,7 +19,7 @@ private struct ActionError: Error, CustomLocalizedStringResourceConvertible {
 }
 
 func pictures(_ files: [IntentFile], _ descriptions: [String]) -> [Automation.Picture] {
-    files.enumerated().map { index, file in Automation.Picture(data: file.data, description: index < descriptions.count ? descriptions[index] : "") }
+    files.enumerated().map { index, file in Automation.Picture(data: file.data, description: index < descriptions.count ? descriptions[index] : "", name: file.filename) }
 }
 
 struct PublishPost: AppIntent {
@@ -28,9 +28,14 @@ struct PublishPost: AppIntent {
 
     @Parameter(title: "Text", inputOptions: String.IntentInputOptions(multiline: true)) var text: String
     @Parameter(title: "Account") var account: AccountEntity
-    @Parameter(title: "Pictures", default: [], supportedContentTypes: [.image]) var files: [IntentFile]
-    @Parameter(title: "Picture Descriptions", description: "One for each picture, in the same order.", default: []) var descriptions: [String]
-    @Parameter(title: "Content Warning") var warning: String?
+    @Parameter(title: "Pictures", default: [], supportedContentTypes: [.jpeg, .png, .heic, .heif, .webP, .gif, .tiff, .bmp]) var files: [IntentFile]
+    @Parameter(title: "Picture Descriptions (One Line per Picture)", description: "The first line belongs to the first picture, and so on.", default: []) var descriptions: [String]
+    @Parameter(title: "Warning Text", description: "People see it first and have to open the post.") var warning: String?
+    @Parameter(title: "Cover Pictures", default: .account) var covers: CoverChoice
+    @Parameter(title: "Language", description: "Leave empty to let FeedHafen recognize it.") var language: LanguageEntity?
+    @Parameter(title: "Visible to", default: .account) var visibility: VisibilityChoice
+    @Parameter(title: "Who Can Reply", description: "Bluesky and Eurosky only.", default: .account) var replies: ReplyChoice
+    @Parameter(title: "Who Can Quote", default: .account) var quotes: QuoteChoice
     @Parameter(title: "Ask Before Publishing", default: true) var asks: Bool
 
     static var parameterSummary: some ParameterSummary {
@@ -38,6 +43,11 @@ struct PublishPost: AppIntent {
             \.$files
             \.$descriptions
             \.$warning
+            \.$covers
+            \.$language
+            \.$visibility
+            \.$replies
+            \.$quotes
             \.$asks
         }
     }
@@ -45,7 +55,8 @@ struct PublishPost: AppIntent {
     @Dependency private var automation: Automation
 
     @MainActor func perform() async throws -> some IntentResult & ReturnsValue<PostEntity?> {
-        let model = try await explained { try await automation.prepare(text, warning: warning, pictures: pictures(files, descriptions), as: account.id) }
+        let model = try await explained { try await automation.prepare(text, warning: warning, pictures: pictures(files, descriptions),
+                                                                             choices: .init(language: language?.id, hidesPictures: covers.value, visibility: visibility.value, replies: replies.value, quotes: quotes.value), as: account.id) }
         if asks {
             try await requestConfirmation(actionName: .post, dialog: "Publish as @\(account.handle) (\(account.service))?\n\n\(text)")
         }
@@ -61,21 +72,34 @@ struct DraftPost: AppIntent {
 
     @Parameter(title: "Text", default: "", inputOptions: String.IntentInputOptions(multiline: true)) var text: String
     @Parameter(title: "Account") var account: AccountEntity?
-    @Parameter(title: "Pictures", default: [], supportedContentTypes: [.image]) var files: [IntentFile]
-    @Parameter(title: "Picture Descriptions", description: "One for each picture, in the same order.", default: []) var descriptions: [String]
+    @Parameter(title: "Pictures", default: [], supportedContentTypes: [.jpeg, .png, .heic, .heif, .webP, .gif, .tiff, .bmp]) var files: [IntentFile]
+    @Parameter(title: "Picture Descriptions (One Line per Picture)", description: "The first line belongs to the first picture, and so on.", default: []) var descriptions: [String]
+    @Parameter(title: "Cover Pictures", default: .account) var covers: CoverChoice
+    @Parameter(title: "Language", description: "Leave empty to let FeedHafen recognize it.") var language: LanguageEntity?
+    @Parameter(title: "Visible to", default: .account) var visibility: VisibilityChoice
+    @Parameter(title: "Who Can Reply", description: "Bluesky and Eurosky only.", default: .account) var replies: ReplyChoice
+    @Parameter(title: "Who Can Quote", default: .account) var quotes: QuoteChoice
 
     static var parameterSummary: some ParameterSummary {
         Summary("Prepare a post with \(\.$text)") {
             \.$account
             \.$files
             \.$descriptions
+            \.$covers
+            \.$language
+            \.$visibility
+            \.$replies
+            \.$quotes
         }
     }
 
     @Dependency private var automation: Automation
 
     @MainActor func perform() async throws -> some IntentResult {
-        try await explained { try automation.openDraft(text, pictures: pictures(files, descriptions), as: account?.id) }
+        try await explained { 
+            try await automation.openDraft(text, pictures: pictures(files, descriptions),
+                                           choices: .init(language: language?.id, hidesPictures: covers.value, visibility: visibility.value, replies: replies.value, quotes: quotes.value), as: account?.id)
+        }
         return .result()
     }
 }

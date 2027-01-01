@@ -21,6 +21,7 @@ struct FeedHafenApp: App {
 
     init() {
         PictureFile.removeAll()
+        ReadingChoice.takeOver()
         let ownKeychain = KeychainCredentialStore(service: "feedhafen")
         #if ICLOUD_SYNC
         let shared: (any SharedStorage)? = CloudStorage()
@@ -34,7 +35,8 @@ struct FeedHafenApp: App {
             credentials: credentials,
             transport: URLSessionTransport(),
             shared: shared,
-            cardsFile: URL.cachesDirectory.appending(path: "feedhafen/cards.json")
+            cardsFile: URL.cachesDirectory.appending(path: "feedhafen/cards.json"),
+            preferencesFile: URL.applicationSupportDirectory.appending(path: "feedhafen/preferences.json")
         )
         _accounts = State(initialValue: accounts)
         let stream = HomeStream(store: accounts, cacheFile: URL.applicationSupportDirectory.appending(path: "feedhafen/stream.store"), shared: shared, device: Self.device)
@@ -47,6 +49,8 @@ struct FeedHafenApp: App {
         _reactions = State(initialValue: reactions)
         let composer = Composer(accounts: accounts, detail: detail, reactions: reactions)
         composer.inbox = SharedInbox(group: Bundle.main.object(forInfoDictionaryKey: "ShareGroup") as? String)
+        composer.lastLanguage = UserDefaults.standard.string(forKey: "lastLanguage")
+        composer.languageChanged = { UserDefaults.standard.set($0, forKey: "lastLanguage") }
         _composer = State(initialValue: composer)
         // Shortcuts may start the app without a window (A24).
         let automation = Automation(accounts: accounts, stream: stream, detail: detail, composer: composer)
@@ -131,6 +135,7 @@ struct FeedHafenApp: App {
                 .environment(accounts)
                 .environment(stream)
                 .environment(speaker)
+                .environment(composer)
         }
         #endif
     }

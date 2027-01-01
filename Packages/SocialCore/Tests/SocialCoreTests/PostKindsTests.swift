@@ -46,6 +46,7 @@ import Testing
             switch (request.httpMethod ?? "GET", request.url!.host()!, request.url!.path()) {
             case ("GET", "m.example", "/api/v1/timelines/home"): return ok("[\(mastodon.joined(separator: ","))]")
             case ("GET", _, "/api/v1/timelines/home"): return ok("[]")
+            case ("GET", _, "/xrpc/app.bsky.actor.getPreferences"): return ok(#"{"preferences":[]}"#)
             case ("GET", _, "/xrpc/app.bsky.feed.getTimeline"): return ok("{\"feed\":[\(sky.map { "{\"post\":\($0)}" }.joined(separator: ","))]}")
             case ("POST", _, "/api/v1/statuses"): return ok(Self.status("50", by: "me"))
             case ("POST", _, "/xrpc/com.atproto.repo.createRecord"): return ok(#"{"uri":"at://new","cid":"c"}"#)

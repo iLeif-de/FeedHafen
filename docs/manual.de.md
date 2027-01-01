@@ -91,7 +91,7 @@ Hast du beim Sprung nach oben neue Beiträge übersprungen, erscheint dort ein g
 
 <img src="images/de/manual-picture.png" width="560" alt="Bildansicht mit Knöpfen zum Blättern, für die Beschreibung und zum Teilen">
 
-Beiträge mit **Inhaltswarnung** und **heikle Medien** bleiben zugeklappt, bis du sie öffnest. Beiträge der letzten sieben Tage kannst du auch ohne Netz lesen.
+Beiträge mit einem **Warntext** bleiben zugeklappt, bis du sie öffnest. Haben nur die Bilder oder Videos eine **Inhaltswarnung**, entscheidet die Einstellung in deinem Konto, ob sie verdeckt sind. Unter **Einstellungen > Lesen** kannst du das ändern. Beiträge der letzten sieben Tage kannst du auch ohne Netz lesen.
 
 **Übersetzen:** Wähle im Menü **…** eines Beitrags **Übersetzen …**. Es öffnet sich die Übersetzung des Systems. Auf iPhone und iPad kannst du dafür in den Systemeinstellungen unter **Apps > Standard-Apps** eine andere App einstellen, am Mac übersetzt immer Apple.
 
@@ -132,6 +132,23 @@ Klicke auf **Neuer Beitrag** oder drücke ⌘ N.
 - **Bilder beschreiben:** So wissen auch Menschen, die das Bild nicht sehen, was darauf ist. Fehlt eine Beschreibung, erinnert dich FeedHafen vor dem Senden.
 - **Links:** Zu einem Link erscheint eine Vorschau. Mit dem x entfernst du sie.
 - **Pixelfed:** Ein neuer Beitrag braucht mindestens ein Bild.
+
+### Was gilt aus deinem Konto?
+
+FeedHafen übernimmt, was du bei deinem Dienst eingestellt hast: die Sichtbarkeit, die Inhaltswarnung für Bilder und wer antworten oder zitieren darf. Für einen einzelnen Beitrag kannst du davon abweichen. Dafür ist der Knopf mit dem Sprachkürzel da, zum Beispiel **DE**:
+
+| Auswahl | Dienste | Bedeutung |
+|---|---|---|
+| **Sprache** | alle außer Pixelfed | FeedHafen erkennt sie beim Schreiben und gibt sie mit. Stimmt sie nicht, wählst du hier eine andere. |
+| **Bilder verdecken** | Mastodon, Pixelfed | Andere sehen die Bilder erst nach einem Klick, auch ohne Warntext. |
+| **Wer darf antworten** | Bluesky, Eurosky | alle, niemand oder bestimmte Gruppen |
+| **Wer darf zitieren** | Mastodon ab Version 4.5, Bluesky, Eurosky | alle oder niemand, bei Mastodon auch nur Follower |
+
+Eine Hand auf dem Knopf zeigt, dass nicht alle antworten oder zitieren dürfen.
+
+FeedHafen ändert die Einstellungen in deinem Konto nicht. Das machst du auf der Webseite des Dienstes; die Links dorthin stehen unter **Einstellungen > Lesen**. Kann FeedHafen die Einstellungen eines neuen Kontos nicht abrufen, sendet es nichts und nennt den Grund.
+
+### Wenn das Senden nicht klappt
 
 Scheitert das Senden, bleibt dein Text erhalten. FeedHafen sendet nichts von selbst ein zweites Mal.
 
@@ -179,7 +196,22 @@ Dein eigenes Profil öffnest du mit einem Rechtsklick auf dein Konto und **Mein 
 <img src="images/de/manual-account.png" width="620" alt="Einzelnes Konto mit Startseite, Entdecken, Server und World">
 
 - **Mastodon und Pixelfed:** Entdecken (gerade beliebt), Server (dein Server) und World (alle bekannten Server). Ein Server kann sie abschalten.
-- **Bluesky und Eurosky:** deine angehefteten Feeds.
+- **Mastodon:** dazu deine eigenen Listen. In neueren Fassungen heißen sie dort „Eigene Feeds“. Du legst sie auf der Webseite deines Servers an.
+- **Friendica:** deine Kreise, in denen jemand ist, und Kanäle, die du selbst angelegt hast. Eingebaute Kanäle, Gruppen und leere Kreise zeigt FeedHafen nicht.
+- **Bluesky und Eurosky:** deine angehefteten Feeds und alle deine Personenlisten, auch nicht angeheftete.
+
+Auf Mac und iPad stehen alle Listen auch direkt in der Seitenleiste, in der Gruppe **Listen** zwischen Ordnern und Konten. Du kannst sie einklappen wie die Ordner. Auf dem iPhone findest du Listen unter **Entdecken** beim Konto.
+
+Eine neue Liste erscheint, wenn du zu FeedHafen zurückkehrst oder das Konto öffnest. Das kann eine Minute dauern.
+
+**Liste oder Ordner?** Eine Liste sammelt Personen, gehört zu einem Konto und entsteht beim Dienst. Ein Ordner sammelt Hashtags und Server über alle Konten und entsteht in FeedHafen.
+
+**Personen nur in der Liste lesen:** Bei Mastodon hat jede Liste den Schalter „Mitglieder auf der Startseite ausblenden“.
+
+- Ist er an, lässt dein Server neue Beiträge dieser Personen aus der Startseite weg. Sie fehlen dann auch in der gemeinsamen Startseite von FeedHafen und stehen nur noch in der Liste.
+- Beiträge, die FeedHafen schon geladen hat, können noch stehen bleiben.
+- Folgst du derselben Person mit einem weiteren Konto, erscheint sie darüber weiterhin.
+- Bluesky und Eurosky haben keinen solchen Schalter.
 
 ## Ordner
 
@@ -226,7 +258,7 @@ Am Mac mit ⌘ , auf iPhone und iPad über das Zahnrad.
 <img src="images/de/manual-settings.png" width="480" alt="Einstellungen für die Schriftgröße mit Vorschau">
 
 - **Darstellung:** Schriftgröße mit Vorschau.
-- **Lesen:** Webseiten in FeedHafen oder im Browser öffnen, heikle Medien immer anzeigen.
+- **Lesen:** Webseiten in FeedHafen oder im Browser öffnen; Medien mit Inhaltswarnung **Wie im Konto**, **Immer anzeigen** oder **Immer verdecken**. Hier stehen auch die Links zu den Einstellungen deiner Konten. **Auf Kontoeinstellungen zurücksetzen** verwirft, was du in FeedHafen abweichend eingestellt hast, auch die zuletzt benutzte Sprache.
 - **Vorlesen:** eine Stimme je Sprache und das Tempo.
 - **Konten:** hinzufügen, erneut anmelden, entfernen.
 
@@ -252,6 +284,14 @@ Wo eine Person verlangt wird, genügt auch ihr Kontoname als Text. Teilen, Favor
 
 Vor dem Veröffentlichen, Antworten, Teilen und Folgen fragt der Kurzbefehl nach. Das lässt sich in der Aktion abschalten.
 
+Beim Schreiben gelten die Einstellungen deines Kontos, solange in der Aktion **Wie im Konto** steht. Diese Felder helfen dir weiter:
+
+- **Bildbeschreibungen:** eine Zeile je Bild, in derselben Reihenfolge wie die Bilder.
+- **Warntext:** Andere sehen ihn zuerst und müssen den Beitrag öffnen. **Bilder verdecken** geht auch ohne Text.
+- **Sprache:** Bleibt das Feld leer, erkennt FeedHafen sie.
+- Kennt ein Dienst ein Feld nicht, nennt die Aktion das und sendet nichts.
+- Als Bilder gehen zum Beispiel JPEG, PNG, HEIC, WebP und GIF, aber kein SVG.
+
 Für einen Kurzbefehl im Teilen-Menü lässt du ihn URLs empfangen und beginnst mit **Beitrag zu Link finden**.
 
 ## Tastatur
@@ -272,7 +312,7 @@ Auf Mac und iPad mit Tastatur bewegst du dich ohne Zusatztaste durch die Spalten
 
 **Ein Zitat öffnen:** Beitrag mit Eingabe öffnen, Tab drücken, bis das Zitat umrahmt ist, dann Eingabe. Mit H geht es zurück. Links, Bilder und Profile öffnest du genauso. In einer Umfrage stimmst du mit Maus oder Finger ab.
 
-Mit H kommst du bis in die Seitenleiste, dort wechseln J und K zwischen Startseite, Mitteilungen, Suche, Ordnern und Konten. In der Suche führt Tab aus dem Suchfeld zu den Treffern und ⌘ F wieder hinein. Während du schreibst, tippen diese Tasten ganz normal. Keine von ihnen sendet, teilt oder favorisiert etwas.
+Mit H kommst du bis in die Seitenleiste, dort wechseln J und K zwischen Startseite, Mitteilungen, Suche, Ordnern, Listen und Konten. In der Suche führt Tab aus dem Suchfeld zu den Treffern und ⌘ F wieder hinein. Während du schreibst, tippen diese Tasten ganz normal. Keine von ihnen sendet, teilt oder favorisiert etwas.
 
 | Tasten | Befehl |
 |---|---|

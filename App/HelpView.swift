@@ -24,6 +24,7 @@ struct HelpView: View {
             "A click on a post opens its conversation, a click on a name the profile, a click on a hashtag its newest posts.",
             "“Translate…” in the menu of a post opens the translation of the system. On iPhone and iPad you choose another app for it in the system settings under Default Apps.",
             "Pictures and web pages open in the app. In the settings you can choose the browser for web pages.",
+            "Whether media with a content warning are covered depends on your account. You can change that in the settings under “Reading”.",
         ]),
         Topic(id: 2, title: "React", symbol: "star", lines: [
             "Below every post you can reply, share and favorite. The account that received the post acts.",
@@ -38,12 +39,14 @@ struct HelpView: View {
             "Choose the account at the top of the draft. The bar below inserts pictures, mentions, hashtags and links, with Mastodon polls as well.",
             "Type @ and at least two characters to get suggestions for people.",
             "Describe your pictures, so that people who cannot see them know what they show.",
+            "A post follows the settings of your account: visibility, content warning for pictures, and who can reply or quote. The button with the language code changes them for this post only.",
         ]),
         Topic(id: 4, title: "Discover", symbol: "safari", lines: [
             "The search finds posts, people and hashtags through all accounts or one. On the Mac and iPad it is in the sidebar, on iPhone under “Discover”. Not every Mastodon server searches posts.",
             "Paste the link to a post into the search to open it here.",
-            "Mastodon and Pixelfed offer “Explore”, “Server” and “World”, Bluesky and Eurosky your pinned feeds.",
-            "On the Mac and iPad you find them above the posts of an account, on iPhone under “Discover”. A server can switch timelines off.",
+            "Mastodon and Pixelfed offer “Explore”, “Server” and “World”, Mastodon also your own lists, which it now calls “Custom Feeds”. Bluesky and Eurosky offer your pinned feeds and your lists.",
+            "A list collects people and belongs to one account; you create it at the service. A folder collects hashtags and servers across all accounts. If you turn on “Hide members in Home” for a list at Mastodon, new posts by these people no longer appear in your home timeline here either, unless another of your accounts follows them.",
+            "On the Mac and iPad you find them above the posts of an account, lists also in the sidebar, on iPhone under “Discover”. A server can switch timelines off.",
             "In a folder you mix posts with certain hashtags and what people write on any Mastodon servers, without an account there. On the Mac and iPad folders are in the sidebar, on iPhone under “Discover”. They do not appear in the home timeline.",
         ]),
         Topic(id: 6, title: "Several Devices", symbol: "icloud", lines: [

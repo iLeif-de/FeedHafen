@@ -76,7 +76,9 @@ private struct AppearanceSettings: View {
 /// How links open and what stays covered (A3, A22).
 private struct ReadingSettings: View {
     @AppStorage(ReadingChoice.opensPagesHere) private var opensHere = true
-    @AppStorage(ReadingChoice.showsSensitiveMedia) private var showsSensitiveMedia = false
+    @AppStorage(ReadingChoice.mediaCover) private var cover = MediaCover.account
+    @Environment(AccountStore.self) private var accounts
+    @Environment(Composer.self) private var composer
 
     var body: some View {
         Section {
@@ -90,9 +92,36 @@ private struct ReadingSettings: View {
             #endif
         }
         Section {
-            Toggle("Always Show Sensitive Media", isOn: $showsSensitiveMedia)
+            Picker("Media With a Content Warning", selection: $cover) {
+                Text("As in the Account").tag(MediaCover.account)
+                Text("Always Show").tag(MediaCover.never)
+                Text("Always Cover").tag(MediaCover.always)
+            }
         } footer: {
             Text("Posts with a written warning stay closed until you open them.").foregroundStyle(.secondary)
+        }
+        Section {
+            ForEach(accounts.accounts) { account in
+                if let url = account.settingsURL {
+                    // In the browser, where the person is signed in.
+                    Button { openInBrowser(url) } label: {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text(verbatim: account.service.name)
+                                Text(verbatim: "@\(account.handle)").font(.callout).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Image(systemName: "arrow.up.forward.square").foregroundStyle(Color.accentColor).accessibilityHidden(true)
+                        }
+                        .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain).help("Open Settings").accessibilityHint("Open Settings")
+                }
+            }
+            Button("Reset to Account Settings") { (cover, composer.lastLanguage) = (.account, nil) }
+                .disabled(cover == .account && composer.lastLanguage == nil)
+        } header: { Text("Account Settings") } footer: {
+            Text("FeedHafen follows what you have set at each service and never changes it there. Resetting drops what you have set differently here.").foregroundStyle(.secondary)
         }
     }
 }

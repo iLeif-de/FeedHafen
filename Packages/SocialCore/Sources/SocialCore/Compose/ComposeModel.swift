@@ -55,8 +55,12 @@ public final class ComposeModel: Identifiable {
     @ObservationIgnored private var startedWithCard = false
     @ObservationIgnored private var previewTasks: [String: Task<LinkPreview?, Never>] = [:]
     public private(set) var problem: SendProblem?
-    public var accountID: Account.ID { didSet { if accountID != oldValue { chosenVisibility = nil; fitCard() } } }
+    public var accountID: Account.ID { didSet { if accountID != oldValue { accountChanged() } } }
     private var chosenVisibility: Visibility?
+    private var chosenLanguage: String?
+    private var chosenHiding: Bool?
+    private var chosenReplies: ReplyRule?
+    private var chosenQuotes: QuoteRule?
 
     /// For posts written outside the compose window (A24); otherwise the app shows the result.
     @ObservationIgnored var onSent: ((Post?) -> Void)?
@@ -68,7 +72,7 @@ public final class ComposeModel: Identifiable {
     private struct UploadKey: Hashable { let accountID: Account.ID, pictureID: UUID, altText: String }
     @ObservationIgnored private var uploads: [UploadKey: UploadedImage] = [:]
     private struct Attempt { var content: Content, key = UUID(), recordKey = PostSender.recordKey(), mayHaveArrived = false }
-    private struct Content: Equatable { let accountID: Account.ID, text: String, warning: String?, visibility: Visibility, pictures: [String], poll: PollDraft?, card: UUID? }
+    private struct Content: Equatable { let accountID: Account.ID, text: String, warning: String?, visibility: Visibility, pictures: [String], poll: PollDraft?, card: UUID?, language: String, hidesPictures: Bool?, replies: ReplyRule?, quotes: QuoteRule? }
     @ObservationIgnored private var attempt: Attempt?
 
     init(composer: Composer, accountID: Account.ID, answered: [StreamItem.Copy] = [], quoted: [StreamItem.Copy] = [], forwarding: Forwarding? = nil, startingWith start: String = "") {
@@ -150,10 +154,69 @@ public final class ComposeModel: Identifiable {
 
     public var visibility: Visibility {
         get {
-            let wanted = chosenVisibility ?? max(rules.defaultVisibility, leastVisible)
+            let wanted = chosenVisibility ?? max(preferences?.visibility ?? .everyone, leastVisible)
             return visibilities.contains(wanted) ? wanted : visibilities.first ?? .everyone
         }
         set { chosenVisibility = newValue }
+    }
+
+    // MARK: What the account sets and the post may change (A33)
+
+    private var preferences: AccountPreferences? { composer.accounts.preferences[accountID] }
+
+    /// The settings of the new account hold; the language belongs to the text.
+    private func accountChanged() {
+        (chosenVisibility, chosenHiding, chosenReplies, chosenQuotes) = (nil, nil, nil, nil)
+        fitCard()
+    }
+
+    /// Recognized from the text until somebody chooses one.
+    public var language: String {
+        get {
+            if let chosenLanguage { return chosenLanguage }
+            let usual = preferences?.language ?? composer.lastLanguage ?? composer.systemLanguage
+            // Names, hashtags and addresses tell little about the language.
+            let own = text.replacing(#/(?:https?:\/\/|[@#])\S+/#, with: "")
+            let found = SpokenLanguage.detect(own, stated: usual).map(SpokenLanguage.base)
+            // Keeps the exact form of the account, such as "zh-TW".
+            return found == nil || found == SpokenLanguage.base(usual) ? usual : found ?? usual
+        }
+        set { chosenLanguage = newValue }
+    }
+
+    /// Pixelfed stores none.
+    public var offersLanguage: Bool { account?.service != .pixelfed }
+
+    /// Pictures get a content warning, even without words (Mastodon and Pixelfed).
+    public var hidesPictures: Bool {
+        get { sentHiding ?? false }
+        set { chosenHiding = newValue }
+    }
+    public var offersHiding: Bool { rules.offersWarning && !pictures.isEmpty }
+    /// A written warning hides them anyway.
+    public var mustHidePictures: Bool { sentWarning != nil }
+    private var sentHiding: Bool? { chosenHiding ?? (forwarding?.post.isSensitive == true ? true : preferences?.hidesPictures) }
+
+    /// Only the beginning of a conversation decides who may answer.
+    public var offersReplyRule: Bool { account?.service.network == .atProto && !isReply }
+    public var replies: ReplyRule {
+        get { chosenReplies ?? preferences?.replies ?? .everyone }
+        set { chosenReplies = newValue }
+    }
+    /// Set at the service with lists, which the app cannot choose; offered as "as in the account".
+    public var accountReplies: ReplyRule? { preferences?.replies.hasLists == true ? preferences?.replies : nil }
+
+    /// Empty: the service knows no choice, or the post is not public anyway.
+    public var quoteRules: [QuoteRule] {
+        guard let account, preferences?.quotes != nil else { return [] }
+        if account.service.network == .atProto { return [.everyone, .nobody] }
+        return visibility <= .unlisted ? QuoteRule.allCases : []
+    }
+    /// Mastodon never lets anybody quote a post that is not public.
+    var cannotBeQuoted: Bool { account?.service == .mastodon && visibility > .unlisted }
+    public var quotes: QuoteRule {
+        get { chosenQuotes ?? preferences?.quotes ?? .everyone }
+        set { chosenQuotes = newValue }
     }
 
     /// Who will see a private post besides oneself, as written in the text; nil if it is not private.
@@ -326,13 +389,22 @@ public final class ComposeModel: Identifiable {
         isSending = true
         problem = nil
         defer { isSending = false }
-        let session = composer.accounts.session(for: account), sender = PostSender(account: account, session: session, pollDelay: composer.pollDelay)
+        let session = composer.accounts.session(for: account)
+        // Without them the post might reach more people than the account allows.
+        do { _ = try await composer.accounts.preferences.need(account, session) } catch {
+            problem = .notSent(error as? AccountError ?? .noConnection)
+            return
+        }
+        // They may have just arrived and change who sees the post.
+        guard blocker == nil else { return }
+        let sender = PostSender(account: account, session: session, pollDelay: composer.pollDelay)
         // Whoever sends quickly gets the card too.
         if attachesCard { await loadPreview() }
         takeLink(isFinished: true)
         await preparation?.value
         let preview = attachesCard ? self.preview : nil
-        let content = Content(accountID: accountID, text: sentText, warning: sentWarning, visibility: visibility, pictures: pictures.map { "\($0.id) \($0.altText)" }, poll: poll, card: preview?.id)
+        let content = Content(accountID: accountID, text: sentText, warning: sentWarning, visibility: visibility, pictures: pictures.map { "\($0.id) \($0.altText)" }, poll: poll, card: preview?.id,
+                              language: language, hidesPictures: pictures.isEmpty ? nil : sentHiding, replies: offersReplyRule ? replies : nil, quotes: quoteRules.isEmpty ? nil : quotes)
         // Only the very same content counts as a repetition.
         if attempt?.content != content { attempt = Attempt(content: content) }
         guard let current = attempt else { return }
@@ -355,6 +427,7 @@ public final class ComposeModel: Identifiable {
                 if let image = uploads[key] { post.images.append(image) }
             }
             post.poll = poll
+            (post.language, post.hidesPictures, post.replies, post.quotes) = (content.language, content.hidesPictures, content.replies, content.quotes)
             post.card = preview
             if let preview, let image = preview.image {
                 // The card also works without its picture.
@@ -363,6 +436,7 @@ public final class ComposeModel: Identifiable {
                 post.cardImage = uploads[key]
             }
             let sent = try await sender.send(post)
+            composer.lastLanguage = content.language
             // Bluesky may not show the post yet, but its address is known.
             let id = sent?.id ?? (account.service.network == .atProto ? "at://\(account.id.dropFirst("atproto:".count))/app.bsky.feed.post/\(current.recordKey)" : nil)
             composer.awaitSent(id, account)
@@ -391,6 +465,10 @@ public final class Composer {
     /// Account chosen in the sidebar, suggested for new posts.
     public var preferredAccountID: Account.ID?
     private var known: [Account.ID: ComposeRules] = [:]
+    /// Language of the last post, for texts too short to tell. The app stores it.
+    public var lastLanguage: String? { didSet { if lastLanguage != oldValue { languageChanged?(lastLanguage) } } }
+    @ObservationIgnored public var languageChanged: ((String?) -> Void)?
+    @ObservationIgnored var systemLanguage = SpokenLanguage.base(Locale.preferredLanguages.first ?? "en")
     private var lastUsed: Account.ID?
 
     @ObservationIgnored let accounts: AccountStore
@@ -497,11 +575,15 @@ public final class Composer {
 
     func rules(_ account: Account) -> ComposeRules { known[account.id] ?? ComposeRules(account.service) }
 
-    /// Asks the server once while the app runs.
+    /// Asks the server once while the app runs, and for the settings of the account if they are not known.
     public func loadRules(_ account: Account) {
-        guard known[account.id] == nil else { return }
-        let session = accounts.session(for: account)
-        loading = Task { if let rules = await ComposeRules.load(account, session) { known[account.id] = rules } }
+        let session = accounts.session(for: account), preferences = accounts.preferences
+        guard known[account.id] == nil || preferences[account.id] == nil else { return }
+        loading = Task {
+            async let settings = try? preferences.need(account, session)
+            if known[account.id] == nil, let rules = await ComposeRules.load(account, session) { known[account.id] = rules }
+            _ = await settings
+        }
     }
 
     /// The same, but waits for the answer.

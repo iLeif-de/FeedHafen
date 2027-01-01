@@ -67,6 +67,7 @@ struct PhoneView: View {
         case .notifications: (.notifications, nil)
         case .search: (.discover, .search)
         case .folder(let id): (.discover, .folder(id))
+        case .list(let list): (.discover, .timeline(list.timeline, list.accountID))
         case .account(let id): (.accounts, .account(id))
         }
         detail.goBack(to: 0, in: new.rawValue)

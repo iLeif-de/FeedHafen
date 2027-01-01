@@ -159,6 +159,7 @@ struct ComposeRulesTests {
             case "/api/v1/timelines/home": return ok("[\(Self.status("3", visibility: visibility, warning: warning))]")
             case "/api/v1/instance": return ok(#"{"configuration":{"statuses":{"max_characters":50,"max_media_attachments":2},"polls":{"max_options":3,"max_characters_per_option":10,"min_expiration":3600,"max_expiration":86400}}}"#)
             case "/api/v1/preferences": return ok(#"{"posting:default:visibility":"unlisted"}"#)
+            case "/xrpc/app.bsky.actor.getPreferences": return ok(#"{"preferences":[]}"#)
             case "/api/v1/media", "/api/v2/media": return ok(#"{"id":"900"}"#)
             case "/api/v1/statuses": return ok(Self.status("10"))
             case "/xrpc/app.bsky.feed.getTimeline": return ok(#"{"feed":[{"post":\#(Self.atPost("p"))}]}"#)
@@ -640,6 +641,118 @@ struct ComposeRulesTests {
         let keys = try setup.posts("/xrpc/com.atproto.repo.createRecord").map { try setup.body($0)["rkey"] as? String }
         #expect(keys.count == writes)
         #expect(Set(keys).count == 1)
+    }
+
+    // MARK: Settings of the account (A33)
+
+    @Test func theAccountDecidesUnlessSomebodyChooses() async throws {
+        let setup = try await setUp(.mastodon) { request in
+            request.url!.path() == "/api/v1/preferences" ? ok(#"{"posting:default:visibility":"public","posting:default:sensitive":true,"posting:default:language":"fr","posting:default:quote_policy":"followers"}"#) : nil
+        }
+        let model = try setup.new()
+        #expect(model.language == "fr", "nothing written yet")
+        model.text = "Der Hafen liegt heute ganz ruhig im Nebel."
+        model.addPicture(picture(70, 70))
+        #expect((model.language, model.hidesPictures, model.quotes) == ("de", true, .followers))
+        await model.send()
+        let first = try setup.body(setup.posts("/api/v1/statuses").last)
+        #expect(first["language"] as? String == "de")
+        #expect(first["sensitive"] as? Bool == true)
+        #expect(first["spoiler_text"] == nil)
+        #expect(first["quote_approval_policy"] as? String == "followers")
+
+        let other = try setup.new()
+        other.addPicture(picture(70, 70))
+        (other.language, other.hidesPictures, other.quotes) = ("it", false, .nobody)
+        other.text = "Der Hafen liegt heute ganz ruhig im Nebel."
+        #expect(other.language == "it", "typing does not change a choice")
+        await other.send()
+        let second = try setup.body(setup.posts("/api/v1/statuses").last)
+        #expect(second["language"] as? String == "it")
+        #expect(second["sensitive"] as? Bool == false)
+        #expect(second["quote_approval_policy"] as? String == "nobody")
+    }
+
+    @Test func aServerThatSaysNothingDecidesItself() async throws {
+        let setup = try await setUp(.mastodon), model = try setup.new()
+        model.text = "x"
+        model.addPicture(picture(70, 70))
+        #expect(model.quoteRules.isEmpty)
+        await model.send()
+        let body = try setup.body(setup.posts("/api/v1/statuses").last)
+        #expect(body["sensitive"] == nil)
+        #expect(body["quote_approval_policy"] == nil)
+    }
+
+    @Test func shortTextsUseTheLanguageOfThePostBefore() async throws {
+        let setup = try await setUp(.bluesky), model = try setup.new()
+        setup.composer.systemLanguage = "en"
+        model.text = "Ok"
+        #expect(model.language == "en")
+        model.language = "da"
+        await model.send()
+        #expect(try setup.new().language == "da")
+        setup.composer.lastLanguage = nil
+        #expect(setup.composer.current?.language == "en")
+    }
+
+    @Test func keepsTheExactLanguageOfTheAccount() async throws {
+        let setup = try await setUp(.mastodon) { $0.url!.path() == "/api/v1/preferences" ? ok(#"{"posting:default:language":"zh-TW"}"#) : nil }, model = try setup.new()
+        model.text = "今天港口非常安靜，船隻都在霧中等待著出發的時刻到來，大家都在碼頭上聊天。"
+        #expect(model.language == "zh-TW")
+    }
+
+    @Test func rulesGoOutTogetherWithThePost() async throws {
+        let setup = try await setUp(.bluesky) { request in
+            switch request.url!.path() {
+            case "/xrpc/app.bsky.actor.getPreferences": ok(#"{"preferences":[{"$type":"app.bsky.actor.defs#postInteractionSettingsPref","threadgateAllowRules":[{"$type":"app.bsky.feed.threadgate#followerRule"},{"$type":"app.bsky.feed.threadgate#listRule","list":"at://l/1"}],"postgateEmbeddingRules":[{"$type":"app.bsky.feed.postgate#disableRule"}]}]}"#)
+            case "/xrpc/com.atproto.repo.applyWrites": ok("{}")
+            default: nil
+            }
+        }
+        let model = try setup.new()
+        model.text = "x"
+        #expect(model.accountReplies == model.replies)
+        #expect(model.quotes == .nobody)
+        await model.send()
+        #expect(model.problem == nil)
+        #expect(setup.posts("/xrpc/com.atproto.repo.createRecord").isEmpty)
+        let writes = try #require(try setup.body(setup.posts("/xrpc/com.atproto.repo.applyWrites").first)["writes"] as? [[String: Any]])
+        #expect(writes.map { $0["collection"] as? String } == ["app.bsky.feed.post", "app.bsky.feed.threadgate", "app.bsky.feed.postgate"])
+        #expect(Set(writes.map { $0["rkey"] as? String }).count == 1)
+        let key = try #require(writes[0]["rkey"] as? String), values = writes.map { $0["value"] as? [String: Any] }
+        #expect(values[1]?["post"] as? String == "at://\(did)/app.bsky.feed.post/\(key)")
+        #expect(values[1]?["allow"] as? [[String: String]] == [["$type": "app.bsky.feed.threadgate#followerRule"], ["$type": "app.bsky.feed.threadgate#listRule", "list": "at://l/1"]])
+        #expect(values[2]?["embeddingRules"] as? [[String: String]] == [["$type": "app.bsky.feed.postgate#disableRule"]])
+
+        let open = try setup.new()
+        (open.text, open.replies, open.quotes) = ("y", .everyone, .everyone)
+        await open.send()
+        #expect(setup.posts("/xrpc/com.atproto.repo.createRecord").count == 1, "no rules needed")
+    }
+
+    @Test func nobodyMayAnswerIsAnEmptyList() async throws {
+        let setup = try await setUp(.bluesky) { $0.url!.path().hasSuffix("applyWrites") ? ok("{}") : nil }, model = try setup.new()
+        (model.text, model.replies) = ("x", .nobody)
+        await model.send()
+        let writes = try #require(try setup.body(setup.posts("/xrpc/com.atproto.repo.applyWrites").first)["writes"] as? [[String: Any]])
+        #expect(((writes[1]["value"] as? [String: Any])?["allow"] as? [Any])?.isEmpty == true)
+    }
+
+    @Test(arguments: [Service.mastodon, .bluesky]) func sendsNothingWhileTheSettingsAreUnknown(service: Service) async throws {
+        let isBroken = Mutex(true)
+        let setup = try await setUp(service) { request in
+            if request.url!.path().lowercased().hasSuffix("preferences"), isBroken.withLock({ $0 }) { throw AccountError.noConnection }
+            return nil
+        }
+        let model = try setup.new()
+        model.text = "x"
+        await model.send()
+        #expect(model.problem == .notSent(.noConnection))
+        #expect(setup.transport.requests.withLock { $0.allSatisfy { $0.httpMethod != "POST" } })
+        isBroken.withLock { $0 = false }
+        await model.send()
+        #expect(setup.composer.current == nil)
     }
 
     @Test func blueskyLimits() async throws {

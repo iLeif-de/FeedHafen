@@ -444,3 +444,44 @@ D-024 und D-050 bis D-055 betreffen Lizenz, Vertrieb und Website und stehen nich
 **Optionen** (a) zum Lesen veröffentlichen, alle Rechte vorbehalten (b) MIT-Lizenz
 **Empfehlung** (a), solange die Zukunft der App offen ist
 **Konsequenzen** Wer möchte, darf die App für sich selbst bauen und ausprobieren, aber nicht weitergeben oder verkaufen. „Open Source“ ist das nicht. Fehlermeldungen und Ideen sind willkommen, Pull Requests derzeit nicht. Öffentlich ist ein eigenes Repo mit ausgewählten Dateien.
+
+## D-057 Kontoeinstellungen lesen, nicht ändern
+2027-01-01 · **akzeptiert** (2027-01-01): (a)
+
+**Kontext** FeedHafen übergeht einen Teil dessen, was im Konto eingestellt ist: die Inhaltswarnung für alle eigenen Medien (Mastodon) und wer antworten oder zitieren darf (Bluesky, Eurosky). Andere Apps lösen das verschieden: Tusky schreibt Vorgaben fürs Posten ins Konto zurück, Ice Cubes lässt zwischen Server und eigenen Werten wählen.
+**Optionen** (a) lesen und beachten, je Beitrag abweichen (b) auch ins Konto zurückschreiben (c) eigene Vorgaben nur in der App
+**Empfehlung** (a): Nichts ändert sich unbemerkt für andere Apps, und es gibt keine zweite Stelle, die widerspricht.
+**Konsequenzen** Die vorhandenen Anmelderechte reichen. Dauerhaft ändert man Vorgaben beim Dienst; die App verlinkt dorthin. Abweichen lässt sich in der App nur bei der Anzeige von Medien mit Inhaltswarnung und beim Anwenden der Wortfilter, mit einem Knopf zum Zurücksetzen. Im Deutschen heißt es „Inhaltswarnung“ wie bei Mastodon und Bluesky, nicht mehr „heikel“.
+
+## D-058 Wortfilter der Konten gelten überall
+2027-01-01 · **akzeptiert** (2027-01-01): (a)
+
+**Kontext** Wortfilter aus den Konten wirken in FeedHafen nicht, sie waren ein Nicht-Ziel. Mastodon meldet passende Filter je Beitrag, aber nur für das eigene Konto; Bluesky überlässt das Filtern der App.
+**Optionen** (a) Filter aller Konten gelten für alle Beiträge, auch in Ordnern (b) jeder Filter nur im eigenen Konto
+**Empfehlung** (a): passt zur gemeinsamen Timeline, ein Wort legt man nur einmal an.
+**Konsequenzen** Die App vergleicht selbst auf dem Gerät, auch gespeicherte Beiträge. Die Wortregeln beider Dienste müssen nachgebaut und gepflegt werden. Ein Filter kann in einem anderen Netz mehr ausblenden als erwartet; dafür gibt es den Schalter und bei zugeklappten Beiträgen den Namen des Filters.
+
+## D-059 Ein Beitrag an mehrere Konten
+2027-01-01 · **akzeptiert** (2027-01-01), Wunsch von Leif: (b)
+
+**Kontext** Derselbe Beitrag soll über mehrere eigene Konten hinausgehen. Die Dienste erlauben unterschiedlich viel: Bluesky 300 Zeichen, Mastodon meist 500, Pixelfed nur mit Bild.
+**Optionen** (a) ein Text, je Konto anpassbar (b) ein Text für alle, die strengste Grenze gilt
+**Empfehlung** (a)
+**Entscheidung** (b)
+**Konsequenzen** Einfacher zu bedienen und zu bauen; ist Bluesky dabei, wird auch der Mastodon-Beitrag kurz. Was ein Dienst nicht kennt, sperrt das Senden, statt still zu entfallen. Es entstehen getrennte Beiträge, in der Timeline stehen sie einzeln (A2).
+
+## D-060 Weitere Dienste im Fediverse
+2027-01-01 · **akzeptiert** (2027-01-01): (a)
+
+**Kontext** Am 2027-01-01 ohne Anmeldung an je ein bis zwei öffentlichen Servern geprüft: GoToSocial, Friendica, Akkoma, Hollo und Sharkey beantworten die Abfrage, mit der die App Mastodon erkennt, und kennen Startseite, Mitteilungen und eigene Listen. Die Wortfilter in der neuen Form kennen nur GoToSocial und Friendica. Lemmy, PeerTube, Loops und Misskey haben eigene Schnittstellen.
+**Optionen** (a) nur Mastodon-kompatible Dienste (b) dazu Dienste mit eigener Schnittstelle (c) keine weiteren
+**Empfehlung** (a): Eine Schnittstelle deckt alle ab; jede eigene wäre fast so viel Arbeit wie Bluesky.
+**Konsequenzen** Nicht jeder Dienst bekommt ein eigenes Testkonto. Geprüft wird mit nachgebauten Antworten, mit Leifs Friendica-Konto und durch Testende; was niemand ausprobiert hat, nennt das Handbuch ungeprüft. Der Name des Dienstes wird zusätzlich gespeichert, nicht als neuer Dienst, weil ältere Fassungen ihn sonst nicht lesen könnten.
+
+## D-061 Listen der Konten in Ordnern
+2027-01-01 · **akzeptiert** (2027-01-01): (b)
+
+**Kontext** Listen (bei Mastodon neu „Eigene Feeds“) sammeln Personen, gelten aber nur für ein Konto. Ordner sammeln Hashtags und Server über alle Konten. Leif erwartet, dass beides zusammengeht. Bluesky-Listen waren zudem nur angeheftet zu sehen.
+**Optionen** (a) Listen nur beim Konto zeigen, auch nicht angeheftete (b) dazu Listen als weitere Quelle in Ordnern (c) alles lassen, nur erklären
+**Empfehlung** (b)
+**Konsequenzen** Ordner bleiben, wie sie sind, und bekommen eine Quelle dazu. Listen werden weiter beim Dienst gepflegt (D-057). Der Abgleich muss mit älteren Fassungen verträglich bleiben. Das Zeigen nicht angehefteter Listen kommt in Build 17, die Ordner in den nächsten.

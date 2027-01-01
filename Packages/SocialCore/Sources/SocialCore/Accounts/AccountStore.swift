@@ -26,12 +26,16 @@ public final class AccountStore {
     public nonisolated static let appPasswordPage = URL(string: "https://bsky.app/settings/app-passwords")!
 
     @ObservationIgnored public let cards: CardMaker
+    /// What is set at the services for each account (A33).
+    @ObservationIgnored public let preferences: KnownPreferences
 
     /// - Parameters:
     ///   - file: list of accounts, without secrets.
     ///   - shared: what the devices have in common; nil keeps this device on its own.
     ///   - cardsFile: link cards the app made itself; nil forgets them.
-    public init(file: URL, credentials: any CredentialStore, transport: any HTTPTransport, shared: (any SharedStorage)? = nil, cardsFile: URL? = nil) {
+    ///   - preferencesFile: settings of the accounts as last read; nil forgets them.
+    public init(file: URL, credentials: any CredentialStore, transport: any HTTPTransport, shared: (any SharedStorage)? = nil, cardsFile: URL? = nil, preferencesFile: URL? = nil) {
+        preferences = KnownPreferences(file: preferencesFile)
         cards = CardMaker(transport: transport, file: cardsFile)
         self.file = file
         self.credentials = credentials
@@ -223,5 +227,6 @@ public final class AccountStore {
             try JSONEncoder().encode(list).write(to: file, options: .atomic)
         } catch { throw AccountError.storage }
         accounts = list
+        preferences.keepOnly(Set(list.map(\.id)))
     }
 }

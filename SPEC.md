@@ -1,22 +1,23 @@
 ---
 erstellt: 2026-12-22
-geändert: 2026-12-31
+geändert: 2027-01-01
 ---
 # Spec FeedHafen
-Version 11.13 · Stand 2026-12-31
+Version 13.2.1 · Stand 2027-01-01
 
 ## Ziel
-Eine App für Mac, iPhone und iPad bündelt mehrere Konten bei Mastodon, Pixelfed, Bluesky und Eurosky: Beiträge aller
+Eine App für Mac, iPhone und iPad bündelt mehrere Konten bei Mastodon und kompatiblen Diensten (A36), Pixelfed, Bluesky und Eurosky: Beiträge aller
 Konten in einer gemeinsamen Timeline lesen, darauf reagieren, selbst posten, Profile ansehen, Personen folgen,
 suchen und alle Mitteilungen an einer Stelle sehen.
 Sie ist zuerst für Leif gedacht, später für andere.
 
 ## Nicht-Ziele
 Nicht in Version 1, später möglich:
-- Ein Beitrag an mehrere Konten zugleich; Threads; Videos und bewegte GIFs senden; festlegen, wer antworten darf; Beiträge planen oder bearbeiten.
-- Filter nach Wörtern, Listen der Stummgeschalteten und Blockierten, Beiträge melden; Direktnachrichten.
+- Threads; Videos und bewegte GIFs senden; Beiträge planen oder bearbeiten.
+- Einstellungen und Wortfilter der Konten ändern (D-057); Listen der Stummgeschalteten und Blockierten, Beiträge melden; Direktnachrichten.
 - Eigene Schriftarten und Farbthemes.
-- AppleScript am Mac (T42); ein eigenes Programm für die Befehlszeile; weitere Aktionen für Kurzbefehle: planen, Listen verwalten, blockieren, an mehrere Netzwerke zugleich.
+- AppleScript am Mac (T42); ein eigenes Programm für die Befehlszeile; weitere Aktionen für Kurzbefehle: planen, Listen verwalten, blockieren.
+- Dienste mit eigener Schnittstelle: Lemmy, PeerTube, Loops, Misskey (D-060).
 - Verteilung über den App Store (D-032).
 - Push-Mitteilungen.
 
@@ -66,7 +67,7 @@ Die App verwaltet beliebig viele Konten der vier Dienste.
 Die App zeigt die Startseiten aller Konten in einer Timeline, neueste Beiträge oben.
 - Wenn ein einzelnes Konto gewählt wird, dann zeigt die Timeline nur dessen Beiträge.
 - Wenn ein Beitrag geteilt wurde, dann zählt der Zeitpunkt des Teilens, und die teilende Person ist genannt.
-- Wenn die Kontenliste oder die Ordnerliste (A31) in der Seitenleiste eingeklappt wird, dann bleibt sie es auch nach einem Neustart; die Tasten (A28) überspringen sie dann.
+- Wenn die Kontenliste, die Ordnerliste (A31) oder die Gruppe „Listen“ (A12) in der Seitenleiste eingeklappt wird, dann bleibt sie es auch nach einem Neustart; die Tasten (A28) überspringen sie dann.
 - Wenn ein geteilter Beitrag erscheint, dann stehen Bild und Name der teilenden Person deutlich darüber, auch in der Unterhaltung; ein Klick öffnet ihr Profil.
 - Wenn exakt derselbe Beitrag über mehrere Konten ankommt, dann erscheint er einmal und nennt diese Konten.
 - Wenn ähnliche Beiträge aus verschiedenen Netzwerken kommen, dann bleiben sie getrennt.
@@ -81,7 +82,7 @@ Jeder Beitrag zeigt Verfasser, Netzwerk, empfangendes Konto, Zeit, Text, Bilder 
 - Wenn ein Beitrag Bilder hat, dann erscheinen sie vollständig und in ihrer Form, mehrere in Reihen gleicher Höhe.
 - Wenn ein Beitrag eine Umfrage hat, dann zeigt er Antworten und Ende; nach dem Abstimmen oder dem Ende die Ergebnisse.
 - Wenn der Platz knapp ist, immer aber auf dem iPhone, dann steht als empfangendes Konto nur der Dienst da, bei mehreren Konten desselben Dienstes mit dem Kontonamen ohne Server.
-- Wenn „Heikle Medien immer anzeigen“ eingeschaltet ist, dann erscheinen als heikel markierte Medien sofort; Texte mit Inhaltswarnung bleiben zugeklappt.
+- Wenn Medien eine Inhaltswarnung haben, dann entscheidet die Einstellung aus A33, ob sie verdeckt sind; Beiträge mit einer Warnung im Text bleiben immer zugeklappt.
 - Die Zahl der Antworten steht neben einer Sprechblase; ein Klick darauf antwortet.
 - Wenn ein Beitrag in einer Timeline oder im Profil selbst eine Antwort ist, dann steht über dem Verfasser „Antwort“.
 - Wenn ein Inhalt nicht dargestellt werden kann, dann steht dort ein Hinweis mit Link zum Original.
@@ -172,7 +173,12 @@ Neue Beiträge kommen beim Programmstart, bei der Rückkehr zur App, alle zwei M
 ### A12 Weitere Timelines
 - Wenn ein Mastodon- oder Pixelfed-Konto gewählt ist, dann lassen sich Startseite, Entdecken, Server und World umschalten.
 - Wenn „Entdecken“ gewählt wird, dann erscheinen die Beiträge, die der Server gerade als beliebt nennt.
-- Wenn ein Bluesky- oder Eurosky-Konto gewählt ist, dann stehen dort die angehefteten Feeds.
+- Wenn ein Bluesky- oder Eurosky-Konto gewählt ist, dann stehen dort die angehefteten Feeds und Listen, danach die übrigen eigenen Personenlisten, auch nicht angeheftete. Listen zum Stummschalten oder Blockieren gehören nicht dazu.
+- Wenn bei einem Konto von Mastodon oder einem kompatiblen Dienst (A36) eigene Listen angelegt sind, dann stehen sie neben diesen Timelines. Angelegt und geändert werden sie beim Dienst. Pixelfed bietet keine Timeline dazu. Mastodon nennt sie in neueren Fassungen „Eigene Feeds“; Handbuch und Hilfe nennen beide Namen.
+- Wenn das Konto bei Friendica ist, dann gelten als Listen nur Kreise mit mindestens einer Person und selbst angelegte Kanäle. Eingebaute Kanäle, Gruppen und leere Kreise liefert der Dienst mit, die App lässt sie weg. Lässt sich nicht klären, ob ein Kreis leer ist, dann steht er da.
+- Wenn es bei mindestens einem Konto Listen gibt, dann stehen sie auf Mac und iPad auch in der Seitenleiste, in einer eigenen Gruppe zwischen Ordnern und Konten, mit dem Konto darunter und in der Reihenfolge der Konten. Angeheftete Feeds stehen nur beim Konto. Auf dem iPhone stehen Listen unter „Entdecken“ beim Konto.
+- Wenn eine Liste beim Dienst angelegt, umbenannt oder gelöscht wurde, dann zeigt die App das nach der Rückkehr zu ihr oder beim nächsten Öffnen des Kontos, ohne Neustart, höchstens einmal je Minute. Gibt es die gerade gezeigte nicht mehr, dann erscheint die Startseite des Kontos.
+- Wenn bei Mastodon „Mitglieder auf der Startseite ausblenden“ eingeschaltet ist, dann lässt der Server neue Beiträge dieser Personen aus der Startseite des Kontos weg, und damit fehlen sie auch in der gemeinsamen Timeline. Folgt ein anderes eigenes Konto derselben Person, dann kommen sie über dieses weiterhin.
 - Wenn der Server eine Timeline abgeschaltet hat, dann sagt die App das.
 - Diese Timelines fließen nicht in die gemeinsame Timeline. Sie beginnen oben und werden auf Wunsch neu geladen; einen gemerkten Lesestand haben sie nicht.
 
@@ -192,6 +198,7 @@ Text und Bilder über genau ein Konto; dasselbe Fenster dient auch dem Antworten
 - Wenn Text oder Bilder die Grenzen des Dienstes überschreiten, dann ist Senden gesperrt, und der Grund steht dabei. Zu große Bilder verkleinert die App.
 - Wenn ein Bild gesendet wird, dann ohne versteckte Angaben wie den Aufnahmeort. Bewegte Bilder werden dabei zu Standbildern.
 - Wenn der Dienst Sichtbarkeit oder Inhaltswarnung anbietet, dann sind sie wählbar.
+- Sprache, Inhaltswarnung für Medien und wer antworten oder zitieren darf richten sich nach dem Konto und sind je Beitrag änderbar (A33).
 - Wenn ein Beitrag gesendet ist, dann holt die App die Timeline dieses Kontos und fragt einige Male nach, bis er darin steht. Stand die Liste ganz oben und ist nur er neu, dann ist er gleich zu sehen; sonst bleibt die Stelle (D-035).
 - Wenn das Senden scheitert oder unklar bleibt, dann bleibt alles erhalten; die App sendet nicht von selbst erneut.
 - Wenn das Fenster mit Inhalt geschlossen wird, dann fragt die App nach.
@@ -208,7 +215,7 @@ Ein Beitrag wird bei einem anderen eigenen Konto ein neuer Beitrag, im selben od
 
 ### A15 Einstellungen
 Ein eigenes Fenster (Cmd-Komma) mit den Bereichen Darstellung, Lesen, Vorlesen (A32) und Konten.
-- Wenn „Lesen“ geöffnet wird, dann lässt sich wählen, ob Webseiten in der App oder im Browser öffnen (A22) und ob heikle Medien immer erscheinen (A3).
+- Wenn „Lesen“ geöffnet wird, dann lässt sich wählen, ob Webseiten in der App oder im Browser öffnen (A22), ob Medien mit Inhaltswarnung verdeckt sind (A33) und ob die Wortfilter gelten (A34).
 - Wenn die Schriftgröße geändert wird, dann ändern sich Beiträge, Seitenleiste und Schreibfenster sofort; eine Vorschau zeigt sie. Ab Werk ist sie größer als die Systemschrift.
 - Wenn Cmd-Plus, Cmd-Minus oder Cmd-0 gedrückt wird, dann ändert sich die Schriftgröße auch ohne das Fenster.
 - Wenn am Mac das Hauptfenster geschlossen ist, dann öffnet Cmd-0 es wieder. Derselbe Befehl steht immer im Menü „Fenster“ und holt ein offenes Hauptfenster nach vorn.
@@ -289,7 +296,10 @@ Eine kurze Anleitung in der App: Konten, Lesen, Reagieren, Schreiben, Entdecken,
 
 ### A24 Kurzbefehle
 Aktionen für die Kurzbefehle-App auf Mac, iPhone und iPad (D-026).
-- Beitrag veröffentlichen: Text, Konto, Bilder mit Beschreibungen, Inhaltswarnung; Ergebnis ist der Beitrag.
+- Beitrag veröffentlichen: Text, Konto, Bilder mit Beschreibungen, Warntext, „Bilder verdecken“, Sprache, Sichtbarkeit, wer antworten und wer zitieren darf; Ergebnis ist der Beitrag.
+- Beitrag an mehrere Konten veröffentlichen (A35): fragt einmal nach und nennt dabei alle Konten; Ergebnis ist je Konto der Beitrag.
+- Die Bildbeschreibungen gehören der Reihe nach zu den Bildern; der Name des Feldes sagt das.
+- Wenn Bilder ausgewählt werden, dann sind nur Formate wählbar, die die App lesen kann, also kein SVG. Kommt über eine Variable doch ein anderes an, dann nennt die Aktion die Datei und sendet nichts.
 - Beitrag vorbereiten: öffnet den Entwurf in der App; gesendet wird dort.
 - Beiträge abrufen und Mitteilungen abrufen: aus allen Konten oder einem, neueste zuerst, mit wählbarer Anzahl.
 - Beiträge, Personen oder Hashtags suchen (A25); Beiträge einer Person oder zu einem Hashtag abrufen. Text wie „@name@server“ genügt, wo eine Person verlangt wird.
@@ -299,6 +309,9 @@ Aktionen für die Kurzbefehle-App auf Mac, iPhone und iPad (D-026).
 - Beitrag zu Link finden; Beitrag teilen oder favorisieren, auch zurücknehmen; Beitrag als Markdown ausgeben.
 - Wenn veröffentlicht, geantwortet, geteilt, gefolgt oder entfolgt wird, dann fragt die Aktion vorher nach, mit Konto und Text oder Person; das lässt sich je Aktion abschalten.
 - Wenn ein Beitrag die Regeln des Dienstes verletzt (A13), dann nennt die Aktion den Grund und sendet nichts.
+- Wenn veröffentlicht, geantwortet oder ein Beitrag vorbereitet wird, dann gelten die Vorgaben des Kontos wie in der App (A33); jedes Feld dafür steht ab Werk auf „Wie im Konto“. Beim Antworten und Vorbereiten gibt es die Felder, soweit sie passen.
+- Wenn ein Feld gesetzt ist, das der Dienst nicht kennt, dann nennt die Aktion das und sendet nichts.
+- Wenn Aktionen neue Felder bekommen, dann laufen schon gespeicherte Kurzbefehle unverändert weiter.
 - Wenn das Senden unklar bleibt, dann sagt die Aktion das und wiederholt nichts.
 - Wenn Beiträge abgerufen werden, dann ändern sich Timeline, Lesestand und Zähler der App nicht.
 - Wenn ein Konto nicht antwortet, dann kommen die Beiträge der übrigen; antwortet keines, nennt die Aktion den Grund.
@@ -375,8 +388,11 @@ FeedHafen steht auf Mac, iPhone und iPad im Teilen-Menü anderer Apps, für Webs
 - Wenn nichts Brauchbares ankommt oder das Ablegen scheitert, dann sagt das Fenster es.
 
 ### A31 Ordner
-Eigene Listen neben der gemeinsamen Timeline, gemischt aus Hashtags und den lokalen Beiträgen beliebiger Mastodon-Server (D-045, D-046).
-- Wenn ein Ordner angelegt wird, dann bekommt er einen Namen und mindestens einen Hashtag oder Server. Server werden mit ihrer Adresse eingetippt; die eigenen schlägt die App nicht vor, ihre Timeline steht schon beim Konto (A12).
+Eigene Listen neben der gemeinsamen Timeline, gemischt aus Hashtags und den lokalen Beiträgen beliebiger Mastodon-Server (D-045, D-046). Künftig auch aus Listen der eigenen Konten (D-061).
+- Wenn eine Liste (A12) in einen Ordner aufgenommen wird, dann stehen ihre Beiträge dort gemischt mit den übrigen Quellen, auch aus mehreren Konten und Netzwerken. Zur Auswahl stehen die Listen aller Konten; bestehende Ordner bleiben unverändert.
+- Wenn die Liste beim Dienst gelöscht oder ihr Konto entfernt wurde, dann nennt der Ordner sie als nicht verfügbar und zeigt die übrigen Quellen.
+- Wenn ein Gerät mit älterer Fassung denselben Ordner abgleicht, dann gehen die Listen darin nicht verloren.
+- Wenn ein Ordner angelegt wird, dann bekommt er einen Namen und mindestens einen Hashtag, einen Server oder eine Liste. Server werden mit ihrer Adresse eingetippt; die eigenen schlägt die App nicht vor, ihre Timeline steht schon beim Konto (A12).
 - Wenn ein Server hinzugefügt wird, dann fragt die App ihn sofort ohne Anmeldung nach seinen lokalen Beiträgen. Gibt er sie nicht heraus, ist er nicht erreichbar oder passt er nicht, dann sagt das Fenster den Grund und nimmt ihn nicht auf. Besteht dort ein eigenes Konto, dann fragt die App über dieses.
 - Von einem Server erscheinen nur Beiträge, die dort geschrieben wurden. An den Beiträgen steht sein Name.
 - Wenn auf einen Beitrag eines fremden Servers reagiert oder seine Unterhaltung geöffnet wird, dann sucht ihn der Server eines eigenen Mastodon- oder Pixelfed-Kontos über seine Adresse. Findet er ihn nicht, dann sagt die App es; lesbar bleibt der Beitrag.
@@ -393,12 +409,67 @@ Eigene Listen neben der gemeinsamen Timeline, gemischt aus Hashtags und den loka
 Das System liest vor, was den Fokus hat, ohne Netz und ohne fremden Dienst (D-049).
 - Wenn auf Mac oder iPad V gedrückt wird, dann wird der markierte Eintrag vorgelesen, ohne Markierung der rechts geöffnete Beitrag. Ist mit Tab ein Teil gewählt, dann nur dieser. Auch Personen, Hashtags, Mitteilungen, der Kopf eines Profils und die Seitenleiste lassen sich vorlesen.
 - Bei einem ganzen Beitrag folgen aufeinander: Name, Text, Bildbeschreibungen, Antworten einer Umfrage, Titel der Link-Vorschau und das Zitat. Webadressen werden zu „Link“, bei Kontonamen entfällt der Server.
-- Wenn eine Inhaltswarnung oder heikle Medien zugeklappt sind, dann wird nur die Warnung vorgelesen, nicht der Inhalt.
+- Wenn ein Beitrag oder seine Medien wegen einer Inhaltswarnung oder eines Wortfilters (A34) zugeklappt sind, dann wird nur die Warnung oder der Name des Filters vorgelesen, nicht der Inhalt.
 - Wenn der Text lang genug ist, dann bestimmt er die Sprache; sonst gilt die Angabe des Dienstes. Zitat und Bildbeschreibungen haben ihre eigene Sprache. Namen und Zwischentexte spricht die Stimme der App-Sprache.
 - Wenn während des Vorlesens V oder Escape gedrückt, mit den Tasten weitergegangen, ein anderer Beitrag geöffnet oder ein Beitrag geschrieben wird, dann stoppt es. Es geht nicht von selbst zum nächsten Beitrag weiter. Den vorgelesenen Beitrag zu öffnen unterbricht es nicht.
 - Wenn während des Vorlesens neben den vorgelesenen Beitrag getippt oder geklickt wird, dann stoppt es, auf iPhone, iPad und Mac. Scrollen, Tippen auf den Beitrag selbst und das Bedienen eines Menüs stoppen es nicht. Wird nur ein Teil oder ein Zitat vorgelesen, dann stoppt jedes Tippen.
 - „Vorlesen“ und „Vorlesen beenden“ stehen auch im Menü des Beitrags und des Zitats (A16), so geht es ohne Tastatur und auf dem iPhone.
 - In den Einstellungen lässt sich je Sprache eine Stimme wählen und probehören, dazu das Tempo. Ohne Wahl gilt die Stimme des Systems; fehlt eine gewählte Stimme auf dem Gerät, ebenso. Die Wahl gilt nur auf diesem Gerät.
+
+### A33 Kontoeinstellungen
+Was beim Dienst eingestellt ist, gilt auch in FeedHafen. Die App liest es nur und ändert es nie (D-057).
+
+| Beim Schreiben | Vorgabe | Je Beitrag wählbar |
+|---|---|---|
+| Sichtbarkeit | Konto | je nach Dienst (A13) |
+| Sprache | am Text erkannt; ist er zu kurz, die Kontosprache (Mastodon), sonst die zuletzt benutzte, sonst die des Systems | jede Sprache |
+| Medien mit Inhaltswarnung | Mastodon: Konto; Pixelfed: aus | ein oder aus, auch ohne Warntext |
+| Wer darf antworten (Bluesky, Eurosky) | Konto | alle, niemand oder eine Auswahl aus Erwähnten, Followern und Gefolgten |
+| Wer darf zitieren (Mastodon ab 4.5, Bluesky, Eurosky) | Konto | Mastodon: alle, Follower, niemand; Bluesky und Eurosky: erlaubt oder nicht |
+
+- Wenn die Sprache von Hand gewählt ist, dann ändert weiteres Tippen sie nicht mehr.
+- Wenn das Konto im Schreibfenster gewechselt wird, dann gelten die Vorgaben des neuen Kontos; eine gewählte Sprache bleibt.
+- Wenn der Beitrag eine Antwort ist, dann entfällt „Wer darf antworten“; darüber bestimmt der Anfang der Unterhaltung.
+- Wenn die Vorgabe bei Bluesky eine Liste nennt, dann bleibt sie erhalten und heißt „Wie im Konto“.
+- Wenn die Vorgaben eines Kontos noch nicht bekannt sind, dann holt die App sie vor dem Senden. Misslingt das, sendet sie nichts und nennt den Grund.
+- Wenn ein Beitrag bei Bluesky oder Eurosky Rechte einschränkt, dann gehen Beitrag und Rechte in einem Schritt hinaus, sodass er nie ohne sie erscheint.
+- Wenn Medien eine Inhaltswarnung haben, dann gilt beim Lesen „Wie im Konto“ (ab Werk), „Immer anzeigen“ oder „Immer verdecken“. Legt das Konto nichts fest, sind sie verdeckt.
+- Wenn der frühere Schalter „immer anzeigen“ eingeschaltet war, dann gilt „Immer anzeigen“ weiter.
+- Wenn „Auf Kontoeinstellungen zurücksetzen“ gewählt wird, dann gelten wieder „Wie im Konto“ und die Wortfilter (A34), und die zuletzt benutzte Sprache ist vergessen. Beim Dienst ändert sich nichts.
+- Je Konto führt ein Link zur Einstellungsseite des Dienstes.
+- Die App holt die Einstellungen beim Start und bei der Rückkehr, höchstens alle 15 Minuten. Ohne Netz gelten die zuletzt geholten.
+
+### A34 Wortfilter
+Wortfilter von Mastodon und stummgeschaltete Wörter von Bluesky und Eurosky gelten für alle Konten und Ordner (D-058). Angelegt und geändert werden sie beim Dienst.
+- Wenn ein Filter auf einen Beitrag passt, dann geschieht, was der Dienst dafür vorsieht. Mastodon: ausblenden, zuklappen oder nur Medien verdecken. Bluesky und Eurosky: in Listen ausblenden, in Unterhaltungen zuklappen.
+- Wenn mehrere Filter passen, dann gilt der strengste.
+- Wenn ein Beitrag zugeklappt ist, dann steht dort „Ausgeblendet durch Filter“ mit dessen Namen und „Anzeigen“.
+- Geprüft werden Warnung, Text, Hashtags, Umfrage und Bildbeschreibungen, auch im zitierten Beitrag, nach den Wortregeln des Dienstes, von dem der Filter stammt.
+- Wenn ein Filter abgelaufen ist, nur für bestimmte Bereiche gilt oder Gefolgte ausnimmt, dann richtet sich die App danach.
+- Eigene Beiträge und der gerade geöffnete Beitrag werden nie gefiltert.
+- Wenn ein Beitrag ausgeblendet ist, dann zählt er nicht als neu, und die Lesestelle springt nicht.
+- Wenn sich die Filter ändern oder in den Einstellungen abgeschaltet werden, dann wirkt das sofort, auch auf schon geladene Beiträge; wieder Erscheinendes zählt nicht als neu.
+- Wenn ein Server keine Wortfilter kennt, dann läuft alles ohne Fehlermeldung weiter.
+
+### A35 An mehrere Konten posten
+Ein Text geht als eigenständiger Beitrag an mehrere eigene Konten (D-059).
+- Wenn im Kontomenü des Schreibfensters „Mehrere Konten …“ oder im Menü „Neuer Beitrag an mehrere Konten“ gewählt wird, dann lassen sich die Konten ankreuzen. Jeder neue Entwurf beginnt wieder mit einem Konto.
+- Wenn mehrere Konten gewählt sind, dann gilt für Zeichen, Bilder und Bildbeschreibungen die strengste Grenze, und die App nennt das Konto, das sie setzt. Ist Pixelfed dabei, ist ein Bild nötig.
+- Wenn ein gewähltes Konto eine Inhaltswarnung oder eingeschränkte Sichtbarkeit nicht kennt (Bluesky, Eurosky), dann ist das Senden gesperrt, und der Grund steht dabei. Nichts fällt still weg.
+- Eine Umfrage ist nur möglich, wenn alle gewählten Konten sie anbieten.
+- Wenn jemand erwähnt ist, dann weist die App darauf hin, dass die Erwähnung nur im Netz der Person wirkt.
+- Antworten und Zitate gehen weiter über genau ein Konto; das Weitergeben (A14) bleibt.
+- Für jedes Konto gelten seine eigenen Vorgaben (A33); eine Wahl im Entwurf gilt für alle Konten, die sie kennen.
+- Wenn das Senden bei einem Konto scheitert, dann sind die anderen trotzdem gesendet. Das Fenster bleibt offen, zeigt je Konto „gesendet“, „nicht gesendet“ oder „unklar“ und sendet auf Wunsch nur an die übrigen.
+- Die Beiträge bleiben danach getrennt: Antworten, Favoriten und Löschen gelten je Beitrag.
+
+### A36 Weitere Dienste
+Dienste mit der Schnittstelle von Mastodon lassen sich wie ein Mastodon-Konto hinzufügen (D-060).
+- Wenn der Server GoToSocial, Friendica, Akkoma, Hollo oder Sharkey ist, dann steht dieser Name am Konto. Andere heißen „Mastodon-kompatibel“.
+- Wenn ein Server etwas nicht anbietet (Friendica etwa das Abstimmen), dann bietet die App es dort nicht an.
+- Wenn ein Server seine Zeichengrenze in einem älteren Feld nennt (Akkoma), dann gilt diese.
+- Wenn ältere Fassungen der App dieselben Konten abgleichen, dann bleiben sie dort lesbar und heißen „Mastodon“.
+- Das Handbuch sagt, welche Dienste mit einem echten Konto geprüft sind und welche nicht.
 
 ## Abnahmekriterien
 Fertig ist die erste Version, wenn:
@@ -419,6 +490,12 @@ Fertig ist die erste Version, wenn:
 Keine.
 
 ## Änderungen
+- 13.2.1 Friendica: nur selbst angelegte, gefüllte Listen (A12) (2027-01-01)
+- 13.2 Listen als eigene, einklappbare Gruppe in der Seitenleiste (A2, A12) (2027-01-01)
+- 13.1 Listen: bei Bluesky auch nicht angeheftete, Änderungen ohne Neustart, ausgeblendete Mitglieder erklärt (A12); Listen in Ordnern (A31, D-061) (2027-01-01)
+- 13.0.1 Kurzbefehle bieten nur lesbare Bildformate an (A24) (2027-01-01)
+- 13.0 Ein Beitrag an mehrere Konten (A35, D-059), Mastodon-kompatible Dienste (A36, D-060), eigene Listen (A12), weitere Felder in Kurzbefehlen (A24); ein Nicht-Ziel entfällt (2027-01-01)
+- 12.0 Vorgaben der Konten gelten auch in der App (A33, D-057), Wortfilter (A34, D-058), Antwortrechte und Sprache je Beitrag (A13), „Inhaltswarnung“ statt „heikel“; zwei Nicht-Ziele entfallen (2027-01-01)
 - 11.13 Alle Rechte vorbehalten, Quellcode zum Lesen veröffentlicht (A18, D-056) (2026-12-31)
 - 11.11.2 Englische Texte in amerikanischer Schreibweise (2026-12-30)
 - 11.11.1 „Timeline“ statt „Strom“, nur das Wort (2026-12-30)

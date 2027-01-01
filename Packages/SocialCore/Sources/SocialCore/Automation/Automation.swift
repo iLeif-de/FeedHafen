@@ -6,7 +6,10 @@ public enum AutomationError: Error, Equatable, Sendable {
     case alreadyWriting
     /// The service has no place for a content warning; sending without it would betray the intention.
     case warningNotOffered
-    case unreadablePicture
+    /// With the name of the file, if it has one.
+    case unreadablePicture(String?)
+    /// The service does not know this choice; sending without it would betray the intention.
+    case notOffered(Automation.Choice, Account)
     case nothingToSearch
     /// Why the bell of a person cannot be switched (A29).
     case noBell(Relation.Bell, Account)
@@ -45,7 +48,23 @@ public enum AutomationError: Error, Equatable, Sendable {
     public struct Picture: Sendable {
         let data: Data
         let description: String
-        public init(data: Data, description: String) { (self.data, self.description) = (data, description) }
+        let name: String?
+        public init(data: Data, description: String, name: String? = nil) { (self.data, self.description, self.name) = (data, description, name) }
+    }
+
+    public enum Choice: Sendable { case language, hiding, visibility, replies, quotes }
+
+    /// What differs from the settings of the account (A33); nil means as in the account.
+    public struct Choices: Sendable {
+        public var language: String?
+        public var hidesPictures: Bool?
+        public var visibility: Visibility?
+        public var replies: ReplyRule?
+        public var quotes: QuoteRule?
+        public init(language: String? = nil, hidesPictures: Bool? = nil, visibility: Visibility? = nil, replies: ReplyRule? = nil, quotes: QuoteRule? = nil) {
+            (self.language, self.hidesPictures, self.visibility, self.replies, self.quotes) = (language, hidesPictures, visibility, replies, quotes)
+        }
+        var needsRules: Bool { language != nil || hidesPictures != nil || visibility != nil || replies != nil || quotes != nil }
     }
 
     public static let maximumCount = 100
@@ -313,35 +332,72 @@ public enum AutomationError: Error, Equatable, Sendable {
     // MARK: Writing
 
     /// Checks a post against the rules of the service; nothing is sent yet.
-    public func prepare(_ text: String, warning: String? = nil, pictures: [Picture] = [], as accountID: Account.ID) async throws -> ComposeModel {
+    public func prepare(_ text: String, warning: String? = nil, pictures: [Picture] = [], choices: Choices = Choices(), as accountID: Account.ID) async throws -> ComposeModel {
         let account = try chosen(accountID)[0]
-        await composer.prepareRules(account)
+        try await learn(account)
         let model = ComposeModel(composer: composer, accountID: account.id, startingWith: text)
         if let warning = warning?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty {
             guard model.rules.offersWarning else { throw AutomationError.warningNotOffered }
             (model.warning, model.hasWarning) = (warning, true)
         }
-        return try finish(model, pictures)
+        return try finish(model, pictures, choices)
     }
 
     /// The same for a reply, through the account that received the post.
-    public func prepareReply(_ text: String, to id: Found.ID, pictures: [Picture] = []) async throws -> ComposeModel {
+    public func prepareReply(_ text: String, to id: Found.ID, pictures: [Picture] = [], choices: Choices = Choices()) async throws -> ComposeModel {
         let found = try await post(id), account = try chosen(found.account.id)[0]
-        await composer.prepareRules(account)
+        try await learn(account)
         let model = ComposeModel(composer: composer, accountID: account.id, answered: [StreamItem.Copy(accountID: account.id, post: found.post)])
         // Mentions alone say nothing.
         guard let text = text.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty ?? (pictures.isEmpty ? nil : "") else { throw AutomationError.blocked(.empty) }
         model.text += text
-        return try finish(model, pictures)
+        return try finish(model, pictures, choices)
     }
 
-    private func finish(_ model: ComposeModel, _ pictures: [Picture]) throws -> ComposeModel {
-        for picture in pictures {
-            guard model.addPicture(picture.data), let id = model.pictures.last?.id else { throw AutomationError.unreadablePicture }
-            model.setAltText(picture.description, for: id)
-        }
+    /// What a service accepts and what is set there decide whether a post is possible.
+    private func learn(_ account: Account) async throws {
+        await composer.prepareRules(account)
+        _ = try await accounts.preferences.need(account, accounts.session(for: account))
+    }
+
+    private func finish(_ model: ComposeModel, _ pictures: [Picture], _ choices: Choices) throws -> ComposeModel {
+        try add(pictures, to: model)
+        try apply(choices, to: model)
         if let blocker = model.blocker { throw AutomationError.blocked(blocker) }
         return model
+    }
+
+    private func add(_ pictures: [Picture], to model: ComposeModel) throws {
+        for picture in pictures {
+            guard model.addPicture(picture.data), let id = model.pictures.last?.id else { throw AutomationError.unreadablePicture(picture.name) }
+            model.setAltText(picture.description, for: id)
+        }
+    }
+
+    private func apply(_ choices: Choices, to model: ComposeModel) throws {
+        guard let account = model.account else { throw AutomationError.noAccount }
+        func need(_ isOffered: Bool, _ choice: Choice) throws { if !isOffered { throw AutomationError.notOffered(choice, account) } }
+        if let language = choices.language {
+            try need(model.offersLanguage, .language)
+            model.language = language
+        }
+        if let hides = choices.hidesPictures {
+            try need(model.rules.offersWarning, .hiding)
+            model.hidesPictures = hides
+        }
+        if let visibility = choices.visibility {
+            try need(model.visibilities.contains(visibility), .visibility)
+            model.visibility = visibility
+        }
+        if let replies = choices.replies {
+            try need(model.offersReplyRule, .replies)
+            model.replies = replies
+        }
+        // Nobody can quote a post for followers anyway, so asking for that is fine.
+        if let quotes = choices.quotes, !(quotes == .nobody && model.cannotBeQuoted) {
+            try need(model.quoteRules.contains(quotes), .quotes)
+            model.quotes = quotes
+        }
     }
 
     /// Sends once and never repeats by itself.
@@ -361,14 +417,21 @@ public enum AutomationError: Error, Equatable, Sendable {
     }
 
     /// Opens the compose window with this content; sending happens there.
-    public func openDraft(_ text: String, pictures: [Picture] = [], as accountID: Account.ID? = nil) throws {
+    public func openDraft(_ text: String, pictures: [Picture] = [], choices: Choices = Choices(), as accountID: Account.ID? = nil) async throws {
         guard composer.current == nil else { throw AutomationError.alreadyWriting }
         _ = try chosen(accountID)
         composer.startNew(text: text, as: accountID)
-        for picture in pictures {
-            guard let model = composer.current else { return }
-            guard model.addPicture(picture.data), let id = model.pictures.last?.id else { throw AutomationError.unreadablePicture }
-            model.setAltText(picture.description, for: id)
+        guard let model = composer.current, let account = model.account else { return }
+        do {
+            try add(pictures, to: model)
+            if choices.needsRules {
+                try await learn(account)
+                try apply(choices, to: model)
+            }
+        } catch {
+            // Half a draft would look complete.
+            if composer.current === model { composer.close() }
+            throw error
         }
     }
 }

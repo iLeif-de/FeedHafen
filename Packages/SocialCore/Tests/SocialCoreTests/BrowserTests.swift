@@ -1,5 +1,6 @@
 import Foundation
 @testable import SocialCore
+import Synchronization
 import Testing
 
 private func status(_ id: Int) -> String {
@@ -140,6 +141,57 @@ private func query(_ request: URLRequest) -> [String: String] {
         #expect(model.entries.map(\.id) == ["https://m.example/1"])
     }
 
+    // MARK: Lists (A12)
+
+    @Test func ownListsAtMastodon() async throws {
+        let setup = try setUp(.mastodon) { request in
+            switch request.url!.path() {
+            case "/api/v1/lists": ok(#"[{"id":"12","title":"Boats"},{"broken":1},{"id":"channel:3","title":"Local"}]"#)
+            case "/api/v1/timelines/list/12": HTTPAnswer(status: 200, headers: ["link": #"<https://m.example/x?max_id=1>; rel="next""#], body: Data("[\(status(2)),\(status(1))]".utf8))
+            default: HTTPAnswer(status: 404)
+            }
+        }
+        await setup.detail.browser.loadPinned(of: setup.account)
+        let boats = BrowseTimeline.ownList(id: "12", name: "Boats")
+        #expect(setup.detail.browser.timelines(of: setup.account) == [.explore, .server, .world, boats, .ownList(id: "channel:3", name: "Local")])
+        let model = await setup.open(boats)
+        #expect(model.entries.count == 2)
+        model.loadMore()
+        await model.finishLoading()
+        #expect(setup.last("/api/v1/timelines/list/12")?["max_id"] == "1")
+        #expect(setup.stream.items(in: .home).isEmpty, "never part of the common timeline")
+        #expect(await setup.open(.ownList(id: "gone", name: "Gone")).problem == .timelineUnavailable)
+        let count = setup.transport.paths.count
+        #expect(await setup.open(.ownList(id: "../home", name: "x")).problem == .timelineUnavailable)
+        #expect(setup.transport.paths.count == count, "an id cannot change the address")
+    }
+
+    @Test func friendicaShowsOnlyWhatOneMade() async throws {
+        let setup = try setUp(.mastodon) { request in
+            switch request.url!.path() {
+            case "/api/v1/lists": ok(#"[{"id":1,"title":"Friends"},{"id":"2","title":"Sailors"},{"id":"3","title":"Unsure"},{"id":"channel:foryou","title":"For you"},{"id":"channel:7","title":"Boats"},{"id":"group:9","title":"Harbor group"}]"#)
+            case "/api/v1/lists/1/accounts": ok("[]")
+            case "/api/v1/lists/2/accounts": ok(#"[{"id":"5"}]"#)
+            default: HTTPAnswer(status: 503)
+            }
+        }
+        await setup.detail.browser.loadPinned(of: setup.account)
+        #expect(setup.detail.browser.lists.map(\.timeline) == [.ownList(id: "2", name: "Sailors"), .ownList(id: "3", name: "Unsure"), .ownList(id: "channel:7", name: "Boats")])
+    }
+
+    @Test func aNewEmptyListShowsAtMastodon() async throws {
+        let setup = try setUp(.mastodon) { $0.url!.path() == "/api/v1/lists" ? ok(#"[{"id":"1","title":"New"}]"#) : ok("[]") }
+        await setup.detail.browser.loadPinned(of: setup.account)
+        #expect(setup.detail.browser.lists.map(\.timeline) == [.ownList(id: "1", name: "New")])
+        #expect(!setup.transport.paths.contains { $0.contains("accounts") })
+    }
+
+    @Test(arguments: [(Service.pixelfed, 200), (.mastodon, 404), (.mastodon, 503)]) func withoutListsTheUsualTimelinesStay(service: Service, status: Int) async throws {
+        let setup = try setUp(service) { _ in HTTPAnswer(status: status, body: Data(#"[{"id":"1","title":"A"}]"#.utf8)) }
+        await setup.detail.browser.loadPinned(of: setup.account)
+        #expect(setup.detail.browser.timelines(of: setup.account) == [.explore, .server, .world])
+    }
+
     // MARK: Bluesky and Eurosky
 
     private nonisolated static let preferences = #"""
@@ -156,6 +208,7 @@ private func query(_ request: URLRequest) -> [String: String] {
             case "/xrpc/app.bsky.actor.getPreferences": ok(Self.preferences)
             case "/xrpc/app.bsky.feed.getFeedGenerators": ok(#"{"feeds":[{"uri":"at://f/a","displayName":"A"},{"uri":"at://f/b","displayName":"B"}]}"#)
             case "/xrpc/app.bsky.graph.getList": ok(#"{"list":{"name":"L"},"items":[]}"#)
+            case "/xrpc/app.bsky.graph.getLists": ok(#"{"lists":[]}"#)
             case "/xrpc/app.bsky.feed.getFeed": ok(#"{"feed":[\#(feedPost("p"))],"cursor":"next"}"#)
             case "/xrpc/app.bsky.feed.getListFeed": ok(#"{"feed":[]}"#)
             default: HTTPAnswer(status: 404)
@@ -175,6 +228,109 @@ private func query(_ request: URLRequest) -> [String: String] {
         let before = setup.transport.paths.count
         await setup.detail.browser.loadPinned(of: setup.account)
         #expect(setup.transport.paths.count == before)
+        #expect(setup.detail.browser.lists.map(\.timeline) == [list], "feeds stay with the account")
+    }
+
+    private nonisolated static func lists(_ items: String, cursor: String? = nil) -> HTTPAnswer {
+        ok(#"{"lists":[\#(items)]\#(cursor.map { #","cursor":"\#($0)""# } ?? "")}"#)
+    }
+    private nonisolated static func list(_ uri: String, _ name: String, _ purpose: String = "curatelist") -> String {
+        #"{"uri":"\#(uri)","name":"\#(name)","purpose":"app.bsky.graph.defs#\#(purpose)"}"#
+    }
+
+    @Test func ownListsNeedNoPinning() async throws {
+        let setup = try setUp(.bluesky) { request in
+            switch request.url!.path() {
+            case "/xrpc/app.bsky.actor.getPreferences": ok(#"{"preferences":[{"$type":"app.bsky.actor.defs#savedFeedsPrefV2","items":[{"id":"2","type":"list","value":"at://l/1","pinned":true}]}]}"#)
+            case "/xrpc/app.bsky.graph.getList": ok(#"{"list":{"name":"Pinned"},"items":[]}"#)
+            case "/xrpc/app.bsky.graph.getLists":
+                query(request)["cursor"] == nil ? Self.lists(Self.list("at://l/2", "Boats") + "," + Self.list("at://l/m", "Muted", "modlist") + #",{"broken":1}"#, cursor: "c")
+                    : Self.lists(Self.list("at://l/1", "Pinned") + "," + Self.list("at://l/3", "Friends"))
+            default: HTTPAnswer(status: 404)
+            }
+        }
+        await setup.detail.browser.loadPinned(of: setup.account)
+        #expect(setup.detail.browser.timelines(of: setup.account) == [.list(uri: "at://l/1", name: "Pinned"), .list(uri: "at://l/2", name: "Boats"), .list(uri: "at://l/3", name: "Friends")])
+        #expect("atproto:" + (setup.last("/xrpc/app.bsky.graph.getLists")?["actor"] ?? "") == setup.account.id)
+    }
+
+    @Test(arguments: [Service.bluesky, .mastodon]) func changesShowWithoutRestart(service: Service) async throws {
+        let state = Mutex((name: "Boats" as String?, isDown: false))
+        let setup = try setUp(service) { request in
+            let (name, isDown) = state.withLock { $0 }
+            return switch request.url!.path() {
+            case "/xrpc/app.bsky.actor.getPreferences": ok(#"{"preferences":[]}"#)
+            case "/xrpc/app.bsky.graph.getLists": isDown ? HTTPAnswer(status: 503) : Self.lists(name.map { Self.list("at://l/1", $0) } ?? "")
+            case "/api/v1/lists": isDown ? HTTPAnswer(status: 503) : ok(name.map { #"[{"id":"1","title":"\#($0)"}]"# } ?? "[]")
+            default: HTTPAnswer(status: 404)
+            }
+        }
+        func named(_ name: String) -> BrowseTimeline { service == .mastodon ? .ownList(id: "1", name: name) : .list(uri: "at://l/1", name: name) }
+        let browser = setup.detail.browser
+        var time = Date(timeIntervalSince1970: 0)
+        browser.now = { time }
+        #expect(browser.lists.isEmpty)
+        await browser.refreshPinned()
+        let boats = OwnList(timeline: named("Boats"), accountID: setup.account.id)
+        #expect(browser.lists == [boats], "without opening the account")
+
+        state.withLock { $0.name = "Ships" }
+        await browser.refreshPinned()
+        #expect(browser.timelines(of: setup.account).last == named("Boats"), "not more often than once a minute")
+        time += 61
+        await browser.refreshPinned()
+        #expect(browser.timelines(of: setup.account).last == named("Ships"))
+        #expect(browser.present(boats)?.timeline == named("Ships"))
+        #expect(browser.present(OwnList(timeline: named("Boats"), accountID: "gone")) == nil)
+
+        time += 61
+        state.withLock { $0.isDown = true }
+        await browser.refreshPinned()
+        #expect(browser.timelines(of: setup.account).last == named("Ships"), "what is known stays")
+        #expect(!browser.couldNotLoad(setup.account))
+
+        state.withLock { $0 = (nil, false) }
+        await browser.refreshPinned()
+        #expect(browser.present(boats) == nil)
+        #expect(browser.lists.isEmpty)
+    }
+
+    @Test func newlyPinnedFeedShowsWithoutRestart() async throws {
+        let isPinned = Mutex(false)
+        let setup = try setUp(.bluesky) { request in
+            switch request.url!.path() {
+            case "/xrpc/app.bsky.actor.getPreferences":
+                ok(#"{"preferences":[{"$type":"app.bsky.actor.defs#savedFeedsPrefV2","items":[{"id":"1","type":"feed","value":"at://f/a","pinned":\#(isPinned.withLock(\.self))}]}]}"#)
+            case "/xrpc/app.bsky.feed.getFeedGenerators": ok(#"{"feeds":[{"uri":"at://f/a","displayName":"A"}]}"#)
+            case "/xrpc/app.bsky.graph.getLists": Self.lists("")
+            default: HTTPAnswer(status: 404)
+            }
+        }
+        let browser = setup.detail.browser
+        await browser.loadPinned(of: setup.account)
+        #expect(browser.timelines(of: setup.account).isEmpty)
+        isPinned.withLock { $0 = true }
+        // The account's settings were read a minute ago and would otherwise count as fresh.
+        browser.now = { Date.now + 61 }
+        await browser.refreshPinned()
+        #expect(browser.timelines(of: setup.account) == [.feed(uri: "at://f/a", name: "A")])
+    }
+
+    @Test func pinnedFeedsShowWithoutTheLists() async throws {
+        let isDown = Mutex(true)
+        let setup = try setUp(.bluesky) { request in
+            switch request.url!.path() {
+            case "/xrpc/app.bsky.actor.getPreferences": ok(#"{"preferences":[{"$type":"app.bsky.actor.defs#savedFeedsPrefV2","items":[{"id":"1","type":"feed","value":"at://f/a","pinned":true}]}]}"#)
+            case "/xrpc/app.bsky.feed.getFeedGenerators": ok(#"{"feeds":[{"uri":"at://f/a","displayName":"A"}]}"#)
+            case "/xrpc/app.bsky.graph.getLists": isDown.withLock(\.self) ? HTTPAnswer(status: 503) : Self.lists(Self.list("at://l/1", "Boats"))
+            default: HTTPAnswer(status: 404)
+            }
+        }
+        await setup.detail.browser.loadPinned(of: setup.account)
+        #expect(setup.detail.browser.timelines(of: setup.account) == [.feed(uri: "at://f/a", name: "A")])
+        isDown.withLock { $0 = false }
+        await setup.detail.browser.loadPinned(of: setup.account)
+        #expect(setup.detail.browser.timelines(of: setup.account).count == 2, "asked again at once")
     }
 
     @Test func failureOfPinnedFeedsIsShown() async throws {

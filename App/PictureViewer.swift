@@ -139,6 +139,9 @@ private struct MediaPage: View {
 
 /// Opened pictures, kept as files for the share menu until the next launch.
 enum PictureFile {
+    /// What the system can decode; "any picture" would offer SVG, too.
+    nonisolated static let readableTypes = (CGImageSourceCopyTypeIdentifiers() as? [String] ?? []).compactMap { UTType($0) }.filter { $0.conforms(to: .image) }
+
     private nonisolated static var folder: URL { .temporaryDirectory.appending(path: "pictures") }
 
     nonisolated static func removeAll() { try? FileManager.default.removeItem(at: folder) }

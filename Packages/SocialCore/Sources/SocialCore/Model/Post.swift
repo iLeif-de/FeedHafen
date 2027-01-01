@@ -13,6 +13,8 @@ public struct Post: Sendable, Hashable, Codable, Identifiable {
     public var contentWarning: String?
     /// Media stay collapsed, even without a warning text.
     public var isSensitive = false
+    /// Bluesky and Eurosky: why they stay collapsed, such as "nudity". Nil also for posts stored earlier.
+    var warningLabels: [String]?
     public var media: [Media] = []
     public var card: LinkCard?
     public var quote: Quote?
@@ -44,7 +46,7 @@ public struct Post: Sendable, Hashable, Codable, Identifiable {
 
     /// The form in which it appears inside another post.
     public var quoted: QuotedPost {
-        QuotedPost(id: id, author: author, createdAt: createdAt, text: text, contentWarning: contentWarning, isSensitive: isSensitive, media: media, card: card, webURL: webURL, language: language)
+        QuotedPost(id: id, author: author, createdAt: createdAt, text: text, contentWarning: contentWarning, isSensitive: isSensitive, warningLabels: warningLabels, media: media, card: card, webURL: webURL, language: language)
     }
 }
 
@@ -98,6 +100,7 @@ public struct QuotedPost: Sendable, Hashable, Codable, Identifiable {
     public var text: AttributedString
     public var contentWarning: String?
     public var isSensitive = false
+    var warningLabels: [String]?
     public var media: [Media] = []
     /// Optional like the number below, so posts stored earlier stay readable.
     public var card: LinkCard?

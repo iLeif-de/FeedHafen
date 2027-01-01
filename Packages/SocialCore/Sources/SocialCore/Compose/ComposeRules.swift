@@ -13,7 +13,6 @@ public struct ComposeRules: Sendable, Equatable {
     public var visibilities: [Visibility] = []
     public var offersWarning = false
     var maxWarning: Int?
-    var defaultVisibility = Visibility.everyone
     /// 0: the service has no polls.
     public var maxPollOptions = 0
     var maxPollOption = 50
@@ -75,14 +74,6 @@ public struct ComposeRules: Sendable, Equatable {
             let allowed = PollDraft.durations.filter { $0 >= polls.min_expiration ?? 0 && $0 <= polls.max_expiration ?? .max }
             if !allowed.isEmpty { rules.pollDurations = allowed }
         }
-
-        struct Preferences: Decodable {
-            let visibility: String?
-            enum CodingKeys: String, CodingKey { case visibility = "posting:default:visibility" }
-        }
-        if let answer = try? await session.send(.get(account.server, "/api/v1/preferences")), answer.isSuccess,
-           let name = (try? JSONDecoder().decode(Preferences.self, from: answer.body))?.visibility,
-           let value = rules.visibilities.first(where: { $0.mastodonName == name }) { rules.defaultVisibility = value }
         return rules
     }
 }

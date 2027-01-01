@@ -23,6 +23,11 @@ struct OutgoingPost: Sendable {
     var poll: PollDraft?
     var parent: Post?
     var quoted: Post?
+    var language: String?
+    /// Nil: the server decides by itself.
+    var hidesPictures: Bool?
+    var replies: ReplyRule?
+    var quotes: QuoteRule?
     /// The same for every attempt with the same content, so the service can recognize a repetition.
     var key: UUID
     var recordKey: String
@@ -136,7 +141,8 @@ struct PostSender: Sendable {
         struct Body: Encodable {
             struct Poll: Encodable { let options: [String], expires_in: Int, multiple: Bool }
             let poll: Poll?, quoted_status_id: String?
-            let status: String, media_ids: [String]?, in_reply_to_id: String?, visibility: String, spoiler_text: String?, sensitive: Bool
+            let status: String, media_ids: [String]?, in_reply_to_id: String?, visibility: String, spoiler_text: String?, sensitive: Bool?
+            let language, quote_approval_policy: String?
         }
         var parent: String?
         if let answered = post.parent {
@@ -153,7 +159,8 @@ struct PostSender: Sendable {
         }
         let body = Body(poll: post.poll.map { .init(options: $0.answers, expires_in: $0.duration, multiple: $0.allowsSeveral) }, quoted_status_id: quoted,
                         status: text, media_ids: post.images.isEmpty ? nil : post.images.map { String(decoding: $0.reference, as: UTF8.self) },
-                        in_reply_to_id: parent, visibility: post.visibility.mastodonName, spoiler_text: post.warning, sensitive: post.warning != nil)
+                        in_reply_to_id: parent, visibility: post.visibility.mastodonName, spoiler_text: post.warning, sensitive: post.warning != nil ? true : post.hidesPictures,
+                        language: account.service == .mastodon ? post.language : nil, quote_approval_policy: post.quotes?.rawValue)
         var request = try URLRequest.post(account.server, "/api/v1/statuses", body)
         request.setValue(post.key.uuidString, forHTTPHeaderField: "Idempotency-Key")
         let answer = try await deliver(request)
@@ -171,7 +178,9 @@ struct PostSender: Sendable {
             guard answer.status == 400 || answer.status == 404 else { throw SendProblem.unclear }
         }
 
-        var record: [String: Any] = ["$type": collection, "text": post.text, "createdAt": Date.now.formatted(Date.ISO8601FormatStyle(includingFractionalSeconds: true))]
+        let now = Date.now.formatted(Date.ISO8601FormatStyle(includingFractionalSeconds: true))
+        var record: [String: Any] = ["$type": collection, "text": post.text, "createdAt": now]
+        if let language = post.language { record["langs"] = [language] }
         let marks = try await facets(post.text)
         if !marks.isEmpty { record["facets"] = marks }
         if let parent = post.parent { record["reply"] = try await reply(to: parent) }
@@ -191,11 +200,35 @@ struct PostSender: Sendable {
             embed = embed.map { ["$type": "app.bsky.embed.recordWithMedia", "record": quote, "media": $0] } ?? quote
         }
         if let embed { record["embed"] = embed }
-        var request = try URLRequest.post(account.server, "/xrpc/com.atproto.repo.createRecord")
+        let gates = Self.gates(post, uri: uri, now: now)
+        var request = try URLRequest.post(account.server, gates.isEmpty ? "/xrpc/com.atproto.repo.createRecord" : "/xrpc/com.atproto.repo.applyWrites")
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.httpBody = try JSONSerialization.data(withJSONObject: ["repo": did, "collection": collection, "rkey": post.recordKey, "record": record])
+        if gates.isEmpty {
+            request.httpBody = try JSONSerialization.data(withJSONObject: ["repo": did, "collection": collection, "rkey": post.recordKey, "record": record])
+        } else {
+            // All or nothing, so the post is never visible without its rules.
+            let writes = ([record] + gates).map { value in
+                ["$type": "com.atproto.repo.applyWrites#create", "collection": value["$type"] ?? "", "rkey": post.recordKey, "value": value] as [String: Any]
+            }
+            request.httpBody = try JSONSerialization.data(withJSONObject: ["repo": did, "writes": writes] as [String: Any])
+        }
         _ = try await deliver(request)
         return await find(uri)
+    }
+
+    /// Who may answer and quote are records of their own, with the same key as the post.
+    private static func gates(_ post: OutgoingPost, uri: String, now: String) -> [[String: Any]] {
+        var gates: [[String: Any]] = []
+        if let rule = post.replies, !rule.isEveryone {
+            let names: [(ReplyRule.Group, String)] = [(.mentioned, "mentionRule"), (.followers, "followerRule"), (.following, "followingRule")]
+            var allowed: [[String: String]] = names.filter { rule.groups.contains($0.0) }.map { ["$type": "app.bsky.feed.threadgate#\($0.1)"] }
+            allowed += rule.lists.map { ["$type": "app.bsky.feed.threadgate#listRule", "list": $0] }
+            gates.append(["$type": "app.bsky.feed.threadgate", "post": uri, "allow": allowed, "createdAt": now])
+        }
+        if post.quotes == .nobody {
+            gates.append(["$type": "app.bsky.feed.postgate", "post": uri, "embeddingRules": [["$type": "app.bsky.feed.postgate#disableRule"]], "createdAt": now])
+        }
+        return gates
     }
 
     /// The new post as the service shows it; right after sending it may not know it yet.

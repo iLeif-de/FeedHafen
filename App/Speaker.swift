@@ -114,8 +114,7 @@ import SwiftUI
     // MARK: What is folded in
 
     private func isOpen(_ covered: Covered) -> Bool {
-        if case .media = covered, UserDefaults.standard.bool(forKey: ReadingChoice.showsSensitiveMedia) { return true }
-        return opened[covered] != nil
+        opened[covered] != nil
     }
 
     /// The same post may be on screen twice.

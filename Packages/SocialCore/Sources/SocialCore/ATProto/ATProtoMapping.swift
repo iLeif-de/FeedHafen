@@ -39,7 +39,8 @@ struct ATProtoMapping: Sendable {
             text: Self.text(view.record),
             visibility: .everyone
         )
-        post.isSensitive = Self.isSensitive(view.labels)
+        post.warningLabels = Self.warnings(view.labels)
+        post.isSensitive = post.warningLabels != nil
         post.counts = Counts(replies: view.replyCount, reposts: view.repostCount, likes: view.likeCount)
         post.viewer = ViewerState(isLiked: view.viewer?.like != nil, isReposted: view.viewer?.repost != nil,
                                   likeURI: view.viewer?.like, repostURI: view.viewer?.repost,
@@ -76,7 +77,7 @@ struct ATProtoMapping: Sendable {
             post.quote = .post(QuotedPost(
                 id: view.uri, author: author(view.author),
                 createdAt: view.value.createdAt ?? view.indexedAt.flatMap(parseTimestamp) ?? post.createdAt,
-                text: Self.text(view.value), isSensitive: Self.isSensitive(view.labels?.values ?? []),
+                text: Self.text(view.value), isSensitive: Self.warnings(view.labels?.values ?? []) != nil, warningLabels: Self.warnings(view.labels?.values ?? []),
                 media: (view.embeds?.values ?? []).flatMap(Self.media), card: (view.embeds?.values ?? []).lazy.compactMap(Self.card).first, webURL: Self.webURL(uri: view.uri), language: view.value.language
             ))
         }
@@ -110,9 +111,11 @@ struct ATProtoMapping: Sendable {
                avatarURL: profile.avatar.flatMap(safeWebURL), webURL: safeWebURL("https://bsky.app/profile/\(profile.did)"))
     }
 
-    private static func isSensitive(_ labels: [ATProtoLabel]) -> Bool {
+    /// Labels that keep the media collapsed; nil if there are none.
+    private static func warnings(_ labels: [ATProtoLabel]) -> [String]? {
         let hiding: Set = ["porn", "sexual", "nudity", "graphic-media", "gore", "!warn", "!hide"]
-        return labels.contains { $0.neg != true && hiding.contains($0.val) }
+        let found = labels.filter { $0.neg != true && hiding.contains($0.val) }.map(\.val)
+        return found.isEmpty ? nil : found
     }
 
     /// at://did/app.bsky.feed.post/key → page on bsky.app, which also shows posts from other hosts.

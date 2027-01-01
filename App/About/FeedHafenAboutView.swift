@@ -17,8 +17,8 @@ struct FeedHafenAboutView: View {
         about.footer = String(localized: "Made with curiosity.")
 
         // Links appear once the website and the repository are public.
-        about.websiteURL = nil
-        about.repositoryURL = nil
+        about.websiteURL = URL(string: "https://feedhafen.ileif.de")
+        about.repositoryURL = URL(string: "https://github.com/iLeif-de/FeedHafen")
 
         about.licenseTitle = String(localized: "License")
         about.licenseSummary = String(localized: "FeedHafen is protected by copyright. All rights reserved. It is provided without warranty.")

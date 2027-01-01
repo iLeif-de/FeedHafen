@@ -125,7 +125,7 @@ struct PostView: View {
         }
         if !post.media.isEmpty {
             // Opening the warning also shows the media.
-            MediaGrid(media: post.media, postID: post.id, isHidden: post.isSensitive && post.contentWarning == nil, original: post.webURL)
+            MediaGrid(media: post.media, postID: post.id, hasWarning: post.isSensitive && post.contentWarning == nil, isCovered: accounts.coversMedia(of: post, for: copies.map(\.accountID)), original: post.webURL)
         }
         if let poll = post.poll, let copy = copies.first { PollView(poll: poll, copy: copy, original: post.webURL) }
         if let quote = post.quote { QuoteView(quote: quote, copies: copies, isInStream: isInStream) }
@@ -317,10 +317,13 @@ struct AvatarView: View {
 }
 
 private struct MediaGrid: View {
-    @AppStorage(ReadingChoice.showsSensitiveMedia) private var showsSensitiveMedia = false
+    @AppStorage(ReadingChoice.mediaCover) private var cover = MediaCover.account
     let media: [Media]
     let postID: String
-    let isHidden: Bool
+    /// They carry a content warning that is not written out above.
+    let hasWarning: Bool
+    /// What the receiving accounts want.
+    let isCovered: Bool
     let original: URL?
     @State private var isRevealed = false
     #if os(macOS)
@@ -329,10 +332,12 @@ private struct MediaGrid: View {
     @State private var show: PictureShow?
     #endif
 
-    var body: some View { grid.opens(.media(postID), isRevealed) }
+    private var isHidden: Bool { hasWarning && !isRevealed && (cover == .always || cover == .account && isCovered) }
+
+    var body: some View { grid.opens(.media(postID), !isHidden) }
 
     @ViewBuilder private var grid: some View {
-        if isHidden && !isRevealed && !showsSensitiveMedia {
+        if isHidden {
             HStack {
                 Label("Sensitive media", systemImage: "eye.slash")
                 Spacer()
@@ -519,6 +524,7 @@ private struct PollView: View {
 
 struct QuoteView: View {
     @Environment(Detail.self) private var detail
+    @Environment(AccountStore.self) private var accounts
     @Environment(Speaker.self) private var speaker: Speaker?
     let quote: Quote
     /// The post around it, as each receiving account knows it; none in a draft.
@@ -579,7 +585,7 @@ struct QuoteView: View {
                             .opensHashtags(of: text, through: accountIDs, startsOver: isInStream)
                             .passesRowTap()
                     }
-                    if !post.media.isEmpty { MediaGrid(media: post.media, postID: post.id, isHidden: post.isSensitive && post.contentWarning == nil, original: post.webURL) }
+                    if !post.media.isEmpty { MediaGrid(media: post.media, postID: post.id, hasWarning: post.isSensitive && post.contentWarning == nil, isCovered: accounts.coversMedia(of: post, for: accountIDs), original: post.webURL) }
                     if let card = post.card { CardView(card: card).contextMenu { CardCommands(card: card) } }
                 }
             }

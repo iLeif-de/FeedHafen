@@ -141,6 +141,8 @@ private func view(liked: Bool = false) -> String {
         try setUp([(service.network == .atProto ? atID : "a", service, "a.example")]) { request in
             switch request.url!.path() {
             case "/api/v1/instance": ok(#"{"configuration":{"statuses":{"max_characters":20}}}"#)
+            case "/api/v1/preferences" where service == .mastodon: ok(#"{"posting:default:visibility":"public","posting:default:quote_policy":"public"}"#)
+            case "/xrpc/app.bsky.actor.getPreferences": ok(#"{"preferences":[]}"#)
             case "/api/v1/statuses": answer ?? ok(status(10, on: 10))
             case "/api/v1/media", "/api/v2/media": ok(#"{"id":"900"}"#)
             default: HTTPAnswer(status: 404)
@@ -165,9 +167,47 @@ private func view(liked: Bool = false) -> String {
         let setup = try writer()
         await #expect(throws: AutomationError.blocked(.tooLong(by: 5))) { try await setup.automation.prepare(String(repeating: "x", count: 25), as: "a") }
         await #expect(throws: AutomationError.blocked(.empty)) { try await setup.automation.prepare(" ", as: "a") }
-        await #expect(throws: AutomationError.unreadablePicture) { try await setup.automation.prepare("x", pictures: [.init(data: Data("no".utf8), description: "")], as: "a") }
+        await #expect(throws: AutomationError.unreadablePicture(nil)) { try await setup.automation.prepare("x", pictures: [.init(data: Data("no".utf8), description: "")], as: "a") }
         await #expect(throws: AutomationError.warningNotOffered) { try await writer(.bluesky).automation.prepare("x", warning: "Food", as: atID) }
         #expect(setup.sent("/api/v1/statuses").isEmpty)
+    }
+
+    // MARK: Choices that differ from the account (A24, A33)
+
+    @Test func choicesGoAlong() async throws {
+        let setup = try writer()
+        let model = try await setup.automation.prepare("Hello", pictures: [.init(data: picture(20, 10), description: "Boat")],
+                                                       choices: .init(language: "fr", hidesPictures: true, visibility: .unlisted, quotes: .followers), as: "a")
+        _ = try await setup.automation.send(model)
+        let body = try #require(try JSONSerialization.jsonObject(with: setup.sent("/api/v1/statuses")[0].httpBody!) as? [String: Any])
+        #expect(body["language"] as? String == "fr")
+        #expect(body["sensitive"] as? Bool == true)
+        #expect(body["visibility"] as? String == "unlisted")
+        #expect(body["quote_approval_policy"] as? String == "followers")
+        #expect(try await setup.automation.prepare("x", choices: .init(visibility: .followers, quotes: .nobody), as: "a").quoteRules.isEmpty, "true without saying so")
+    }
+
+    @Test(arguments: [
+        (Service.pixelfed, Automation.Choices(language: "fr"), Automation.Choice.language), (.bluesky, .init(hidesPictures: false), .hiding),
+        (.bluesky, .init(visibility: .everyone), .visibility), (.pixelfed, .init(visibility: .mentioned), .visibility),
+        (.mastodon, .init(replies: .nobody), .replies), (.bluesky, .init(quotes: .followers), .quotes), (.pixelfed, .init(quotes: .everyone), .quotes),
+    ]) func whatTheServiceDoesNotKnowStopsThePost(service: Service, choices: Automation.Choices, missing: Automation.Choice) async throws {
+        let setup = try writer(service), account = setup.store.accounts[0], image = Automation.Picture(data: picture(20, 10), description: "")
+        await #expect(throws: AutomationError.notOffered(missing, account)) { try await setup.automation.prepare("x", pictures: [image], choices: choices, as: account.id) }
+        await #expect(throws: AutomationError.notOffered(missing, account)) { try await setup.automation.openDraft("x", choices: choices) }
+        #expect(setup.composer.current == nil, "no draft that only looks complete")
+    }
+
+    @Test func namesTheFileItCannotRead() async throws {
+        let setup = try writer(), file = Automation.Picture(data: Data("<svg/>".utf8), description: "", name: "map.svg")
+        await #expect(throws: AutomationError.unreadablePicture("map.svg")) { try await setup.automation.prepare("x", pictures: [file], as: "a") }
+    }
+
+    @Test func draftsTakeChoices() async throws {
+        let setup = try writer(.bluesky)
+        try await setup.automation.openDraft("x", choices: .init(language: "fr", replies: .only([.followers])))
+        #expect(setup.composer.current?.language == "fr")
+        #expect(setup.composer.current?.replies == .only([.followers]))
     }
 
     @Test func unclearSendingIsReportedAndNotRepeated() async throws {
@@ -179,10 +219,10 @@ private func view(liked: Bool = false) -> String {
 
     @Test func draftsOpenInTheAppAndNeverReplaceAnother() async throws {
         let setup = try writer()
-        try setup.automation.openDraft("Hello", pictures: [.init(data: picture(20, 10), description: "Boat")])
+        try await setup.automation.openDraft("Hello", pictures: [.init(data: picture(20, 10), description: "Boat")])
         #expect(setup.composer.current?.text == "Hello")
         #expect(setup.composer.current?.pictures.first?.altText == "Boat")
-        #expect(throws: AutomationError.alreadyWriting) { try setup.automation.openDraft("Other") }
+        await #expect(throws: AutomationError.alreadyWriting) { try await setup.automation.openDraft("Other") }
         #expect(setup.composer.current?.text == "Hello")
     }
 
